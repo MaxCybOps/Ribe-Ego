@@ -113,6 +113,7 @@ model User {
   seller         Seller?        @relation(fields: [sellerId], references: [id], onDelete: SetNull)
   locationId     String?
   location       Location?      @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  rewardsBalanceSats Int        @default(0)
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
 
@@ -123,6 +124,7 @@ model User {
 model Seller {
   id                 String              @id @default(uuid())
   businessName       String
+  type               String              @default("WHOLESALE") // WHOLESALE, SUPERMARKET
   contactEmail       String
   contactPhone       String
   verificationStatus String              @default("PENDING") // PENDING, VERIFIED, REJECTED, SUSPENDED

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary": "#006398", "on-secondary-fixed": "#1c1b1b", "on-secondary-fixed-variant": "#474746", "surface-container-highest": "#e3e1ec", "surface-tint": "#8c4f00", "primary": "#8c4f00", "on-tertiary": "#ffffff", "primary-fixed-dim": "#ffb874", "inverse-on-surface": "#f1effa", "surface-container-lowest": "#ffffff", "secondary": "#5f5e5e", "error": "#ba1a1a", "on-background": "#1a1b22", "surface": "#fbf8ff", "inverse-primary": "#ffb874", "tertiary-fixed": "#cce5ff", "on-secondary-container": "#636262", "on-primary": "#ffffff", "inverse-surface": "#2f3038", "secondary-fixed": "#e5e2e1", "on-primary-fixed": "#2d1600", "on-surface-variant": "#554335", "on-tertiary-fixed-variant": "#004b73", "on-error": "#ffffff", "on-surface": "#1a1b22", "error-container": "#ffdad6", "on-tertiary-container": "#004368", "secondary-fixed-dim": "#c8c6c5", "surface-variant": "#e3e1ec", "surface-bright": "#fbf8ff", "surface-container": "#eeedf7", "tertiary-container": "#54b2f8", "surface-container-low": "#f4f2fd", "surface-dim": "dad9e3", "secondary-container": "#e2dfde", "on-primary-container": "#603500", "on-error-container": "#93000a", "on-primary-fixed-variant": "#6b3b00", "on-tertiary-fixed": "#001d31", "on-secondary": "#ffffff", "background": "#fbf8ff", "primary-container": "#f7931a", "tertiary-fixed-dim": "#93ccff", "surface-container-high": "#e8e7f1", "primary-fixed": "#ffdcbf", "outline-variant": "#dbc2ae", "outline": "#887362" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-3xl": "4rem", "space-2xl": "3rem", "space-xl": "2rem", "space-md": "1rem", "grid-gutter": "1rem", "space-xs": "0.5rem", "grid-margin-mobile": "1rem", "space-xxs": "0.25rem", "grid-margin-desktop": "2rem", "space-sm": "0.75rem", "space-lg": "1.5rem" }, "fontFamily": { "body-sm": ["Inter"], "label-caps": ["Inter"], "dual-currency-sats": ["JetBrains Mono"], "headline-lg": ["Inter"], "dual-currency-primary": ["Inter"], "label-code": ["JetBrains Mono"], "body-lg": ["Inter"], "headline-sm": ["Inter"], "headline-xl": ["Inter"], "headline-md": ["Inter"], "headline-xl-mobile": ["Inter"], "headline-lg-mobile": ["Inter"], "body-md": ["Inter"] }, "fontSize": { "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }], "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" }], "dual-currency-sats": ["13px", { "lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "dual-currency-primary": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-code": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "body-lg": ["16px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-xl-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-grid-margin-mobile flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-xs"><img alt="Ribeègo Brand Mark" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WVeCHgkvuYTrEXaduy0Sdi8g9ATA8GZ81BAP_w824ClKZlA9sdwW-sl8Y1fqIgtPnTa4u4KEn1Fc_6949Y_FzPQyI5TLHdRJs87n_1P6XO7X2eyG1itf06gdhVqzP36eHO_C7Pjavmr03KDwrF23pN5w_bIYJz-qLnzb-7KbRxX55GNQ6K7-HSqFsXgeAWpGr8V5yiA3ieSqm1Qm-Y2AT2fKCD6TKfLXFecQPVD1HcWonMdsHN2lipvfI"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface font-bold leading-none tracking-tight">Ribeègo</span><div class="flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-[12px] text-primary-container leading-none">bolt</span><span class="font-label-caps text-label-caps uppercase text-secondary">LN Wholesale</span></div></div></div><div class="flex items-center gap-space-xs"><div class="hidden sm:flex items-center gap-1 bg-surface-container px-space-xs py-1 rounded-full text-on-surface-variant"><span class="material-symbols-outlined text-[14px] text-secondary">location_on</span><span class="font-body-sm text-body-sm text-on-surface-variant">Lagos Hub • Ikeja &amp; Alaba</span></div><button class="w-11 h-11 flex items-center justify-center relative active:scale-[0.98] transition-transform rounded-full focus:outline-none"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjxE0Bj1IbPrlkntx3Hb72Olt3xunEmOhRr729JQ6aGCtFSSKHKmqWprDTTX_D4RTN5rrgD02yUe0JlAHNO9rqdiATY-mpvyRQi-gkezUOrFHnv-kp4Twg37brpErxly3g1qtnbMB80rV9_Kid-3sHNmJYRTgReXvh1oEhwRlwVoAYgGF0m15wwfFe8K9Q6spfzpik1gzlgYb2Tdm_3TfQPYortCbZ-GwEdHol6YFIr84Z2ItYxU2g"/><span class="absolute bottom-1 right-1 w-2.5 h-2.5 bg-primary-container rounded-full ring-2 ring-surface"></span></button></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="px-grid-margin-mobile py-space-sm space-y-space-md">
+<!-- Header Section with Live Network Pulse -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-xs py-1 rounded-full">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span>
+</span>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">Live Supplier Mesh</span>
+</div>
+<div class="flex items-center gap-1 text-primary-container">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span class="font-label-code text-label-code">Lightning RFQ</span>
+</div>
+</div>
+<div class="space-y-1">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface tracking-tight">Post a Bulk RFQ</h1>
+<p class="font-body-md text-body-md text-secondary">
+          Broadcast specifications to 28+ verified warehouses across Lagos trade belt. Receive competing quotes within 15–30 minutes.
+        </p>
+</div>
+<!-- Live Broadcast Metric Pill -->
+<div class="flex items-center justify-between pt-space-xs bg-surface-container-low px-space-sm py-2 rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-tertiary">hub</span>
+<span class="font-body-sm text-body-sm text-on-surface">Connected Depots:</span>
+</div>
+<span class="font-label-code text-label-code text-on-surface font-semibold">28 Verified Hubs (Alaba, Ikeja, Lekki)</span>
+</div>
+</div>
+<!-- RFQ Form Container -->
+<form class="space-y-space-md" id="rfq-form" onsubmit="event.preventDefault(); broadcastQuote();">
+<!-- Field 1: Category Selector -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-headline-sm text-on-surface">1. Material Category</label>
+<span class="font-label-caps text-label-caps uppercase text-secondary">Required</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs sm:grid-cols-3 pt-space-xxs" id="category-selector">
+<button class="cat-pill active flex items-center gap-2 p-space-xs rounded-lg bg-surface-container text-on-surface text-left transition-all active:scale-[0.98]" onclick="selectCategory(this, 'Building Materials')" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary-container">foundation</span>
+<span class="font-body-sm text-body-sm font-semibold truncate">Building Materials</span>
+</button>
+<button class="cat-pill flex items-center gap-2 p-space-xs rounded-lg bg-surface-container-low text-secondary text-left transition-all active:scale-[0.98]" onclick="selectCategory(this, 'Steel &amp; Rebar')" type="button">
+<span class="material-symbols-outlined text-[18px]">downloading</span>
+<span class="font-body-sm text-body-sm truncate">Steel &amp; Rebar</span>
+</button>
+<button class="cat-pill flex items-center gap-2 p-space-xs rounded-lg bg-surface-container-low text-secondary text-left transition-all active:scale-[0.98]" onclick="selectCategory(this, 'Electrical')" type="button">
+<span class="material-symbols-outlined text-[18px]">electric_bolt</span>
+<span class="font-body-sm text-body-sm truncate">Electrical</span>
+</button>
+<button class="cat-pill flex items-center gap-2 p-space-xs rounded-lg bg-surface-container-low text-secondary text-left transition-all active:scale-[0.98]" onclick="selectCategory(this, 'Plumbing')" type="button">
+<span class="material-symbols-outlined text-[18px]">plumbing</span>
+<span class="font-body-sm text-body-sm truncate">Plumbing</span>
+</button>
+<button class="cat-pill col-span-2 sm:col-span-1 flex items-center gap-2 p-space-xs rounded-lg bg-surface-container-low text-secondary text-left transition-all active:scale-[0.98]" onclick="selectCategory(this, 'Tools &amp; Plant')" type="button">
+<span class="material-symbols-outlined text-[18px]">home_repair_service</span>
+<span class="font-body-sm text-body-sm truncate">Tools &amp; Plant</span>
+</button>
+</div>
+</div>
+<!-- Field 2: Item Name & Specification -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-headline-sm text-on-surface" for="item-spec">2. Item Name &amp; Detailed Specification</label>
+<span class="font-label-caps text-label-caps uppercase text-secondary">Required</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">State acceptable manufacturers, grade ratings, and required warehousing state.</p>
+<div class="relative">
+<textarea class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg p-space-xs focus:outline-none focus:bg-surface-container-lowest transition-colors placeholder:text-secondary/60 resize-none" id="item-spec" placeholder="e.g. Dangote or Elephant 42.5R Grade Portland Cement, dry stored, unopened 50kg waterproof multi-wall bags." rows="3"></textarea>
+</div>
+<!-- Quick Specs Insert Chips -->
+<div class="flex items-center gap-space-xs overflow-x-auto pt-1 pb-0.5 no-scrollbar">
+<span class="font-label-caps text-label-caps uppercase text-secondary shrink-0">Quick Add:</span>
+<button class="shrink-0 bg-surface-container-low px-2 py-1 rounded text-secondary hover:text-on-surface font-label-code text-label-code" onclick="appendSpec('Grade 42.5R')" type="button">+ Grade 42.5R</button>
+<button class="shrink-0 bg-surface-container-low px-2 py-1 rounded text-secondary hover:text-on-surface font-label-code text-label-code" onclick="appendSpec('Dry-palletized')" type="button">+ Dry-palletized</button>
+<button class="shrink-0 bg-surface-container-low px-2 py-1 rounded text-secondary hover:text-on-surface font-label-code text-label-code" onclick="appendSpec('SON Certified')" type="button">+ SON Certified</button>
+</div>
+</div>
+<!-- Field 3: Quantity & Unit of Measure -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-headline-sm text-on-surface">3. Quantity &amp; Unit</label>
+<span class="font-label-caps text-label-caps uppercase text-secondary">Required</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="flex flex-col space-y-1">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Total Quantity</span>
+<div class="flex items-center bg-surface-container-low rounded-lg px-space-xs">
+<input class="w-full bg-transparent py-2.5 font-dual-currency-primary text-dual-currency-primary text-on-surface focus:outline-none placeholder:text-secondary/60" id="qty-input" min="1" type="number" value="500"/>
+<span class="material-symbols-outlined text-secondary text-[18px]">pin</span>
+</div>
+</div>
+<div class="flex flex-col space-y-1">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Packaging Unit</span>
+<div class="relative">
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg py-2.5 px-space-xs appearance-none focus:outline-none" id="unit-select">
+<option selected="" value="Bags (50kg)">Bags (50kg)</option>
+<option value="Metric Tons">Metric Tons</option>
+<option value="Tipper Truckload">Tipper Truckload</option>
+<option value="Lengths (12m)">Lengths (12m)</option>
+<option value="Coils">Coils</option>
+<option value="Cartons">Cartons</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-3 text-secondary text-[18px] pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Field 4: Delivery Location or Site -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-headline-sm text-on-surface" for="delivery-loc">4. Delivery Site or Destination</label>
+<span class="font-label-caps text-label-caps uppercase text-secondary">Required</span>
+</div>
+<div class="relative">
+<div class="flex items-center bg-surface-container-low rounded-lg px-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">local_shipping</span>
+<input class="w-full bg-transparent p-space-xs font-body-md text-body-md text-on-surface focus:outline-none placeholder:text-secondary/60" id="delivery-loc" type="text" value="Site 4B, Epe Expressway, Lekki, Lagos"/>
+</div>
+</div>
+<!-- Toggle: Yard Pickup -->
+<div class="flex items-center justify-between bg-surface-container-low p-space-xs rounded-lg mt-space-xxs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">warehouse</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Allow Yard Pickup</span>
+<span class="font-body-sm text-body-sm text-secondary">Open to picking up if warehouse is within 15km</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="pickup-toggle" type="checkbox"/>
+<div class="w-10 h-6 bg-secondary-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-surface-container-highest after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+<!-- Field 5: Procurement Deadline -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-headline-sm text-on-surface">5. Procurement Deadline / Needed By</label>
+<span class="font-label-caps text-label-caps uppercase text-secondary">Priority</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="urgency-btn active flex flex-col p-space-xs rounded-lg bg-surface-container text-left transition-all active:scale-[0.98]" onclick="selectUrgency(this, 'scheduled')" type="button">
+<div class="flex items-center gap-1 text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="font-body-sm text-body-sm font-semibold">Tomorrow Morning</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary mt-1">Before 10:00 AM WAT</span>
+</button>
+<button class="urgency-btn flex flex-col p-space-xs rounded-lg bg-surface-container-low text-left transition-all active:scale-[0.98]" onclick="selectUrgency(this, 'urgent')" type="button">
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[18px] text-error">fmd_bad</span>
+<span class="font-body-sm text-body-sm font-semibold">Express 2-Hour</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary mt-1">Emergency haulage</span>
+</button>
+</div>
+</div>
+<!-- Field 6: Target Unit Budget (Optional with SATS Equivalent) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-headline-sm text-on-surface" for="budget-input">6. Target Budget per Unit</label>
+<span class="font-label-caps text-label-caps uppercase text-secondary">Optional</span>
+</div>
+<div class="flex items-center bg-surface-container-low rounded-lg px-space-xs">
+<span class="font-body-md text-body-md text-secondary font-semibold">₦</span>
+<input class="w-full bg-transparent p-space-xs font-dual-currency-primary text-dual-currency-primary text-on-surface focus:outline-none placeholder:text-secondary/60" id="budget-input" oninput="updateSatsBudget(this.value)" type="text" value="8,000"/>
+<span class="font-body-sm text-body-sm text-secondary shrink-0">/ unit</span>
+</div>
+<!-- Dual Currency Live Conversion Tag -->
+<div class="flex items-center justify-between bg-surface-container px-space-xs py-1.5 rounded-lg">
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[14px]">currency_exchange</span>
+<span class="font-body-sm text-body-sm">Sats spot reference:</span>
+</div>
+<span class="font-dual-currency-sats text-dual-currency-sats text-primary-container font-semibold" id="sats-preview">⚡ ~5,920 sats / bag</span>
+</div>
+</div>
+<!-- Field 7: Compliance & Inspection Verification -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-xs">
+<label class="font-headline-sm text-headline-sm text-on-surface">7. Compliance &amp; Quality Assurances</label>
+<p class="font-body-sm text-body-sm text-secondary">Bidders must cryptographically attest or attach manifests matching these flags:</p>
+<div class="space-y-space-xs pt-1">
+<label class="flex items-start gap-space-xs p-space-xs bg-surface-container-low rounded-lg cursor-pointer">
+<input checked="" class="mt-0.5 w-4 h-4 rounded text-primary-container accent-primary-container" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Requires Mill Test Certificate (MTC)</span>
+<span class="font-body-sm text-body-sm text-secondary">Proof of tensile and chemical composition from certified regional mill.</span>
+</div>
+</label>
+<label class="flex items-start gap-space-xs p-space-xs bg-surface-container-low rounded-lg cursor-pointer">
+<input checked="" class="mt-0.5 w-4 h-4 rounded text-primary-container accent-primary-container" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Requires Fresh Batch Stamp (&lt; 30 Days)</span>
+<span class="font-body-sm text-body-sm text-secondary">Factory production stamping mandatory upon dispatch and site offloading.</span>
+</div>
+</label>
+<label class="flex items-start gap-space-xs p-space-xs bg-surface-container-low rounded-lg cursor-pointer">
+<input class="mt-0.5 w-4 h-4 rounded text-primary-container accent-primary-container" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Digital Gate Pass Escrow</span>
+<span class="font-body-sm text-body-sm text-secondary">Driver releases weigh-bridge receipt before Lightning milestone unlock.</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Trust Banner -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm space-y-space-xs">
+<div class="flex items-center gap-space-xs text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span class="font-headline-sm text-headline-sm">Wholesale Escrow Protection</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Zero upfront buyer commitment. Compare live supplier bids, audit yard telemetry, and settle seamlessly via <strong class="text-on-surface">Bitcoin Lightning Network</strong> (instant, near-zero fee) or direct local commercial bank rails once your preferred quote is approved.
+        </p>
+<div class="flex items-center gap-space-xs pt-1">
+<span class="bg-surface-container-highest px-2 py-0.5 rounded text-on-surface font-label-code text-label-code">🔒 Multi-sig ready</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded text-on-surface font-label-code text-label-code">⚡ Instant Settlement</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded text-on-surface font-label-code text-label-code">🛡️ Inspection Locked</span>
+</div>
+</div>
+<!-- Submission Action Bar -->
+<div class="space-y-space-xs pt-space-xs pb-space-lg">
+<button class="w-full bg-primary-container text-on-primary font-headline-sm text-headline-sm font-bold py-3.5 px-space-md rounded-xl shadow-md active:scale-[0.99] transition-transform flex items-center justify-center gap-space-xs" id="broadcast-btn" type="submit">
+<span class="material-symbols-outlined text-[22px]">podcasts</span>
+<span>Broadcast Request-for-Quote</span>
+<span class="text-[18px]">⚡</span>
+</button>
+<div class="flex items-center justify-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-[16px] text-tertiary">timer</span>
+<span class="font-body-sm text-body-sm">Depot replies typically average 18 minutes across Lagos hub</span>
+</div>
+</div>
+</form>
+</div>
+<!-- Interactive Confirmation Modal (Triggered on Submit) -->
+<div class="hidden fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-grid-margin-mobile" id="broadcast-modal">
+<div class="bg-surface-container-lowest w-full max-w-md rounded-xl p-space-lg shadow-xl space-y-space-md animate-in fade-in zoom-in-95">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">bolt</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-secondary" onclick="closeModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="space-y-1">
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface">RFQ Broadcast Live!</h3>
+<p class="font-body-md text-body-md text-secondary">Your specification packet is routing across 28 registered yards in Lagos.</p>
+</div>
+<!-- Routing status metrics -->
+<div class="bg-surface-container-low p-space-md rounded-lg space-y-2">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-secondary">Packet Hash:</span>
+<span class="font-label-code text-label-code text-on-surface font-bold">#LN-RFQ-8842-LG</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-secondary">Target Warehouses:</span>
+<span class="font-label-code text-label-code text-primary-container font-semibold">28 Hubs Connected</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-secondary">Est. First Bid:</span>
+<span class="font-label-code text-label-code text-on-surface font-semibold">&lt; 14 minutes</span>
+</div>
+</div>
+<div class="space-y-2">
+<a class="w-full bg-on-surface text-surface font-headline-sm text-headline-sm text-center font-semibold py-3 px-space-md rounded-lg block active:scale-[0.99] transition-transform" data-path="rfq" href="#" onclick="closeModal()">
+          View Active RFQ Board
+        </a>
+<button class="w-full bg-surface-container-low text-secondary font-body-md text-body-md text-center py-2.5 rounded-lg active:scale-[0.99] transition-transform" onclick="closeModal()" type="button">
+          Post Another Specification
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function selectCategory(button, categoryName) {
+    const pills = document.querySelectorAll('.cat-pill');
+    pills.forEach(p => {
+      p.classList.remove('bg-surface-container', 'text-on-surface', 'font-semibold');
+      p.classList.add('bg-surface-container-low', 'text-secondary');
+      const icon = p.querySelector('.material-symbols-outlined');
+      if(icon) icon.classList.remove('text-primary-container');
+    });
+    button.classList.remove('bg-surface-container-low', 'text-secondary');
+    button.classList.add('bg-surface-container', 'text-on-surface', 'font-semibold');
+    const activeIcon = button.querySelector('.material-symbols-outlined');
+    if(activeIcon) activeIcon.classList.add('text-primary-container');
+  }
+
+  function selectUrgency(button, type) {
+    const buttons = document.querySelectorAll('.urgency-btn');
+    buttons.forEach(b => {
+      b.classList.remove('bg-surface-container');
+      b.classList.add('bg-surface-container-low');
+      const title = b.querySelector('.font-semibold');
+      if (title) title.classList.replace('text-on-surface', 'text-secondary');
+    });
+    button.classList.remove('bg-surface-container-low');
+    button.classList.add('bg-surface-container');
+    const title = button.querySelector('.font-semibold');
+    if (title) title.classList.replace('text-secondary', 'text-on-surface');
+  }
+
+  function appendSpec(text) {
+    const textarea = document.getElementById('item-spec');
+    if (textarea.value.trim() === '') {
+      textarea.value = text;
+    } else {
+      textarea.value += ', ' + text;
+    }
+    textarea.focus();
+  }
+
+  function updateSatsBudget(nairaValue) {
+    const cleanNum = parseFloat(nairaValue.replace(/,/g, '')) || 0;
+    const preview = document.getElementById('sats-preview');
+    if (cleanNum > 0) {
+      // Approximate 1 SATS ~ 1.35 NGN placeholder conversion
+      const satsApprox = Math.round(cleanNum * 0.74);
+      preview.textContent = `⚡ ~${satsApprox.toLocaleString()} sats / bag`;
+    } else {
+      preview.textContent = '⚡ Negotiable / Open Spot';
+    }
+  }
+
+  function broadcastQuote() {
+    const modal = document.getElementById('broadcast-modal');
+    modal.classList.remove('hidden');
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('broadcast-modal');
+    modal.classList.add('hidden');
+  }
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary-container font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center w-16 h-12 transition-colors text-primary-container font-semibold" data-path="directory" href="#"><span class="material-symbols-outlined text-[22px]">storefront</span><span class="font-body-sm text-body-sm text-[11px] leading-tight">Directory</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-secondary hover:text-on-surface transition-colors" data-path="rfq" href="#"><span class="material-symbols-outlined text-[22px]">request_quote</span><span class="font-body-sm text-body-sm text-[11px] leading-tight">RFQ</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-secondary hover:text-on-surface transition-colors" data-path="orders" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="font-body-sm text-body-sm text-[11px] leading-tight">Orders</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-secondary hover:text-on-surface transition-colors" data-path="cart" href="#"><span class="material-symbols-outlined text-[22px]">shopping_cart</span><span class="font-body-sm text-body-sm text-[11px] leading-tight">Cart</span></a></div></nav></body></html>

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#1a1b22","surface-bright":"#fbf8ff","on-secondary":"#ffffff","on-tertiary-fixed":"#001d31","on-secondary-fixed":"#1c1b1b","on-primary":"#ffffff","surface":"#fbf8ff","outline":"#887362","secondary-fixed-dim":"#c8c6c5","inverse-primary":"#ffb874","on-surface-variant":"#554335","tertiary":"#006398","error-container":"#ffdad6","error":"#ba1a1a","secondary":"#5f5e5e","on-primary-fixed-variant":"#6b3b00","tertiary-container":"#54b2f8","on-secondary-fixed-variant":"#474746","surface-container":"#eeedf7","outline-variant":"#dbc2ae","on-error":"#ffffff","on-tertiary-container":"#004368","on-secondary-container":"#636262","inverse-surface":"#2f3038","on-tertiary-fixed-variant":"#004b73","primary-fixed":"#ffdcbf","secondary-container":"#e2dfde","secondary-fixed":"#e5e2e1","primary":"#8c4f00","surface-tint":"#8c4f00","surface-container-highest":"#e3e1ec","on-error-container":"#93000a","tertiary-fixed":"#cce5ff","on-surface":"#1a1b22","on-primary-fixed":"#2d1600","surface-container-low":"#f4f2fd","surface-container-high":"#e8e7f1","surface-dim":"#dad9e3","primary-fixed-dim":"#ffb874","on-primary-container":"#603500","surface-container-lowest":"#ffffff","background":"#fbf8ff","on-tertiary":"#ffffff","primary-container":"#f7931a","surface-variant":"#e3e1ec","tertiary-fixed-dim":"#93ccff","inverse-on-surface":"#f1effa"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"grid-margin-mobile":"1rem","space-2xl":"3rem","grid-gutter":"1rem","space-3xl":"4rem","grid-margin-desktop":"2rem","space-xs":"0.5rem","space-md":"1rem","space-xxs":"0.25rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.75rem"},fontFamily:{"dual-currency-sats":["JetBrains Mono"],"label-code":["JetBrains Mono"],"headline-lg":["Inter"],"headline-sm":["Inter"],"body-lg":["Inter"],"headline-xl":["Inter"],"dual-currency-primary":["Inter"],"headline-lg-mobile":["Inter"],"label-caps":["Inter"],"headline-xl-mobile":["Inter"],"headline-md":["Inter"],"body-sm":["Inter"],"body-md":["Inter"]},fontSize:{"dual-currency-sats":["13px",{lineHeight:"18px",letterSpacing:"-0.01em",fontWeight:"500"}],"label-code":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"500"}],"headline-lg":["28px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"600"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"26px",letterSpacing:"0em",fontWeight:"400"}],"headline-xl":["40px",{lineHeight:"48px",letterSpacing:"-0.025em",fontWeight:"700"}],"dual-currency-primary":["20px",{lineHeight:"24px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-lg-mobile":["22px",{lineHeight:"28px",letterSpacing:"-0.015em",fontWeight:"600"}],"label-caps":["11px",{lineHeight:"16px",letterSpacing:"0.06em",fontWeight:"600"}],"headline-xl-mobile":["30px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.015em",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"400"}],"body-md":["14px",{lineHeight:"22px",letterSpacing:"0em",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-space-md flex items-center justify-between bg-surface-container-lowest"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary-container">warehouse</span><div class="flex flex-col"><span class="font-label-caps text-label-caps uppercase text-on-surface-variant font-semibold">Depot Console</span><span class="font-headline-sm text-headline-sm text-on-surface">Master Yard v2.4</span></div></div><span class="font-label-code text-label-code px-space-xxs py-0.5 rounded bg-surface-container text-on-surface-variant">B2B-LN</span></div><nav class="flex-1 px-space-sm py-space-md flex flex-col gap-space-xxs overflow-y-auto" data-active-classes="bg-primary-container text-on-primary font-semibold"><div class="px-space-xs pb-space-xxs font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">Operational Modules</div><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" data-path="locations-and-depots" href="#"><span class="material-symbols-outlined text-body-lg">hub</span><span>Locations &amp; Depots</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" data-path="inventory-and-stock-in" href="#"><span class="material-symbols-outlined text-body-lg">inventory_2</span><span>Inventory &amp; Stock-in</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" data-path="rfq-inbox-and-bids" href="#"><span class="material-symbols-outlined text-body-lg">request_quote</span><span>RFQ Inbox &amp; Bids</span><span class="ml-auto font-label-code text-label-code px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface">14</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" data-path="order-fulfillment-queue" href="#"><span class="material-symbols-outlined text-body-lg">local_shipping</span><span>Order Fulfillment Queue</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" data-path="settlement-and-payouts" href="#"><span class="material-symbols-outlined text-body-lg">currency_bitcoin</span><span>Settlement &amp; Payouts</span></a><div class="pt-space-md px-space-xs pb-space-xxs font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">Infrastructure</div><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" data-path="settings-and-hardware" href="#"><span class="material-symbols-outlined text-body-lg">tune</span><span>Settings &amp; Hardware</span></a></nav><div class="p-space-sm m-space-sm rounded-xl bg-surface-container-low flex flex-col gap-space-xxs"><div class="flex items-center justify-between"><span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Hardware Link</span><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span></div><div class="font-label-code text-label-code text-on-surface flex items-center gap-space-xxs"><span class="material-symbols-outlined text-body-sm text-primary">barcode_scanner</span>Honeywell HF680 • Active</div><div class="font-body-sm text-body-sm text-on-surface-variant">Ready for multi-pallet dispatch scan</div></div></aside><div class="pl-72 flex flex-col min-h-screen bg-surface"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-md flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><img alt="Minimalist B2B wholesale trade icon with a clean geometric modern bolt combined with building warehouse block architecture, Bitcoin orange #F7931A and dark charcoal #1A1A1A, clean vector mark. Brand logo. - Primary color: #f7931a
+- Font: inter
+- Mode: light
+- Roundness: rounded-sm
+" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WVeCHgkvuYTrEXaduy0Sdi8g9ATA8GZ81BAP_w824ClKZlA9sdwW-sl8Y1fqIgtPnTa4u4KEn1Fc_6949Y_FzPQyI5TLHdRJs87n_1P6XO7X2eyG1itf06gdhVqzP36eHO_C7Pjavmr03KDwrF23pN5w_bIYJz-qLnzb-7KbRxX55GNQ6K7-HSqFsXgeAWpGr8V5yiA3ieSqm1Qm-Y2AT2fKCD6TKfLXFecQPVD1HcWonMdsHN2lipvfI"/><span class="font-headline-sm text-headline-sm tracking-tight uppercase text-on-surface font-bold">Ribeègo MERCHANT PORTAL</span></div><div class="h-6 w-px bg-surface-container-high"></div><button class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-body-md text-primary-container">store</span><span class="font-body-sm text-body-sm font-medium">Oga Musa Building Materials #3 (Alaba)</span><span class="material-symbols-outlined text-body-sm text-on-surface-variant">arrow_drop_down</span></button></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant font-label-code text-label-code"><span class="text-primary-container font-bold">⚡</span><span>Node Online</span><span class="text-surface-container-highest">•</span><span>Channel Liquidity: <strong class="text-on-surface font-semibold">4.2 BTC</strong></span></div><div class="flex items-center gap-space-xs"><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-headline-sm">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span></button><button class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-headline-sm">sync</span></button></div><div class="h-6 w-px bg-surface-container-high"></div><div class="flex items-center gap-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1UskVIahhWBv-4awxN5VFpYEjroiHjDR3H093RyvErM-ENnRq6L5lQvOf880kLfKBAtX_8bo9zWUmmmBiGdr82h5i5SgQub7fJ4sbUx2Unz1DEkXRnWtED_NPwMdwxFmGdVCrbeTD7GYlt1sjjN3kBnTcgdNsov-siSAHdYm7ZaiS_MsfJpt8kNjNWoyXkczCDTeG0zvdbTXSuobXPF3DQJpyOo3-5UL8OAGpm02BwYUDeCIzO-_YwSO-Q"/><div class="flex flex-col text-left"><span class="font-body-sm text-body-sm font-semibold text-on-surface leading-tight">Yard Master</span><span class="font-label-caps text-label-caps text-on-surface-variant">Terminal #09</span></div></div></div></header><main class="relative pt-16 flex-1 w-full px-space-md py-space-md bg-surface"><div class="flex flex-col w-full">
+<!-- Dynamic Operational Sub-Header Bar -->
+<section class="w-full bg-surface-container-lowest shadow-sm rounded-xl p-space-md mb-space-md flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Location Selector Dropdown -->
+<div class="relative group">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant block mb-1">Active Fulfillment Depot</label>
+<button class="flex items-center gap-space-xs px-space-sm py-2 bg-surface-container-low rounded-xl text-on-surface font-headline-sm text-headline-sm hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-primary-container">apartment</span>
+<span>Oga Musa Main Yard #3 - Alaba Int'l Market</span>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</button>
+</div>
+<div class="hidden sm:block h-8 w-px bg-surface-container-high mx-space-xs self-end mb-2"></div>
+<!-- Live Lightning Feed & Status Telemetry -->
+<div class="flex flex-col self-end mb-1">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Sync Health</span>
+<div class="flex items-center gap-space-xs font-label-code text-label-code text-on-surface">
+<span class="inline-block w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span>LND Peer #412 Sync: 99.98%</span>
+<span class="text-surface-container-highest">|</span>
+<span class="text-on-surface-variant">1 BTC = ₦71,980,000</span>
+</div>
+</div>
+</div>
+<!-- Quick Action Toolbelt -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<button class="flex items-center gap-space-xs px-space-sm py-2 rounded-xl bg-primary-container text-on-primary font-headline-sm text-headline-sm shadow-sm hover:brightness-105 active:scale-[0.99] transition-all" onclick="document.getElementById('stock-in-drawer').classList.remove('translate-x-full')">
+<span class="material-symbols-outlined text-body-lg">add_box</span>
+<span>+ Stock-In New Shipment</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-sm py-2 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-body-md text-body-md">
+<span class="material-symbols-outlined text-body-md">upload_file</span>
+<span>Bulk CSV</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-sm py-2 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-body-md text-body-md">
+<span class="material-symbols-outlined text-body-md">qr_code_scanner</span>
+<span>Print Shelf QRs</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-sm py-2 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-body-md text-body-md" title="Push physical inventory delta to POS network">
+<span class="material-symbols-outlined text-body-md">sync</span>
+<span>Auto-Sync POS</span>
+</button>
+</div>
+</section>
+<!-- Inventory High-Level KPI Stat Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-md">
+<!-- Card 1: Total SKUs -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="flex items-start justify-between mb-space-xs">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant font-semibold">Total Stocked SKUs</span>
+<div class="font-headline-xl text-headline-xl text-on-surface font-bold mt-1 tracking-tight">184</div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-code text-label-code pt-space-xs bg-surface-container-low rounded-lg px-2 py-1">
+<span class="text-on-surface-variant">Active Bays Mapped</span>
+<span class="text-on-surface font-semibold">12 Sectors (Alaba)</span>
+</div>
+</div>
+<!-- Card 2: Total Yard Valuation -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-start justify-between mb-space-xs">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant font-semibold">Total Yard Valuation</span>
+<div class="font-dual-currency-primary text-dual-currency-primary text-on-surface font-bold mt-1">₦184,500,000</div>
+<div class="font-dual-currency-sats text-dual-currency-sats text-primary font-medium flex items-center gap-1 mt-0.5">
+<span class="text-primary-container font-bold">⚡</span> 256,280,000 sats
+          </div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-code text-label-code pt-space-xs bg-surface-container-low rounded-lg px-2 py-1">
+<span class="text-on-surface-variant">Spot Lock Oracle</span>
+<span class="text-on-surface font-semibold">LN-V3 Cleared</span>
+</div>
+</div>
+<!-- Card 3: Critical Low-Stock Alerts -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-start justify-between mb-space-xs">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+<span class="font-label-caps text-label-caps uppercase text-error font-semibold">Low-Stock Attention</span>
+</div>
+<div class="font-headline-xl text-headline-xl text-error font-bold mt-1 tracking-tight">3 SKUs</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Action required: Steel, Cables</div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined">warning</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-code text-label-code pt-space-xs bg-error-container/30 rounded-lg px-2 py-1">
+<span class="text-on-error-container">Depletion Velocity</span>
+<span class="text-error font-bold">&lt; 48 hrs safe run</span>
+</div>
+</div>
+<!-- Card 4: Reserved in Active Escrow -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-start justify-between mb-space-xs">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant font-semibold">Active Escrow Locked</span>
+<div class="font-dual-currency-primary text-dual-currency-primary text-on-surface font-bold mt-1">₦38,200,000</div>
+<div class="font-dual-currency-sats text-dual-currency-sats text-tertiary font-medium flex items-center gap-1 mt-0.5">
+<span class="text-tertiary-container font-bold">🔒</span> 53,070,300 sats locked
+          </div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">lock_clock</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-code text-label-code pt-space-xs bg-surface-container-low rounded-lg px-2 py-1">
+<span class="text-on-surface-variant">Allocated Dispatches</span>
+<span class="text-on-surface font-semibold">7 Waybills Pending</span>
+</div>
+</div>
+</section>
+<!-- Filter & Search Controls Bar -->
+<section class="bg-surface-container-lowest rounded-xl p-space-sm mb-space-md shadow-sm flex flex-col lg:flex-row items-center justify-between gap-space-sm">
+<!-- Category Pills -->
+<div class="flex items-center gap-1.5 overflow-x-auto w-full lg:w-auto pb-1 lg:pb-0 scrollbar-none">
+<button class="px-space-sm py-1.5 rounded-full bg-primary-container text-on-primary font-headline-sm text-body-sm font-semibold whitespace-nowrap shadow-sm">
+        All Materials (184 SKUs)
+      </button>
+<button class="px-space-sm py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-body-md text-body-sm whitespace-nowrap">
+        Cement &amp; Aggregates (42)
+      </button>
+<button class="px-space-sm py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-body-md text-body-sm whitespace-nowrap">
+        Steel &amp; TMT Rebar (38)
+      </button>
+<button class="px-space-sm py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-body-md text-body-sm whitespace-nowrap">
+        Cables &amp; Electrical (51)
+      </button>
+<button class="px-space-sm py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-body-md text-body-sm whitespace-nowrap">
+        Roofing Sheets (24)
+      </button>
+<button class="px-space-sm py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-body-md text-body-sm whitespace-nowrap">
+        Plumbing &amp; Valves (29)
+      </button>
+</div>
+<!-- Search Input & Quick Filters -->
+<div class="flex items-center gap-space-xs w-full lg:w-auto">
+<div class="relative flex-1 lg:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-body-md">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-sm focus:outline-none focus:bg-surface-container-lowest transition-all" placeholder="Search SKU, brand, batch ID, or bay location..." type="text"/>
+</div>
+<button class="p-2 rounded-xl bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Filter Settings">
+<span class="material-symbols-outlined text-body-md">tune</span>
+</button>
+<button class="p-2 rounded-xl bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Export Manifest">
+<span class="material-symbols-outlined text-body-md">download</span>
+</button>
+</div>
+</section>
+<!-- Inventory Table Section -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col mb-space-lg">
+<!-- Table Header Info Bar -->
+<div class="px-space-md py-space-sm bg-surface-container-low flex flex-wrap items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface">Wholesale Depot Ledger</span>
+<span class="font-label-code text-label-code px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">B2B Physical Inventory</span>
+</div>
+<div class="flex items-center gap-space-sm font-label-code text-label-code text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary-container"></span> Lightning Spot Oracle v2 Active</span>
+<span>•</span>
+<span>Auto-refreshed 2m ago</span>
+</div>
+</div>
+<!-- Responsive Table Container -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left font-body-md text-body-md text-on-surface border-collapse">
+<thead>
+<tr class="bg-surface-container font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">
+<th class="py-3 px-space-md">SKU &amp; Material Description</th>
+<th class="py-3 px-space-sm">Location / Bay</th>
+<th class="py-3 px-space-sm text-right">Physical Count</th>
+<th class="py-3 px-space-sm text-right">In Escrow</th>
+<th class="py-3 px-space-sm text-right">Available Sale</th>
+<th class="py-3 px-space-sm text-right">Unit Wholesale Price</th>
+<th class="py-3 px-space-sm">Threshold &amp; Status</th>
+<th class="py-3 px-space-sm">Batch / Compliance</th>
+<th class="py-3 px-space-md text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-none font-body-md text-body-sm">
+<!-- Row 1: Normal Cement -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex items-start gap-space-xs">
+<div class="w-9 h-9 rounded bg-surface-container flex items-center justify-center text-primary font-label-code text-label-code shrink-0">
+                  CEM
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Dangote 50kg Falcon Cement (Grade 42.5R)</span>
+<div class="flex items-center gap-1.5 font-label-code text-label-code text-on-surface-variant">
+<span class="text-primary font-semibold">CEM-DAN-42R</span>
+<span>•</span>
+<span>Palletized (50 Bags/Pallet)</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-sm">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-body-sm text-on-surface-variant">shelves</span>
+<span class="font-label-code text-label-code font-semibold">Bay 4B Silo</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Indoor Dry Zone</span>
+</td>
+<td class="py-3.5 px-space-sm text-right font-dual-currency-sats text-dual-currency-sats font-semibold text-on-surface">
+              620 Bags
+            </td>
+<td class="py-3.5 px-space-sm text-right font-dual-currency-sats text-dual-currency-sats text-tertiary font-semibold">
+              100 Bags
+            </td>
+<td class="py-3.5 px-space-sm text-right font-dual-currency-sats text-dual-currency-sats font-bold text-on-surface">
+              520 Bags
+            </td>
+<td class="py-3.5 px-space-sm text-right">
+<div class="font-dual-currency-primary text-body-md font-bold text-on-surface">₦8,200</div>
+<div class="font-dual-currency-sats text-label-code text-primary font-medium">⚡ 11,400 sats</div>
+</td>
+<td class="py-3.5 px-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-surface-tint"></span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-code text-label-code font-semibold text-on-surface">Normal</span>
+</div>
+<span class="font-label-code text-label-code text-on-surface-variant block mt-0.5">Min Threshold: 200</span>
+</td>
+<td class="py-3.5 px-space-sm">
+<span class="font-label-code text-label-code px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-semibold">DN-2024-88</span>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="material-symbols-outlined text-body-sm text-primary">verified</span>
+<span>NIS ISO 9001</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<div class="flex items-center justify-center gap-1">
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm transition-colors" title="Stock Reconciliation">Adjust</button>
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" title="Audit Log">
+<span class="material-symbols-outlined text-body-md">history</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: CRITICAL LOW STOCK Rebar -->
+<tr class="bg-error-container/10 hover:bg-error-container/20 transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex items-start gap-space-xs">
+<div class="w-9 h-9 rounded bg-error-container flex items-center justify-center text-error font-label-code text-label-code shrink-0 font-bold">
+                  STL
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Tiger TMT High-Yield Rebar 12mm (Fe 500D)</span>
+<div class="flex items-center gap-1.5 font-label-code text-label-code text-on-surface-variant">
+<span class="text-error font-semibold">STL-TMT-12M</span>
+<span>•</span>
+<span>12m Bundles (Direct Mill)</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-sm">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-body-sm text-on-surface-variant">shelves</span>
+<span class="font-label-code text-label-code font-semibold">Bay 2A Yard</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Open Crane Pad</span>
+</td>
+<td class="py-3.5 px-space-sm text-right font-dual-currency-sats text-dual-currency-sats font-semibold text-error">
+              3.5 MT
+            </td>
+<td class="py-3.5 px-space-sm text-right font-dual-currency-sats text-dual-currency-sats text-tertiary font-semibold">
+              2.0 MT
+            </td>
+<td class="py-3.5 px-space-sm text-right font-dual-currency-sats text-dual-currency-sats font-bold text-error">
+              1.5 MT
+            </td>
+<td class="py-3.5 px-space-sm text-right">
+<div class="font-dual-currency-primary text-body-md font-bold text-on-surface">₦1,150,000</div>
+<div class="font-dual-currency-sats text-label-code text-primary font-medium">⚡ 1,598,000 sats/T</div>
+</td>
+<td class="py-3.5 px-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+<span class="px-2 py-0.5 rounded bg-error text-on-error font-label-code text-label-code font-bold uppercase tracking-wider">CRITICAL LOW</span>
+</div>
+<span class="font-label-code text-label-code text-error font-medium block mt-0.5">Threshold: 5.0 MT</span>
+</td>
+<td class="py-3.5 px-space-sm">
+<span class="font-label-code text-label-code px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-semibold">BS-4449-MTC</span>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="material-symbols-outlined text-body-sm text-primary">verified_user</span>
+<span>Mill Tested (Yield 540)</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<div class="flex items-center justify-center gap-1">
+<button class="px-2.5 py-1 rounded bg-error text-on-error hover:brightness-110 font-body-sm text-body-sm font-semibold transition-all">Reorder Mill</button>
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm transition-colors">Adjust</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: LOW STOCK WARNING Cables -->
+<tr class="bg-primary-fixed/20 hover:bg-primary-fixed/30 transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex items-start gap-space-xs">
+<div class="w-9 h-9 rounded bg-surface-container flex items-center justify-center text-primary-container font-label-code text-label-code shrink-0 font-bold">
+                  ELC
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Coleman Pure Copper 4mm Single Core (100m)</span>
+<div class="flex items-center gap-1.5 font-label-code text-label-code text-on-surface-variant">
+<span class="text-primary font-semibold">ELEC-COL-4MM</span>
+<span>•</span>
+<span>Coil Pack (Red/Black)</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-sm">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-body-sm text-on-surface-variant">shelves</span>
+<span class="font-label-code text-label-code font-semibold">Rack E-12</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Secure Vault B</span>
+</td>
+<td class="py-3.5 px-space-sm text-right font-dual-currency-sats text-dual-currency-sats font-semibold text-on-surface">
+              18 Coils
+            </td>
+<td class="py-3.5 px-space-sm text-right font-dual-currency-sats text-dual-currency-sats text-tertiary font-semibold">
+              10 Coils
+            </td>
+<td class="py-3.5 px-space-sm text-right font-dual-currency-sats text-dual-currency-sats font-bold text-primary">
+              8 Coils
+            </td>
+<td class="py-3.5 px-space-sm text-right">
+<div class="font-dual-currency-primary text-body-md font-bold text-on-surface">₦44,500</div>
+<div class="font-dual-currency-sats text-label-code text-primary font-medium">⚡ 61,800 sats/coil</div>
+</td>
+<td class="py-3.5 px-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary font-label-code text-label-code font-bold">LOW STOCK</span>
+</div>
+<span class="font-label-code text-label-code text-on-surface-variant block mt-0.5">Threshold: 25 Coils</span>
+</td>
+<td class="py-3.5 px-space-sm">
+<span class="font-label-code text-label-code px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-semibold">SONCAP / ISO</span>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="material-symbols-outlined text-body-sm text-primary">electric_bolt</span>
+<span>100% Electrolytic</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<div class="flex items-center justify-center gap-1">
+<button class="px-2.5 py-1 rounded bg-primary-container text-on-primary hover:brightness-105 font-body-sm text-body-sm font-semibold transition-all">Quick Restock</button>
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-body-md">history</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Optimal Roofing -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex items-start gap-space-xs">
+<div class="w-9 h-9 rounded bg-surface-container flex items-center justify-center text-secondary font-label-code text-label-code shrink-0 font-bold">
+                  ROF
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Corrugated Aluminium Roofing 0.55mm</span>
+<div class="flex items-center gap-1.5 font-label-code text-label-code text-on-surface-variant">
+<span class="text-primary font-semibold">ROOF-ALU-055</span>
+<span>•</span>
+<span>Step-Tile Profile (Blue)</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-sm">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-body-sm text-on-surface-variant">shelves</span>
+<span class="font-label-code text-label-code font-semibold">Bay 1C Shed</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Protected Bay</span>
+</td>
+<td class="py-3.5 px-space-sm text-right font-dual-currency-sats text-dual-currency-sats font-semibold text-on-surface">
+              142 Bundles
+            </td>
+<td class="py-3.5 px-space-sm text-right font-dual-currency-sats text-dual-currency-sats text-on-surface-variant font-semibold">
+              0 Bundles
+            </td>
+<td class="py-3.5 px-space-sm text-right font-dual-currency-sats text-dual-currency-sats font-bold text-on-surface">
+              142 Bundles
+            </td>
+<td class="py-3.5 px-space-sm text-right">
+<div class="font-dual-currency-primary text-body-md font-bold text-on-surface">₦28,500</div>
+<div class="font-dual-currency-sats text-label-code text-primary font-medium">⚡ 39,500 sats/bdl</div>
+</td>
+<td class="py-3.5 px-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-code text-label-code font-semibold text-on-surface">Optimal Stock</span>
+</div>
+<span class="font-label-code text-label-code text-on-surface-variant block mt-0.5">Threshold: 30 Bundles</span>
+</td>
+<td class="py-3.5 px-space-sm">
+<span class="font-label-code text-label-code px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-semibold">AL-MILL-810</span>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="material-symbols-outlined text-body-sm text-primary">verified</span>
+<span>Alloy Spec 3003</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<div class="flex items-center justify-center gap-1">
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm transition-colors">Adjust Stock</button>
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-body-md">history</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Optimal Plumbing -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex items-start gap-space-xs">
+<div class="w-9 h-9 rounded bg-surface-container flex items-center justify-center text-tertiary font-label-code text-label-code shrink-0 font-bold">
+                  PLM
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Heavy Duty PVC Pressure Pipe 4" (5.8m)</span>
+<div class="flex items-center gap-1.5 font-label-code text-label-code text-on-surface-variant">
+<span class="text-primary font-semibold">PLM-PVC-4IN</span>
+<span>•</span>
+<span>PN 10 Rated Bell End</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-sm">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-body-sm text-on-surface-variant">shelves</span>
+<span class="font-label-code text-label-code font-semibold">Shed 3 Rack</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Pipe Stanchion</span>
+</td>
+<td class="py-3.5 px-space-sm text-right font-dual-currency-sats text-dual-currency-sats font-semibold text-on-surface">
+              290 Lengths
+            </td>
+<td class="py-3.5 px-space-sm text-right font-dual-currency-sats text-dual-currency-sats text-on-surface-variant font-semibold">
+              0 Lengths
+            </td>
+<td class="py-3.5 px-space-sm text-right font-dual-currency-sats text-dual-currency-sats font-bold text-on-surface">
+              290 Lengths
+            </td>
+<td class="py-3.5 px-space-sm text-right">
+<div class="font-dual-currency-primary text-body-md font-bold text-on-surface">₦6,800</div>
+<div class="font-dual-currency-sats text-label-code text-primary font-medium">⚡ 9,450 sats/len</div>
+</td>
+<td class="py-3.5 px-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-code text-label-code font-semibold text-on-surface">Optimal Stock</span>
+</div>
+<span class="font-label-code text-label-code text-on-surface-variant block mt-0.5">Threshold: 50 Lengths</span>
+</td>
+<td class="py-3.5 px-space-sm">
+<span class="font-label-code text-label-code px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-semibold">Class C Cleared</span>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="material-symbols-outlined text-body-sm text-primary">verified</span>
+<span>NIS 365 Standard</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<div class="flex items-center justify-center gap-1">
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm transition-colors">Adjust Stock</button>
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-body-md">history</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination & Bulk Status -->
+<div class="px-space-md py-space-sm bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-space-xs">
+<span>Showing <strong>1 to 5</strong> of 184 SKUs</span>
+<span>•</span>
+<span>Filtered: All Categories</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-2 py-1 rounded bg-surface-container text-on-surface font-semibold disabled:opacity-40" disabled="">Prev</button>
+<button class="px-2.5 py-1 rounded bg-primary-container text-on-primary font-semibold">1</button>
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-semibold">2</button>
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-semibold">3</button>
+<span class="px-1 text-on-surface-variant">...</span>
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-semibold">37</button>
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-semibold">Next</button>
+</div>
+</div>
+</section>
+<!-- Physical Yard Manifest & Stock Verification Module (Industrial Tactility Grid) -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-space-md mb-space-md">
+<!-- Visual Yard Bay Layout & Capacity Meter -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm lg:col-span-2 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Physical Storage Bay Utilization</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Alaba Yard #3 real-time volumetric occupancy &amp; gate access status</p>
+</div>
+<span class="font-label-code text-label-code px-2 py-1 rounded bg-surface-container text-on-surface font-semibold">81.4% Capacity</span>
+</div>
+<!-- Bay Graphic Representation -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs mb-space-sm">
+<div class="p-space-xs rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code font-bold text-on-surface">BAY 1C</span>
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+</div>
+<div class="mt-2 font-body-sm text-body-sm font-semibold text-on-surface">Roofing Shed</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 71%"></div>
+</div>
+<span class="font-label-code text-label-code text-on-surface-variant mt-1">71% • 142 Bdl</span>
+</div>
+<div class="p-space-xs rounded-xl bg-error-container/20 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code font-bold text-error">BAY 2A</span>
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+</div>
+<div class="mt-2 font-body-sm text-body-sm font-semibold text-error">Heavy Steel Pad</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 15%"></div>
+</div>
+<span class="font-label-code text-label-code text-error mt-1 font-semibold">15% • CRITICAL LOW</span>
+</div>
+<div class="p-space-xs rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code font-bold text-on-surface">BAY 4B</span>
+<span class="w-2 h-2 rounded-full bg-surface-tint"></span>
+</div>
+<div class="mt-2 font-body-sm text-body-sm font-semibold text-on-surface">Cement Silo</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-surface-tint h-full rounded-full" style="width: 88%"></div>
+</div>
+<span class="font-label-code text-label-code text-on-surface-variant mt-1">88% • 620 Bags</span>
+</div>
+<div class="p-space-xs rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code font-bold text-on-surface">VAULT B</span>
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+</div>
+<div class="mt-2 font-body-sm text-body-sm font-semibold text-on-surface">Electrical Wire</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 36%"></div>
+</div>
+<span class="font-label-code text-label-code text-primary mt-1 font-semibold">36% • Restock Req.</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs bg-surface-container-low rounded-xl px-space-sm py-2">
+<div class="flex items-center gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-body-md text-primary-container">forklift</span>
+<span class="font-body-sm text-body-sm">Forklift Ramp 02 Operational • Night Gate Lighting Verified</span>
+</div>
+<button class="font-label-code text-label-code text-primary font-semibold hover:underline">Re-map Bay Racks →</button>
+</div>
+</div>
+<!-- Active Physical Stock Scanner Link Widget -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Yard Hardware Link</span>
+<span class="flex items-center gap-1 font-label-code text-label-code px-2 py-0.5 rounded bg-surface-container text-primary font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            ACTIVE
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Tethered industrial scanners ready for intake reconciliation and physical pallet audit.</p>
+<div class="p-space-xs bg-surface-container-low rounded-xl flex items-center gap-space-xs mb-space-xs">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-body-md">barcode_reader</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-body-sm text-on-surface font-semibold">Honeywell HF680 (Dock 2)</span>
+<span class="font-label-code text-label-code text-on-surface-variant">Last scan: CEM-DAN-42R (4m ago)</span>
+</div>
+</div>
+<div class="p-space-xs bg-surface-container-low rounded-xl flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-body-md">qr_code_scanner</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-body-sm text-on-surface font-semibold">Zebra TC26 Terminal #04</span>
+<span class="font-label-code text-label-code text-on-surface-variant">Bay Inspection Mode • Ready</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs">
+<button class="w-full py-2.5 rounded-xl bg-on-background text-surface-bright font-headline-sm text-body-sm font-semibold hover:bg-secondary transition-colors flex items-center justify-center gap-space-xs" onclick="document.getElementById('stock-in-drawer').classList.remove('translate-x-full')">
+<span class="material-symbols-outlined text-body-md">input</span>
+<span>Launch Fast Intake Mode</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Stock-In Quick Action Slideover Drawer (Fast Intake & Spot Lock Conversion) -->
+<aside class="fixed inset-y-0 right-0 w-full sm:w-[480px] bg-surface-container-lowest shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col" id="stock-in-drawer">
+<!-- Slideover Header -->
+<div class="p-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-headline-md">local_shipping</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Stock-In Intake Manifest</h2>
+<span class="font-label-code text-label-code text-on-surface-variant">Alaba Yard #3 • Inbound Gate Receipt</span>
+</div>
+</div>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="document.getElementById('stock-in-drawer').classList.add('translate-x-full')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Slideover Form Body -->
+<div class="p-space-md flex-1 overflow-y-auto flex flex-col gap-space-md">
+<!-- Material SKU Selector -->
+<div>
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant font-semibold block mb-1">Target Material SKU *</label>
+<div class="relative">
+<select class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-on-surface font-headline-sm text-body-sm focus:outline-none focus:bg-surface-container">
+<option value="STL-TMT-12M">STL-TMT-12M - Tiger TMT Rebar 12mm (CRITICAL LOW)</option>
+<option value="ELEC-COL-4MM">ELEC-COL-4MM - Coleman Pure Copper 4mm (LOW STOCK)</option>
+<option value="CEM-DAN-42R">CEM-DAN-42R - Dangote 50kg Falcon Cement</option>
+<option value="ROOF-ALU-055">ROOF-ALU-055 - Corrugated Aluminium Roofing 0.55mm</option>
+<option value="PLM-PVC-4IN">PLM-PVC-4IN - Heavy Duty PVC Pressure Pipe 4"</option>
+</select>
+</div>
+</div>
+<!-- Supplier Waybill & Batch Number -->
+<div class="grid grid-cols-2 gap-space-xs">
+<div>
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant font-semibold block mb-1">Waybill Ref Number *</label>
+<input class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-on-surface font-label-code text-label-code focus:outline-none focus:bg-surface-container" type="text" value="WB-2024-AL-908"/>
+</div>
+<div>
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant font-semibold block mb-1">Mill Heat / Batch ID *</label>
+<input class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-on-surface font-label-code text-label-code focus:outline-none focus:bg-surface-container" type="text" value="HEAT-5542-TGR"/>
+</div>
+</div>
+<!-- Quantity Received & Yard Destination Bay -->
+<div class="grid grid-cols-2 gap-space-xs">
+<div>
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant font-semibold block mb-1">Intake Quantity *</label>
+<div class="flex items-center bg-surface-container-low rounded-xl px-2 py-1">
+<input class="w-full bg-transparent text-on-surface font-dual-currency-primary text-headline-sm focus:outline-none" step="0.1" type="number" value="10.0"/>
+<span class="font-label-code text-label-code text-on-surface-variant font-bold pr-1">MT</span>
+</div>
+</div>
+<div>
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant font-semibold block mb-1">Depot Bay Destination *</label>
+<select class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-sm focus:outline-none focus:bg-surface-container">
+<option value="Bay 2A Yard">Bay 2A Yard (Heavy Pad)</option>
+<option value="Bay 4B Silo">Bay 4B Silo (Cement)</option>
+<option value="Rack E-12">Rack E-12 (Vault B)</option>
+<option value="Bay 1C Shed">Bay 1C Shed (Aluminium)</option>
+</select>
+</div>
+</div>
+<!-- Dual Currency Unit Cost & Automated Satoshi Spot Lock Calculation -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant font-semibold">Wholesale Cost Reconciliation</span>
+<span class="font-label-code text-label-code text-primary flex items-center gap-1 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Live Oracle Spot
+          </span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs items-center">
+<div>
+<label class="font-body-sm text-body-sm text-on-surface-variant">Unit Price (Fiat ₦)</label>
+<div class="font-dual-currency-primary text-dual-currency-primary font-bold text-on-surface">₦1,150,000</div>
+</div>
+<div>
+<label class="font-body-sm text-body-sm text-on-surface-variant">Equiv. Sats Spot-Locked</label>
+<div class="font-dual-currency-sats text-dual-currency-sats font-bold text-primary">⚡ 1,598,000 sats/MT</div>
+</div>
+</div>
+<div class="pt-space-xs flex items-center justify-between font-label-code text-label-code">
+<span class="text-on-surface-variant">Total Batch Valuation:</span>
+<span class="text-on-surface font-bold">₦11,500,000 (15,980,000 sats)</span>
+</div>
+</div>
+<!-- Auto Generated Pallet QR Label Preview -->
+<div class="p-space-sm rounded-xl bg-surface-container flex items-center gap-space-sm">
+<div class="w-20 h-20 bg-surface-container-lowest rounded-lg p-1.5 flex flex-col items-center justify-center shadow-sm shrink-0">
+<!-- Geometric Mock QR Code using pure Tailwind SVGs -->
+<svg class="w-full h-full text-on-surface" fill="currentColor" viewbox="0 0 24 24">
+<path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm14-2h4v2h-4v-2zm-4 0h2v4h-2v-4zm4 4h4v4h-4v-4zm-2 2h2v2h-2v-2zm-2-2h2v2h-2v-2z"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant font-semibold">Pallet Barcode Generated</span>
+<span class="font-label-code text-label-code font-bold text-on-surface">RIB-TMT-12M-2024-88</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Compatible with Honeywell HF680 scanner and mobile dock audit.</span>
+</div>
+</div>
+<!-- Compliance Checkbox -->
+<label class="flex items-start gap-space-xs cursor-pointer select-none">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+          Confirm physical weighbridge verification and physical BS-4449 Mill Test Certificate verified at yard security gate.
+        </span>
+</label>
+</div>
+<!-- Slideover Footer Action -->
+<div class="p-space-md bg-surface-container-low flex items-center justify-end gap-space-xs">
+<button class="px-space-md py-2 rounded-xl bg-surface-container text-on-surface font-body-md text-body-md hover:bg-surface-container-high transition-colors" onclick="document.getElementById('stock-in-drawer').classList.add('translate-x-full')">
+        Cancel
+      </button>
+<button class="px-space-md py-2 rounded-xl bg-primary-container text-on-primary font-headline-sm text-headline-sm font-semibold shadow-sm hover:brightness-105 transition-all" onclick="document.getElementById('stock-in-drawer').classList.add('translate-x-full')">
+        Commit Batch to Depot Ledger
+      </button>
+</div>
+</aside>
+</div></main><footer class="w-full bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-space-md py-space-xs flex items-center justify-between text-on-surface-variant font-label-code text-label-code"><div class="flex items-center gap-space-sm"><span>Connected to Lightning Core v0.17.4</span><span>•</span><span>Hardware Barcode Scanner Linked</span><span>•</span><span>2-of-2 Escrow Custody Ready</span></div><div class="flex items-center gap-space-xs text-body-sm"><span class="w-2 h-2 rounded-full bg-primary-container"></span><span class="font-label-caps text-label-caps uppercase text-on-surface">Operational Live</span></div></footer></div></body></html>

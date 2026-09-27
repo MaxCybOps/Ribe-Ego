@@ -6,13 +6,14 @@ export const sellerRouter = Router();
 // Register a new seller (Self-serve)
 sellerRouter.post('/register', async (req, res) => {
   try {
-    const { businessName, contactEmail, contactPhone, initialLocation } = req.body;
+    const { businessName, contactEmail, contactPhone, type, initialLocation } = req.body;
     
     // Create seller and their first location in a transaction
     const seller = await prisma.$transaction(async (tx) => {
       const newSeller = await tx.seller.create({
         data: {
           businessName,
+          type: type || 'WHOLESALE',
           contactEmail,
           contactPhone,
           verificationStatus: 'PENDING',

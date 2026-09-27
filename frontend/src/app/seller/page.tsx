@@ -249,20 +249,22 @@ export default function SellerPage() {
           </span>
         </button>
 
-        <button
-          onClick={() => setActiveTab('rfq')}
-          className={`pb-3 text-xs sm:text-sm font-semibold flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
-            activeTab === 'rfq'
-              ? 'border-emerald-400 text-emerald-400'
-              : 'border-transparent text-stone-400 hover:text-stone-200'
-          }`}
-        >
-          <Sparkles className="h-4 w-4" />
-          <span>RFQ Inbound Quotes Inbox</span>
-          <span className="text-xs bg-stone-900 px-2 py-0.5 rounded-full text-stone-400 font-mono">
-            {rfqInbox.length}
-          </span>
-        </button>
+        {seller?.type !== 'SUPERMARKET' && (
+          <button
+            onClick={() => setActiveTab('rfq')}
+            className={`pb-3 text-xs sm:text-sm font-semibold flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
+              activeTab === 'rfq'
+                ? 'border-emerald-400 text-emerald-400'
+                : 'border-transparent text-stone-400 hover:text-stone-200'
+            }`}
+          >
+            <Sparkles className="h-4 w-4" />
+            <span>RFQ Inbound Quotes Inbox</span>
+            <span className="text-xs bg-stone-900 px-2 py-0.5 rounded-full text-stone-400 font-mono">
+              {rfqInbox.length}
+            </span>
+          </button>
+        )}
 
         <button
           onClick={() => setActiveTab('orders')}

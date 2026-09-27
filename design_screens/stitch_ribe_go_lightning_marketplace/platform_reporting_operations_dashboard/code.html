@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ribeègo Portal - Overview / Reporting</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#8c4f00",
+            "primary-container": "#f7931a",
+            "on-primary-container": "#241400",
+            "primary-fixed": "#ffdcbf",
+            "on-primary-fixed": "#2d1600",
+            "primary-fixed-dim": "#ffb874",
+            "surface": "#fbf8ff",
+            "surface-bright": "#fbf8ff",
+            "surface-dim": "#dad9e3",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f4f2fd",
+            "surface-container": "#eeedf7",
+            "surface-container-high": "#e8e7f1",
+            "surface-container-highest": "#e3e1ec",
+            "background": "#f8f9fc",
+            "on-surface": "#1a1b22",
+            "on-surface-variant": "#554335",
+            "secondary": "#5f5e5e",
+            "secondary-container": "#e2dfde",
+            "tertiary": "#006398",
+            "tertiary-container": "#cce5ff",
+            "on-tertiary-container": "#004368",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "outline": "#887362",
+            "outline-variant": "#dbc2ae",
+            "inverse-surface": "#1e1f26",
+            "inverse-on-surface": "#f1effa"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "md": "0.375rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem"
+          },
+          fontFamily: {
+            "sans": ["Inter", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Inter', sans-serif;
+      }
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-[#f8f9fc] text-on-surface antialiased min-h-screen">
+<!-- Enterprise Top Navigation Bar -->
+<header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-gray-200 z-50 px-6 flex items-center justify-between">
+<!-- Left: Brand + Realtime Node Badges -->
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-[#1A1A1A] flex items-center justify-center text-[#F7931A] shadow-sm">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-[17px] tracking-tight text-[#1A1B22] leading-none">Ribeègo</span>
+<span class="text-[10px] tracking-wider uppercase font-semibold text-gray-500 mt-1 font-mono">Ops &amp; Admin Portal</span>
+</div>
+</div>
+<div class="h-6 w-px bg-gray-200 hidden lg:block"></div>
+<!-- Node & Network Status Pills -->
+<div class="hidden lg:flex items-center gap-2.5">
+<div class="flex items-center gap-2 px-3 py-1 rounded-md bg-gray-50 border border-gray-200 text-xs font-mono text-gray-700">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span>Node: Synced</span>
+<span class="text-gray-400 font-sans">|</span>
+<span class="text-gray-500">v0.17.4</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-md bg-gray-50 border border-gray-200 text-xs font-mono text-gray-700">
+<span class="material-symbols-outlined text-[15px] text-sky-600">timer</span>
+<span>99.98% Uptime</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-50/80 border border-amber-200/80 text-xs font-mono text-amber-900">
+<span class="material-symbols-outlined text-[15px] text-[#F7931A]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-semibold">42.8 BTC Cap</span>
+</div>
+</div>
+</div>
+<!-- Right: Network Mode, Utilities & Super Admin Profile -->
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold font-mono">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+        MAINNET LIVE
+      </div>
+<button class="w-9 h-9 flex items-center justify-center rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors relative" title="Notifications">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-[#F7931A] rounded-full"></span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors" title="Node Terminal">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+</button>
+<div class="h-6 w-px bg-gray-200 mx-1 hidden sm:block"></div>
+<!-- Admin Profile Card -->
+<div class="flex items-center gap-2.5 pl-1">
+<div class="text-right hidden md:block leading-tight">
+<div class="text-xs font-semibold text-gray-900">Marc Sterling</div>
+<div class="text-[11px] text-gray-500 font-mono">Super Admin</div>
+</div>
+<img alt="Marc Sterling" class="w-8 h-8 rounded-full border border-gray-300 object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1UskVIahhWBv-4awxN5VFpYEjroiHjDR3H093RyvErM-ENnRq6L5lQvOf880kLfKBAtX_8bo9zWUmmmBiGdr82h5i5SgQub7fJ4sbUx2Unz1DEkXRnWtED_NPwMdwxFmGdVCrbeTD7GYlt1sjjN3kBnTcgdNsov-siSAHdYm7ZaiS_MsfJpt8kNjNWoyXkczCDTeG0zvdbTXSuobXPF3DQJpyOo3-5UL8OAGpm02BwYUDeCIzO-_YwSO-Q"/>
+</div>
+</div>
+</header>
+<!-- Left Sidebar Navigation -->
+<aside class="fixed left-0 top-16 bottom-0 w-64 bg-white border-r border-gray-200 z-40 flex flex-col justify-between py-5">
+<div class="flex flex-col gap-6 px-4">
+<div>
+<span class="px-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider font-mono">Operational Units</span>
+<nav class="mt-2.5 flex flex-col gap-1">
+<!-- Active Nav Item -->
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-[#1A1A1A] text-white font-medium text-sm transition-all shadow-sm" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px] text-[#F7931A]">analytics</span>
+<span>Overview / Telemetry</span>
+</div>
+<span class="w-1.5 h-1.5 rounded-full bg-[#F7931A]"></span>
+</a>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 font-medium text-sm transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px] text-gray-400 group-hover:text-gray-700">verified_user</span>
+<span>Seller Onboarding &amp; KYC</span>
+</div>
+<span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">3</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 font-medium text-sm transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] text-gray-400 group-hover:text-gray-700">receipt_long</span>
+<span>Ledger &amp; Escrow</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 font-medium text-sm transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px] text-gray-400 group-hover:text-gray-700">gavel</span>
+<span>RFQ &amp; Disputes</span>
+</div>
+<span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold">1</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 font-medium text-sm transition-colors group" href="#">
+<span class="material-symbols-outlined text-[19px] text-gray-400 group-hover:text-gray-700">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+</div>
+<!-- Quick Operational Filters -->
+<div>
+<span class="px-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider font-mono">Lagos Corridors</span>
+<div class="mt-2 flex flex-col gap-1 text-xs">
+<div class="flex items-center justify-between px-3 py-1.5 rounded text-gray-600 hover:bg-gray-50">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Alaba Steel Hub</span>
+<span class="font-mono text-gray-400">9 yards</span>
+</div>
+<div class="flex items-center justify-between px-3 py-1.5 rounded text-gray-600 hover:bg-gray-50">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Lekki Free Zone</span>
+<span class="font-mono text-gray-400">12 yards</span>
+</div>
+<div class="flex items-center justify-between px-3 py-1.5 rounded text-gray-600 hover:bg-gray-50">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Ikeja Central</span>
+<span class="font-mono text-gray-400">7 yards</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Daemon Footer State Card -->
+<div class="px-4">
+<div class="p-3 rounded-lg bg-gray-50 border border-gray-200 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-semibold text-gray-500 font-mono">LND DAEMON</span>
+<span class="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded font-bold">ACTIVE</span>
+</div>
+<div class="text-xs font-mono font-medium text-gray-800 truncate">Block 842,910 • 12ms ping</div>
+<div class="text-[11px] text-gray-500 flex justify-between pt-1 border-t border-gray-200/60 font-mono">
+<span>Peer channels</span>
+<span class="font-semibold text-gray-700">18 / 18</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="pl-64 pt-16">
+<main class="p-8 max-w-7xl mx-auto space-y-7">
+<!-- Executive Command Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-2 border-b border-gray-200">
+<div>
+<div class="flex items-center gap-2.5">
+<span class="text-[11px] font-bold tracking-widest text-[#F7931A] uppercase font-mono">Executive Command Center</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-[11px] font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              REALTIME TELEMETRY
+            </span>
+</div>
+<h1 class="text-2xl font-bold tracking-tight text-gray-900 mt-1">Wholesale Trade &amp; Settlement Mesh</h1>
+<p class="text-sm text-gray-500 mt-0.5">Autonomous 2-of-2 multisig escrows, depot verification pipeline, and Lightning channel liquidity across Lagos state industrial corridors.</p>
+</div>
+<!-- Controls: Currency Toggle & Action Buttons -->
+<div class="flex items-center gap-2.5 self-start lg:self-auto">
+<!-- Dual Currency Switcher -->
+<div class="flex items-center p-1 rounded-lg bg-gray-100 border border-gray-200">
+<button class="px-3 py-1 text-xs font-semibold rounded bg-white text-gray-900 shadow-sm transition-all" id="btn-fiat" onclick="switchCurrency('fiat')">
+              NGN (₦)
+            </button>
+<button class="px-3 py-1 text-xs font-semibold rounded text-gray-600 hover:text-gray-900 flex items-center gap-1 transition-all" id="btn-sats" onclick="switchCurrency('sats')">
+<span class="material-symbols-outlined text-[13px] text-[#F7931A]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+              SATS
+            </button>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs font-semibold shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+            Lagos Cluster
+          </button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#F7931A] hover:bg-[#e08413] text-white text-xs font-semibold shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[16px]">download</span>
+            Audit Export
+          </button>
+</div>
+</div>
+<!-- KPI Executive Metric Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+<!-- 1. GMV Card -->
+<div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-semibold uppercase tracking-wider text-gray-500 font-mono">Gross Merchandise Volume</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700 font-mono">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +18.4% 7d
+            </span>
+</div>
+<div>
+<div class="text-2xl font-bold text-gray-900 tracking-tight leading-tight">₦184,520,000</div>
+<div class="flex items-center gap-1.5 mt-1 text-xs font-mono text-gray-600">
+<span class="material-symbols-outlined text-[14px] text-[#F7931A]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-semibold text-gray-800">256,280,000 sats</span>
+<span class="text-gray-400">• $118,280 USD</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 font-mono">
+<span>30d Total GMV Run-rate</span>
+<span class="font-semibold text-gray-900">₦738.1M / mo</span>
+</div>
+</div>
+<!-- 2. Take-rate Revenue Card -->
+<div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-semibold uppercase tracking-wider text-gray-500 font-mono">Net Take-Rate Revenue</span>
+<span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/60 font-mono">
+              6.5% Avg Fee
+            </span>
+</div>
+<div>
+<div class="text-2xl font-bold text-gray-900 tracking-tight leading-tight">₦11,993,800</div>
+<div class="flex items-center gap-1.5 mt-1 text-xs font-mono text-gray-600">
+<span class="material-symbols-outlined text-[14px] text-[#F7931A]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-semibold text-gray-800">16,658,000 sats</span>
+<span class="text-gray-400">• Protocol Retained</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 font-mono">
+<span>Instant Routing Margin</span>
+<span class="font-semibold text-emerald-700">0.42 BTC Yield</span>
+</div>
+</div>
+<!-- 3. Active Trade Mesh -->
+<div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-semibold uppercase tracking-wider text-gray-500 font-mono">Active Lagos Trade Mesh</span>
+<span class="inline-flex items-center gap-1 text-xs font-mono font-medium text-sky-700 bg-sky-50 px-2 py-0.5 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-sky-600"></span> 4 Hubs
+            </span>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-gray-900 tracking-tight">28</span>
+<span class="text-xs font-medium text-gray-500">Verified Depots &amp; Yards</span>
+</div>
+<div class="mt-1 text-xs text-gray-700">
+<span class="font-semibold text-gray-900">342</span> Wholesale Builders &amp; Contractors
+            </div>
+</div>
+<div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 font-mono">
+<span>Key Corridors</span>
+<span class="font-medium text-gray-800">Alaba • Ikeja • Lekki • Badagry</span>
+</div>
+</div>
+<!-- 4. Lightning Health & Finality -->
+<div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-semibold uppercase tracking-wider text-gray-500 font-mono">Lightning Health</span>
+<span class="inline-flex items-center gap-1 text-xs font-mono font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+              100% ROUTING
+            </span>
+</div>
+<div>
+<div class="flex items-baseline gap-1.5">
+<span class="text-2xl font-bold text-gray-900 tracking-tight">14.8</span>
+<span class="text-xs font-mono font-bold text-[#F7931A]">BTC Inbound Cap</span>
+</div>
+<div class="mt-1 text-xs text-gray-600 flex items-center gap-2 font-mono">
+<span class="inline-flex items-center gap-1 text-gray-800 font-semibold">
+<span class="material-symbols-outlined text-[13px] text-sky-600">speed</span> 1.8s median
+              </span>
+<span class="text-gray-400">• Buffer 64%</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 font-mono">
+<span>State Rebalance</span>
+<span class="font-semibold text-emerald-700">Node-02 Optimal</span>
+</div>
+</div>
+</div>
+<!-- Middle Tier: Chart (2 Cols) + Critical Ops Queue (1 Col) -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+<!-- Interactive Settlement Chart -->
+<div class="xl:col-span-2 bg-white border border-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-100">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="text-base font-bold text-gray-900">30-Day Cumulative Settlement Volume</h2>
+<span class="text-gray-400 hover:text-gray-600 cursor-help" title="Dual on-chain 2-of-2 multisig escrows vs instant Lightning channel routing">
+<span class="material-symbols-outlined text-[16px]">help</span>
+</span>
+</div>
+<p class="text-xs text-gray-500 mt-0.5">Dual currency run-rate tracking on-chain multisig escrow releases vs instant LN sats settlement</p>
+</div>
+<div class="flex items-center gap-4 text-xs font-mono">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-[#F7931A]"></span>
+<span class="text-gray-700 font-medium">Multisig Escrows</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-[#006398]"></span>
+<span class="text-gray-700 font-medium">Instant LN Sats</span>
+</div>
+</div>
+</div>
+<!-- Chart Canvas SVG Area -->
+<div class="relative w-full h-72 my-4">
+<svg class="w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 760 220">
+<defs>
+<lineargradient id="grad-escrow-v2" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#F7931A" stop-opacity="0.32"></stop>
+<stop offset="100%" stop-color="#F7931A" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="grad-lightning-v2" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#006398" stop-opacity="0.22"></stop>
+<stop offset="100%" stop-color="#006398" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Horizontal Lines -->
+<line stroke="#f1f3f7" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="760" y1="30" y2="30"></line>
+<line stroke="#f1f3f7" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="760" y1="80" y2="80"></line>
+<line stroke="#f1f3f7" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="760" y1="130" y2="130"></line>
+<line stroke="#f1f3f7" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="760" y1="180" y2="180"></line>
+<line stroke="#e5e7eb" stroke-width="1.5" x1="0" x2="760" y1="210" y2="210"></line>
+<!-- LN Path (Blue) -->
+<path d="M0,195 C60,190 120,182 180,170 C240,158 300,152 360,135 C420,118 480,110 540,95 C600,80 660,65 760,45 L760,210 L0,210 Z" fill="url(#grad-lightning-v2)"></path>
+<path d="M0,195 C60,190 120,182 180,170 C240,158 300,152 360,135 C420,118 480,110 540,95 C600,80 660,65 760,45" stroke="#006398" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Escrow Path (Orange) -->
+<path d="M0,180 C60,165 120,145 180,130 C240,115 300,120 360,85 C420,62 480,70 540,40 C600,28 660,22 760,15 L760,210 L0,210 Z" fill="url(#grad-escrow-v2)"></path>
+<path d="M0,180 C60,165 120,145 180,130 C240,115 300,120 360,85 C420,62 480,70 540,40 C600,28 660,22 760,15" stroke="#F7931A" stroke-linecap="round" stroke-width="3"></path>
+<!-- Live Highlight Point on Day 24 -->
+<circle cx="540" cy="40" fill="#F7931A" r="6" stroke="#ffffff" stroke-width="2.5"></circle>
+<circle cx="540" cy="40" r="12" stroke="#F7931A" stroke-opacity="0.3" stroke-width="2"></circle>
+</svg>
+<!-- Floating Data Pin -->
+<div class="absolute top-2 left-2/3 -translate-x-1/2 bg-[#1A1A1A] text-white rounded-lg px-3.5 py-2 shadow-xl border border-gray-700 hidden sm:flex items-center gap-3 text-xs">
+<div>
+<div class="text-[10px] font-mono text-gray-400 uppercase">DAY 24 RECORD</div>
+<div class="font-bold text-sm text-white font-mono">₦14,820,000</div>
+</div>
+<div class="h-6 w-px bg-gray-700"></div>
+<div>
+<div class="text-[10px] font-mono text-gray-400 uppercase">LN ROUTED</div>
+<div class="font-bold text-xs text-[#F7931A] font-mono">⚡ 20,583,000 sats</div>
+</div>
+</div>
+</div>
+<!-- Bottom Time Axis -->
+<div class="flex items-center justify-between text-xs font-mono text-gray-500 pt-2 border-t border-gray-100">
+<span>Week 1 (Oct 1)</span>
+<span>Week 2 (Oct 8)</span>
+<span>Week 3 (Oct 15)</span>
+<span>Week 4 (Oct 22)</span>
+<span class="font-semibold text-gray-900 flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Today (Live Settlement)
+            </span>
+</div>
+</div>
+<!-- Critical Escalations & Actions Panel -->
+<div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-gray-100">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-rose-600 text-[20px]">warning</span>
+<h2 class="text-base font-bold text-gray-900">Escalations &amp; Actions</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 font-mono">
+                3 Pending Triage
+              </span>
+</div>
+<p class="text-xs text-gray-500 mt-2 mb-4">Immediate operational oversight required by arbiter team.</p>
+<div class="space-y-3">
+<!-- Item 1: Dispute Flagged -->
+<div class="p-3 rounded-lg bg-rose-50/50 border border-rose-200/80 flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-xs">
+<span class="font-mono font-bold text-rose-700 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span> DISPUTE #DS-8801
+                  </span>
+<span class="text-gray-400 font-mono text-[11px]">14m ago</span>
+</div>
+<div class="text-xs font-semibold text-gray-900">Badagry Yard 03: Steel Rebar Batch Mismatch</div>
+<p class="text-[11px] text-gray-600 line-clamp-1">Contractor rejects 12mm yield strength spec. Escrow ₦4,200,000 locked.</p>
+<div class="flex items-center gap-2 mt-1">
+<button class="px-2.5 py-1 text-[11px] font-semibold bg-white border border-gray-300 rounded text-gray-700 hover:bg-gray-50 transition-colors">
+                    Review Labs BOL
+                  </button>
+<button class="px-2.5 py-1 text-[11px] font-semibold bg-[#1A1A1A] text-white rounded hover:bg-black transition-colors">
+                    Intervene Multisig
+                  </button>
+</div>
+</div>
+<!-- Item 2: KYC Approvals -->
+<div class="p-3 rounded-lg bg-amber-50/50 border border-amber-200/80 flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-xs">
+<span class="font-mono font-bold text-amber-800 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> DEPOT KYC QUEUE
+                  </span>
+<span class="text-gray-500 font-mono text-[11px]">3 Yards</span>
+</div>
+<div class="text-xs font-semibold text-gray-900">Lekki Industrial Aggregate &amp; Ikeja Wire Hub</div>
+<p class="text-[11px] text-gray-600">CAC documents verified. Physical yard audit geotags confirmed.</p>
+<div class="mt-1">
+<button class="px-2.5 py-1 text-[11px] font-semibold bg-[#F7931A] text-white rounded hover:bg-[#e08413] transition-colors">
+                    Authorize 3 Depots
+                  </button>
+</div>
+</div>
+<!-- Item 3: Channel Rebalance -->
+<div class="p-3 rounded-lg bg-sky-50/60 border border-sky-200/80 flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-xs">
+<span class="font-mono font-bold text-sky-800 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-sky-600">bolt</span> CHANNEL TOPOLOGY
+                  </span>
+<span class="text-gray-500 font-mono text-[11px]">Node-Alaba-4</span>
+</div>
+<div class="text-xs font-semibold text-gray-900">Inbound Saturation Detected</div>
+<p class="text-[11px] text-gray-600">Loop out recommended (0.85 BTC) to unblock pending ₦8.2M settlements.</p>
+<div class="mt-1">
+<button class="px-2.5 py-1 text-[11px] font-semibold bg-white border border-gray-300 rounded text-gray-700 hover:bg-gray-50 transition-colors">
+                    Trigger Submarine Loop
+                  </button>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 text-right border-t border-gray-100 mt-2">
+<a class="inline-flex items-center gap-1 text-xs font-semibold text-[#8c4f00] hover:text-[#f7931a] transition-colors font-mono" href="#">
+<span>Open Full Operations Log</span>
+<span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Lower Tier: Escrow Watchtower Table (3 Cols) + Category Mix (1 Col) -->
+<div class="grid grid-cols-1 xl:grid-cols-4 gap-6">
+<!-- Live Escrow Watchtower (3 Cols) -->
+<div class="xl:col-span-3 bg-white border border-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-100">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="text-base font-bold text-gray-900">Live Trade Escrow Watchtower</h2>
+<span class="text-xs font-mono bg-gray-100 text-gray-700 px-2 py-0.5 rounded border border-gray-200">
+                    Multisig &amp; HTLC Mesh
+                  </span>
+</div>
+<p class="text-xs text-gray-500 mt-0.5">Active wholesale consignments across Lagos state with real-time waypoint telemetry</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-2 text-[17px] text-gray-400">search</span>
+<input class="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:ring-1 focus:ring-[#F7931A] focus:border-[#F7931A] w-56" placeholder="Search order, driver, corridor..." type="text"/>
+</div>
+<button class="p-1.5 rounded-lg border border-gray-300 hover:bg-gray-50 text-gray-600 transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto mt-4">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="bg-gray-50 text-gray-500 uppercase tracking-wider font-mono text-[11px] border-y border-gray-200">
+<th class="py-2.5 px-3">Order / Manifest</th>
+<th class="py-2.5 px-3">Depot → Destination</th>
+<th class="py-2.5 px-3">Escrow Value</th>
+<th class="py-2.5 px-3">Hauler Radar &amp; ETA</th>
+<th class="py-2.5 px-3">Escrow State</th>
+<th class="py-2.5 px-3 text-right">Audit</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100">
+<!-- Row 1 -->
+<tr class="hover:bg-gray-50/80 transition-colors">
+<td class="py-3 px-3 align-top">
+<div class="font-mono font-bold text-gray-900">#RB-9042</div>
+<div class="text-gray-500 text-[11px] mt-0.5">400 Bags Elephant Cement</div>
+</td>
+<td class="py-3 px-3 align-top">
+<div class="font-medium text-gray-900">Oga Musa Depot (Ikeja)</div>
+<div class="text-gray-500 text-[11px] flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[13px] text-gray-400">arrow_forward</span>
+                        Lekki Phase 1 Site 4B
+                      </div>
+</td>
+<td class="py-3 px-3 align-top font-mono">
+<div class="font-bold text-gray-900 text-sm">₦3,600,000</div>
+<div class="text-[11px] text-[#F7931A] font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">bolt</span> 5,000,000 sats
+                      </div>
+</td>
+<td class="py-3 px-3 align-top">
+<div class="font-medium text-gray-900">Kabiru S. (MACK-829)</div>
+<div class="text-[11px] font-mono text-emerald-700 flex items-center gap-1 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        8.4km away • ETA 28m
+                      </div>
+</td>
+<td class="py-3 px-3 align-top">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+<span class="material-symbols-outlined text-[12px]">lock</span> 2-of-2 Multisig
+                      </span>
+<div class="text-[10px] text-gray-400 font-mono mt-0.5">PIN Lock Verified</div>
+</td>
+<td class="py-3 px-3 align-top text-right">
+<button class="p-1 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors" title="Inspect Multisig Contract">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-gray-50/80 transition-colors">
+<td class="py-3 px-3 align-top">
+<div class="font-mono font-bold text-gray-900">#RB-9039</div>
+<div class="text-gray-500 text-[11px] mt-0.5">18 MT TMT High-Yield Rebar</div>
+</td>
+<td class="py-3 px-3 align-top">
+<div class="font-medium text-gray-900">Alaba Heavy Steel Hub</div>
+<div class="text-gray-500 text-[11px] flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[13px] text-gray-400">arrow_forward</span>
+                        Victoria Island Tech Park
+                      </div>
+</td>
+<td class="py-3 px-3 align-top font-mono">
+<div class="font-bold text-gray-900 text-sm">₦14,400,000</div>
+<div class="text-[11px] text-[#F7931A] font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">bolt</span> 20,000,000 sats
+                      </div>
+</td>
+<td class="py-3 px-3 align-top">
+<div class="font-medium text-gray-900">Emeka N. (FL-4402-LG)</div>
+<div class="text-[11px] font-mono text-sky-700 flex items-center gap-1 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                        3.1km away • Toll Bridge
+                      </div>
+</td>
+<td class="py-3 px-3 align-top">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-sky-50 text-sky-800 border border-sky-200">
+<span class="material-symbols-outlined text-[12px]">toll</span> HTLC Held
+                      </span>
+<div class="text-[10px] text-gray-400 font-mono mt-0.5">Preimage Awaited</div>
+</td>
+<td class="py-3 px-3 align-top text-right">
+<button class="p-1 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors" title="Inspect Hash Time Lock">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Disputed -->
+<tr class="bg-rose-50/40 hover:bg-rose-50/70 transition-colors">
+<td class="py-3 px-3 align-top">
+<div class="font-mono font-bold text-rose-700 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">flag</span> #RB-8801
+                      </div>
+<div class="text-gray-500 text-[11px] mt-0.5">Heavy Gauge Copper Bundles</div>
+</td>
+<td class="py-3 px-3 align-top">
+<div class="font-medium text-gray-900">Badagry Warehouse Yard 03</div>
+<div class="text-gray-500 text-[11px] flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[13px] text-gray-400">arrow_forward</span>
+                        Ikeja Power Substation
+                      </div>
+</td>
+<td class="py-3 px-3 align-top font-mono">
+<div class="font-bold text-gray-900 text-sm">₦4,200,000</div>
+<div class="text-[11px] text-[#F7931A] font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">bolt</span> 5,833,330 sats
+                      </div>
+</td>
+<td class="py-3 px-3 align-top">
+<div class="font-medium text-rose-800">Yard Inspection Bay</div>
+<div class="text-[11px] font-mono text-rose-600 flex items-center gap-1 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                        Stationary • Dispute Active
+                      </div>
+</td>
+<td class="py-3 px-3 align-top">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-rose-100 text-rose-800 border border-rose-300">
+                        Frozen Multisig
+                      </span>
+<div class="text-[10px] text-rose-700 font-mono mt-0.5">Arbiter Assigned</div>
+</td>
+<td class="py-3 px-3 align-top text-right">
+<button class="px-2 py-1 text-[11px] font-semibold font-mono rounded bg-rose-600 hover:bg-rose-700 text-white transition-colors">
+                        Resolve
+                      </button>
+</td>
+</tr>
+<!-- Row 4: Finalized -->
+<tr class="hover:bg-gray-50/80 transition-colors">
+<td class="py-3 px-3 align-top">
+<div class="font-mono font-bold text-gray-900">#RB-9031</div>
+<div class="text-gray-500 text-[11px] mt-0.5">Granite Aggregates (30 Tons)</div>
+</td>
+<td class="py-3 px-3 align-top">
+<div class="font-medium text-gray-900">Lekki Quarry Central</div>
+<div class="text-gray-500 text-[11px] flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[13px] text-emerald-600">done</span>
+                        Epe Highway Junction 2
+                      </div>
+</td>
+<td class="py-3 px-3 align-top font-mono">
+<div class="font-bold text-gray-900 text-sm">₦1,850,000</div>
+<div class="text-[11px] text-[#F7931A] font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">bolt</span> 2,569,400 sats
+                      </div>
+</td>
+<td class="py-3 px-3 align-top">
+<div class="font-medium text-gray-900">Suleiman B.</div>
+<div class="text-[11px] font-mono text-gray-500 mt-0.5">Waybill Signed &amp; Released</div>
+</td>
+<td class="py-3 px-3 align-top">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-gray-100 text-gray-800 border border-gray-200">
+<span class="material-symbols-outlined text-[12px] text-emerald-600">done_all</span> Released 0.2s
+                      </span>
+<div class="text-[10px] text-gray-400 font-mono mt-0.5">Tx #04f8...b89</div>
+</td>
+<td class="py-3 px-3 align-top text-right">
+<button class="p-1 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors" title="View Settlement Receipt">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-mono text-gray-500">
+<span>Showing 4 active consignments of 38 today</span>
+<a class="text-[#8c4f00] hover:text-[#f7931a] font-semibold" href="#">View All Waybills →</a>
+</div>
+</div>
+<!-- Category Mix & Corridor Allocation (1 Col) -->
+<div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-gray-100">
+<h2 class="text-base font-bold text-gray-900">Category Mix</h2>
+<span class="text-xs font-mono text-gray-500">Lagos Q4</span>
+</div>
+<p class="text-xs text-gray-500 mt-2">Wholesale GMV allocation across traded commodities</p>
+<!-- Donut Chart -->
+<div class="relative flex items-center justify-center my-6">
+<svg class="w-40 h-40 -rotate-90 transform" viewbox="0 0 100 100">
+<!-- Base Circle -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#f1f3f7" stroke-width="11"></circle>
+<!-- Cement 54% (Circumference ~ 238.7 -> 128.8) -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#F7931A" stroke-dasharray="128.8 238.7" stroke-dashoffset="0" stroke-linecap="round" stroke-width="11"></circle>
+<!-- Steel 28% -> 66.8 -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#1A1B22" stroke-dasharray="66.8 238.7" stroke-dashoffset="-131" stroke-linecap="round" stroke-width="11"></circle>
+<!-- Electrical 18% -> 43.0 -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#006398" stroke-dasharray="43.0 238.7" stroke-dashoffset="-200" stroke-linecap="round" stroke-width="11"></circle>
+</svg>
+<div class="absolute flex flex-col items-center justify-center text-center">
+<span class="text-[10px] uppercase tracking-wider text-gray-400 font-mono font-semibold">LEADER</span>
+<span class="text-2xl font-bold text-gray-900 font-sans leading-none mt-0.5">54%</span>
+<span class="text-xs font-mono font-semibold text-[#F7931A] mt-1">Cement</span>
+</div>
+</div>
+<!-- Category Legend Bars -->
+<div class="space-y-3 pt-1">
+<div>
+<div class="flex items-center justify-between text-xs mb-1">
+<span class="font-medium text-gray-800 flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-[#F7931A]"></span> Cement &amp; Aggregates
+                  </span>
+<span class="font-mono font-bold text-gray-900">54%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-gray-100 overflow-hidden">
+<div class="h-full bg-[#F7931A] rounded-full" style="width: 54%"></div>
+</div>
+<div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+<span>₦99.64M Volume</span>
+<span>⚡ 138.4M sats</span>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between text-xs mb-1">
+<span class="font-medium text-gray-800 flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-[#1A1B22]"></span> Steel &amp; TMT Rebar
+                  </span>
+<span class="font-mono font-bold text-gray-900">28%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-gray-100 overflow-hidden">
+<div class="h-full bg-[#1A1B22] rounded-full" style="width: 28%"></div>
+</div>
+<div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+<span>₦51.66M Volume</span>
+<span>⚡ 71.7M sats</span>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between text-xs mb-1">
+<span class="font-medium text-gray-800 flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-[#006398]"></span> Electrical &amp; Cable
+                  </span>
+<span class="font-mono font-bold text-gray-900">18%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-gray-100 overflow-hidden">
+<div class="h-full bg-[#006398] rounded-full" style="width: 18%"></div>
+</div>
+<div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+<span>₦33.21M Volume</span>
+<span>⚡ 46.1M sats</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-5 p-2.5 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-between text-xs">
+<div class="flex items-center gap-1.5 font-mono text-gray-700">
+<span class="material-symbols-outlined text-emerald-600 text-[16px]">verified</span>
+<span>SONCAP Standard</span>
+</div>
+<span class="text-gray-500 font-mono text-[11px]">100% Inspected</span>
+</div>
+</div>
+</div>
+<!-- Physical Asset Verification Showcase: Lagos Field Corridors -->
+<div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-100">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#F7931A] text-[22px]">warehouse</span>
+<h2 class="text-base font-bold text-gray-900">Live Physical Yard Telemetry &amp; Depot Ingestion</h2>
+</div>
+<p class="text-xs text-gray-500 mt-0.5">On-site verification teams deploying GPS geofenced weighbridge gates with instantaneous BOL hash commitments.</p>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs font-semibold font-mono transition-colors">
+<span class="material-symbols-outlined text-[16px]">map</span>
+<span>View Lagos Mesh Geofence</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
+<!-- Depot 1: Alaba Hub -->
+<div class="rounded-lg border border-gray-200 bg-white overflow-hidden group hover:shadow-md transition-shadow">
+<div class="relative h-40 w-full overflow-hidden bg-gray-100">
+<img alt="Alaba International Steel Depot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTeeNLXtu8ukCZ6_t3AHQY3mxNRUDSsmbBVMUn8YToP-D2sMBSWy3hjz0liEQUYAe7uUnng-d0pIFscCAM9w3ly3xH2ravRPuckhTuyHl136xO5QIRx4GC91Ba3XBpaKMr0Wp4FN2wtWwGwDmjx4MeBxlcg51sSVYwRxuO7Yx8jHVywvDZ7CWC85eQoJQ-GFLmVXptNjzx5vMhkI00C-5lwuAQ34iUT7T0Md3booSjJGKC03fW-Rsv"/>
+<div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-white font-mono text-[10px] font-semibold">
+                Alaba Steel Corridors
+              </div>
+<div class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-white/95 text-gray-900 font-mono text-[11px] font-bold shadow-sm">
+                9 Yards Linked
+              </div>
+</div>
+<div class="p-4">
+<div class="flex items-center justify-between mb-1">
+<h3 class="text-sm font-bold text-gray-900">Alaba Hub 01</h3>
+<span class="text-xs font-mono font-bold text-[#F7931A]">⚡ 94.2M sats</span>
+</div>
+<p class="text-xs text-gray-500 leading-relaxed">Continuous scale sensors active. 42 articulated trucks processed in last 24h.</p>
+<div class="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between text-[11px] font-mono text-gray-500">
+<span class="text-emerald-700 font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Gate Automated
+                </span>
+<span>Audit: 100% Match</span>
+</div>
+</div>
+</div>
+<!-- Depot 2: Lekki Aggregates -->
+<div class="rounded-lg border border-gray-200 bg-white overflow-hidden group hover:shadow-md transition-shadow">
+<div class="relative h-40 w-full overflow-hidden bg-gray-100">
+<img alt="Lekki Coastal Terminal" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWbwp5A8WmwEKpzqcfC4ize3aC9QZE3UrwlZjm-MNP5w93ctLwgUuYz54guEG_UPurPVzWe4rmo11xmpoT2VklLDJhaze2enbPDT8XgIBDl3jGetlzMYGmQ1TxNI_wiqGU4oGJlMxtuVU9xoXO5kX0dqTL0xcmGzOP8-NKyUCnPpvoSEXnxQ627O76bKvIu-MuEDaSVeGDoszLE3O-BJ0ZYD4_BIOFMlWBOeqB2fGrj28tJNztti_i"/>
+<div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-white font-mono text-[10px] font-semibold">
+                Lekki Free Zone East
+              </div>
+<div class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-white/95 text-gray-900 font-mono text-[11px] font-bold shadow-sm">
+                12 Depots Linked
+              </div>
+</div>
+<div class="p-4">
+<div class="flex items-center justify-between mb-1">
+<h3 class="text-sm font-bold text-gray-900">Lekki Aggregates</h3>
+<span class="text-xs font-mono font-bold text-[#F7931A]">⚡ 112.5M sats</span>
+</div>
+<p class="text-xs text-gray-500 leading-relaxed">Automated bill-of-lading scanner operating at zero failure rate. Direct port link.</p>
+<div class="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between text-[11px] font-mono text-gray-500">
+<span class="text-emerald-700 font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Weighbridge Live
+                </span>
+<span>Audit: 100% Match</span>
+</div>
+</div>
+</div>
+<!-- Depot 3: Ikeja Wire Terminal -->
+<div class="rounded-lg border border-gray-200 bg-white overflow-hidden group hover:shadow-md transition-shadow">
+<div class="relative h-40 w-full overflow-hidden bg-gray-100">
+<img alt="Ikeja Industrial Copper Terminal" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtrz_J8SLvdUqMv3RsdoF_DWofz4NzynRGHjZnggxo0PBUxMmnPtgfEcf2mJalj39PqbgnXA0NMUnIlRTn3uI-5SBz046dN9vfGAW8Pg6VyMrq5VEM5gCw1eOd0n1eMEhrOR74_ir7bOsPaVo-SOa7dbtCfcV0yvCZmHOFRAkRPDY1QStvnBtLktk9hSU4joXdUMVL0X_8uoRaUMoP7-U5_Z_mT6bz62iFvkBcaG7SVBaMN3ehWyEq"/>
+<div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-white font-mono text-[10px] font-semibold">
+                Ikeja Central Depot
+              </div>
+<div class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-white/95 text-gray-900 font-mono text-[11px] font-bold shadow-sm">
+                7 Yards Linked
+              </div>
+</div>
+<div class="p-4">
+<div class="flex items-center justify-between mb-1">
+<h3 class="text-sm font-bold text-gray-900">Ikeja Wire Terminal</h3>
+<span class="text-xs font-mono font-bold text-[#F7931A]">⚡ 49.5M sats</span>
+</div>
+<p class="text-xs text-gray-500 leading-relaxed">Copper purity lab verification linked with on-chain cryptographic certificate release.</p>
+<div class="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between text-[11px] font-mono text-gray-500">
+<span class="text-emerald-700 font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Lab Verified
+                </span>
+<span>Certificate Hash On-chain</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    function switchCurrency(mode) {
+      const btnFiat = document.getElementById('btn-fiat');
+      const btnSats = document.getElementById('btn-sats');
+      if (mode === 'fiat') {
+        btnFiat.className = "px-3 py-1 text-xs font-semibold rounded bg-white text-gray-900 shadow-sm transition-all";
+        btnSats.className = "px-3 py-1 text-xs font-semibold rounded text-gray-600 hover:text-gray-900 flex items-center gap-1 transition-all";
+      } else {
+        btnSats.className = "px-3 py-1 text-xs font-semibold rounded bg-white text-gray-900 shadow-sm flex items-center gap-1 transition-all";
+        btnFiat.className = "px-3 py-1 text-xs font-semibold rounded text-gray-600 hover:text-gray-900 transition-all";
+      }
+    }
+  </script>
+</body></html>

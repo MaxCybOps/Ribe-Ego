@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary": "#006398", "on-secondary-fixed": "#1c1b1b", "on-secondary-fixed-variant": "#474746", "surface-container-highest": "#e3e1ec", "surface-tint": "#8c4f00", "primary": "#8c4f00", "on-tertiary": "#ffffff", "primary-fixed-dim": "#ffb874", "inverse-on-surface": "#f1effa", "surface-container-lowest": "#ffffff", "secondary": "#5f5e5e", "error": "#ba1a1a", "on-background": "#1a1b22", "surface": "#fbf8ff", "inverse-primary": "#ffb874", "tertiary-fixed": "#cce5ff", "on-secondary-container": "#636262", "on-primary": "#ffffff", "inverse-surface": "#2f3038", "secondary-fixed": "#e5e2e1", "on-primary-fixed": "#2d1600", "on-surface-variant": "#554335", "on-tertiary-fixed-variant": "#004b73", "on-error": "#ffffff", "on-surface": "#1a1b22", "error-container": "#ffdad6", "on-tertiary-container": "#004368", "secondary-fixed-dim": "#c8c6c5", "surface-variant": "#e3e1ec", "surface-bright": "#fbf8ff", "surface-container": "#eeedf7", "tertiary-container": "#54b2f8", "surface-container-low": "#f4f2fd", "surface-dim": "dad9e3", "secondary-container": "#e2dfde", "on-primary-container": "#603500", "on-error-container": "#93000a", "on-primary-fixed-variant": "#6b3b00", "on-tertiary-fixed": "#001d31", "on-secondary": "#ffffff", "background": "#fbf8ff", "primary-container": "#f7931a", "tertiary-fixed-dim": "#93ccff", "surface-container-high": "#e8e7f1", "primary-fixed": "#ffdcbf", "outline-variant": "#dbc2ae", "outline": "#887362" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-3xl": "4rem", "space-2xl": "3rem", "space-xl": "2rem", "space-md": "1rem", "grid-gutter": "1rem", "space-xs": "0.5rem", "grid-margin-mobile": "1rem", "space-xxs": "0.25rem", "grid-margin-desktop": "2rem", "space-sm": "0.75rem", "space-lg": "1.5rem" }, "fontFamily": { "body-sm": ["Inter"], "label-caps": ["Inter"], "dual-currency-sats": ["JetBrains Mono"], "headline-lg": ["Inter"], "dual-currency-primary": ["Inter"], "label-code": ["JetBrains Mono"], "body-lg": ["Inter"], "headline-sm": ["Inter"], "headline-xl": ["Inter"], "headline-md": ["Inter"], "headline-xl-mobile": ["Inter"], "headline-lg-mobile": ["Inter"], "body-md": ["Inter"] }, "fontSize": { "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }], "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" }], "dual-currency-sats": ["13px", { "lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "dual-currency-primary": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-code": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "body-lg": ["16px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-xl-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-grid-margin-mobile flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-xs"><img alt="Ribeègo Brand Mark" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WVeCHgkvuYTrEXaduy0Sdi8g9ATA8GZ81BAP_w824ClKZlA9sdwW-sl8Y1fqIgtPnTa4u4KEn1Fc_6949Y_FzPQyI5TLHdRJs87n_1P6XO7X2eyG1itf06gdhVqzP36eHO_C7Pjavmr03KDwrF23pN5w_bIYJz-qLnzb-7KbRxX55GNQ6K7-HSqFsXgeAWpGr8V5yiA3ieSqm1Qm-Y2AT2fKCD6TKfLXFecQPVD1HcWonMdsHN2lipvfI"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface font-bold leading-none tracking-tight">Ribeègo</span><div class="flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-[12px] text-primary-container leading-none">bolt</span><span class="font-label-caps text-label-caps uppercase text-secondary">LN Wholesale</span></div></div></div><div class="flex items-center gap-space-xs"><div class="hidden sm:flex items-center gap-1 bg-surface-container px-space-xs py-1 rounded-full text-on-surface-variant"><span class="material-symbols-outlined text-[14px] text-secondary">location_on</span><span class="font-body-sm text-body-sm text-on-surface-variant">Lagos Hub • Ikeja &amp; Alaba</span></div><button class="w-11 h-11 flex items-center justify-center relative active:scale-[0.98] transition-transform rounded-full focus:outline-none"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjxE0Bj1IbPrlkntx3Hb72Olt3xunEmOhRr729JQ6aGCtFSSKHKmqWprDTTX_D4RTN5rrgD02yUe0JlAHNO9rqdiATY-mpvyRQi-gkezUOrFHnv-kp4Twg37brpErxly3g1qtnbMB80rV9_Kid-3sHNmJYRTgReXvh1oEhwRlwVoAYgGF0m15wwfFe8K9Q6spfzpik1gzlgYb2Tdm_3TfQPYortCbZ-GwEdHol6YFIr84Z2ItYxU2g"/><span class="absolute bottom-1 right-1 w-2.5 h-2.5 bg-primary-container rounded-full ring-2 ring-surface"></span></button></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full px-grid-margin-mobile pb-space-2xl gap-space-md">
+<!-- Breadcrumb & Order Status Header -->
+<section class="flex flex-col gap-space-xs mt-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<a class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+</a>
+<div class="flex items-center gap-1.5 bg-surface-container px-space-xs py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-code text-label-code text-on-surface uppercase tracking-wider font-semibold">Live Manifest #RB-9042</span>
+</div>
+</div>
+<button class="flex items-center gap-1 px-space-xs py-1 bg-surface-container hover:bg-surface-container-high rounded-full transition-all text-on-surface-variant active:scale-95">
+<span class="material-symbols-outlined text-[16px] text-tertiary">share</span>
+<span class="font-body-sm text-body-sm text-on-surface">Waybill</span>
+</button>
+</div>
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-secondary">Logistics Milestone</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold tracking-tight mt-0.5">En Route to Site</h1>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps uppercase text-primary font-semibold">Estimated Arrival</span>
+<span class="font-dual-currency-primary text-dual-currency-primary text-primary-container font-bold">2:15 PM</span>
+<span class="font-dual-currency-sats text-dual-currency-sats text-secondary">~38 mins remaining</span>
+</div>
+</div>
+<!-- Live Speed & Distance Telemetry Banner -->
+<div class="mt-space-sm grid grid-cols-3 gap-space-xs bg-surface-container-low p-space-xs rounded-lg">
+<div class="flex flex-col items-center justify-center text-center py-1">
+<span class="font-label-caps text-label-caps uppercase text-secondary text-[10px]">Distance</span>
+<span class="font-label-code text-label-code font-bold text-on-surface">8.4 km</span>
+</div>
+<div class="flex flex-col items-center justify-center text-center py-1 bg-surface-container rounded">
+<span class="font-label-caps text-label-caps uppercase text-secondary text-[10px]">Average Speed</span>
+<span class="font-label-code text-label-code font-bold text-on-surface">34 km/h</span>
+</div>
+<div class="flex flex-col items-center justify-center text-center py-1">
+<span class="font-label-caps text-label-caps uppercase text-secondary text-[10px]">Route Segment</span>
+<span class="font-label-code text-label-code font-bold text-on-surface truncate max-w-[80px]">Lekki-Epe</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Live Map View Card with Dynamic Overlay -->
+<section class="relative w-full rounded-xl overflow-hidden shadow-sm bg-surface-container-lowest">
+<div class="w-full h-52 bg-cover bg-center" data-location="Lekki-Epe Expressway, Lagos, Nigeria" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBNHcKRAvGH6-dqAaAUjpPt5uSb3Gx4qgYfiRSUKrafncgijlCpmLk65FVfDGeEVuvk7xhWIbAydgvrptIEgp_cNalIDUpAqMDQyYSoZW_EFGUzviqn1hELGwtd65m_wmT3o_60Sc8ra70fTre533xoD5-QHWomV8XjUIi4war0FjV9hiSO0l7Iu5ued6KmT4YZsjt3vQhG8v5Z9Rsde569KdV8o-lC6p3EBCnh_lUqakowEtzh96un')"></div>
+<!-- Gradient Map Scrim -->
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/90 via-transparent to-black/30 pointer-events-none"></div>
+<!-- Top Left Route Tag -->
+<div class="absolute top-space-xs left-space-xs flex items-center gap-1.5 bg-surface/95 backdrop-blur-md px-space-xs py-1 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-primary-container text-[16px]">local_shipping</span>
+<span class="font-label-code text-label-code text-on-surface font-semibold">Flatbed Heavy Freight</span>
+</div>
+<!-- Top Right Satellite/GPS Lock -->
+<div class="absolute top-space-xs right-space-xs flex items-center gap-1 bg-surface/95 backdrop-blur-md px-space-xs py-1 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-tertiary">satellite_alt</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant text-[10px]">GPS Transponder Live</span>
+</div>
+<!-- Bottom Overlay with Destination -->
+<div class="absolute bottom-0 inset-x-0 p-space-sm flex items-end justify-between">
+<div class="flex flex-col text-inverse-on-surface">
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase tracking-wider">Drop-off Destination</span>
+<span class="font-headline-sm text-headline-sm font-semibold text-inverse-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-primary-container">location_on</span>
+          Plot 14, Lekki Phase 2 Site
+        </span>
+<span class="font-body-sm text-body-sm text-surface-container-highest">Gate 3 Commercial Offloading Bay</span>
+</div>
+<button class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md active:scale-95 transition-transform" onclick="alert('Expanding full-screen GPS telemetry stream.')">
+<span class="material-symbols-outlined text-[20px]">explore</span>
+</button>
+</div>
+</section>
+<!-- Driver & Truck Vehicle Manifest Card -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Carrier Assignment</span>
+<span class="bg-primary-fixed text-on-primary-fixed text-[11px] font-label-caps uppercase px-2 py-0.5 rounded-full font-bold">Priority Flatbed</span>
+</div>
+<div class="flex items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover shadow-inner" data-alt="High-resolution portrait of an experienced Nigerian male logistics logistics fleet driver named Kabiru wearing safety uniform, warm outdoor natural lighting, Lagos commercial trade depot in background, realistic cinematic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjR2b3WDLsRzxJ5eJ4jwsOEP8oG0WvabpEOUO68Pw8iLaPojUVyWBX5e5P6XPygRhuTfrpArxQ4XegWUY7vQSulAZOutDM_-vgGdWfq9Wq6iC8rf8VrFr_BQXCqs5zmNOa0WYV06FWKsvMxsbcrAt9ryXpxRK-y_TRR_JrZWYg7U-d2cZ-7mSYgWnZY5vnh6j0uOee2p_gEFjMma9WL2I8T0ZfMAKJd5qlnYyNylpjXgsITvcct9rY"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-tertiary-container rounded-full ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Kabiru S.</span>
+<span class="material-symbols-outlined text-tertiary text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Lead Fleet Hauler • 940+ Hauls</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<a class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors active:scale-95" href="tel:+2348005550192">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</a>
+<button class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors active:scale-95" onclick="alert('Opening dispatch radio chat with Kabiru.')">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-xs pt-space-xs bg-surface-container-low p-space-xs rounded-lg">
+<div class="flex flex-col pl-1">
+<span class="font-label-caps text-label-caps text-secondary uppercase text-[10px]">Flatbed Plate No.</span>
+<span class="font-label-code text-label-code font-bold text-on-surface">LAG-482-XA</span>
+</div>
+<div class="flex flex-col pl-1">
+<span class="font-label-caps text-label-caps text-secondary uppercase text-[10px]">Tonnage Capacity</span>
+<span class="font-label-code text-label-code font-bold text-on-surface">30 Tonnes Rated</span>
+</div>
+</div>
+</section>
+<!-- High-Clarity Fulfillment Stepper -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Fulfillment Milestones</h2>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px] text-primary-container">bolt</span>
+<span class="font-label-code text-label-code text-on-surface font-semibold text-[11px]">Step 3 of 4</span>
+</div>
+</div>
+<!-- Stepper Container -->
+<div class="relative flex flex-col gap-space-md pl-1">
+<!-- Step 1: Paid -->
+<div class="relative flex items-start gap-space-sm group">
+<div class="flex flex-col items-center self-stretch">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container z-10">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="w-0.5 h-full bg-outline-variant/60 my-1"></div>
+</div>
+<div class="flex flex-col pb-1 flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Instant Escrow Funded</span>
+<span class="font-label-code text-label-code text-secondary text-[11px]">11:42 AM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Settled via Lightning Invoice • Block height <span class="font-label-code text-label-code font-semibold">#859,210</span>
+</p>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="bg-surface-container px-1.5 py-0.5 rounded text-[11px] font-label-code text-secondary">TXID: 8fa4...c992</span>
+<span class="text-tertiary font-body-sm text-body-sm text-[11px] font-medium flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">lock</span> Cryptographically Locked
+            </span>
+</div>
+</div>
+</div>
+<!-- Step 2: Preparing & Loading -->
+<div class="relative flex items-start gap-space-sm group">
+<div class="flex flex-col items-center self-stretch">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container z-10">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="w-0.5 h-full bg-primary-container my-1"></div>
+</div>
+<div class="flex flex-col pb-1 flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Inspected &amp; Loaded</span>
+<span class="font-label-code text-label-code text-secondary text-[11px]">12:15 PM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Crane loaded onto Flatbed Truck <span class="font-label-code text-label-code text-on-surface font-semibold">LAG-482-XA</span>. Certified weight: 7.0 Metric Tonnes.
+          </p>
+</div>
+</div>
+<!-- Step 3: Out for Delivery (Active) -->
+<div class="relative flex items-start gap-space-sm group">
+<div class="flex flex-col items-center self-stretch">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center z-10 shadow-md ring-4 ring-primary-fixed">
+<span class="material-symbols-outlined text-[16px] animate-pulse">local_shipping</span>
+</div>
+<div class="w-0.5 h-full bg-surface-container-high my-1"></div>
+</div>
+<div class="flex flex-col pb-1 flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">En Route to Lekki</span>
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed text-[11px] font-label-caps px-2 py-0.5 rounded font-bold">In Transit</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Driver Kabiru S. cleared Lekki-Epe Toll plaza. Traffic moving steadily at 34 km/h.
+          </p>
+<div class="mt-2 bg-surface-container-low p-space-xs rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">av_timer</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">ETA 2:15 PM</span>
+</div>
+<span class="font-label-code text-label-code text-secondary text-[11px]">Updated 2m ago</span>
+</div>
+</div>
+</div>
+<!-- Step 4: Delivered & Inspected (Pending) -->
+<div class="relative flex items-start gap-space-sm group">
+<div class="flex flex-col items-center self-stretch">
+<div class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-secondary z-10">
+<span class="material-symbols-outlined text-[16px]">domain_verification</span>
+</div>
+</div>
+<div class="flex flex-col pb-1 flex-1 min-w-0 opacity-75">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Delivery &amp; Escrow Release</span>
+<span class="font-label-caps text-label-caps text-secondary text-[10px]">Awaiting Arrival</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-0.5">
+            Requires digital weigh-bridge verification, offload count, and cryptographic receiver pin sign-off.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Fulfilling Merchant Yard Card -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Origin Merchant Facility</span>
+<span class="flex items-center gap-1 text-[11px] font-label-caps uppercase text-tertiary font-bold">
+<span class="material-symbols-outlined text-[14px]">store</span> Verified Hub
+      </span>
+</div>
+<div class="flex items-start gap-space-sm">
+<img class="w-16 h-16 rounded-lg object-cover shadow-sm flex-shrink-0" data-alt="Industrial construction warehouse yard in Alaba International Market Lagos Nigeria with organized stacks of reinforced steel rebar and Dangote cement bags on wooden pallets, bright afternoon sunlight, high realism commercial B2B photo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLD_X4RJMO2JiXPzk1EjX3JGIvGozYZdRaD5418tkKTqHKgmtPqgdtTIRTssmm83CBmhlISick2A8wxrLdB63x2zLAHpemV6Jp95qcWoXY4jzfQA1JYTr_7XCkOaB9dYfIhM7wU4ATNONKZ92a1Ecm-WIdfxHQ5isTcR_-IVUn6qG8BiKpkRURG9Eim7NEtGcp1IC3A308uTF9zLo1cM342wUEgL1REpAfwjmffFmTQ-jHj0vLELE-"/>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">Oga Musa's Hardware &amp; Materials</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Main Yard #3, Block D, Alaba Int'l Market</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-code text-label-code text-secondary text-[11px]">Yard Master: Musa Danladi</span>
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+<span class="font-label-code text-label-code text-tertiary text-[11px]">Bay 4B</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<a class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors active:scale-[0.98]" href="tel:+2348031234567">
+<span class="material-symbols-outlined text-[18px] text-on-surface">call</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold text-[13px]">Call Yard Dispatch</span>
+</a>
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors active:scale-[0.98]" onclick="alert('Digital Waybill &amp; Bill of Lading BOL-9042 displayed.')">
+<span class="material-symbols-outlined text-[18px] text-on-surface">receipt</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold text-[13px]">View Waybill BOL</span>
+</button>
+</div>
+</section>
+<!-- Consignment Contents Summary (Collapsible) -->
+<section class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<button class="w-full p-space-md flex items-center justify-between bg-surface-container-lowest hover:bg-surface-container-low transition-colors text-left" onclick="const content = document.getElementById('manifest-details'); const icon = document.getElementById('manifest-icon'); content.classList.toggle('hidden'); icon.classList.toggle('rotate-180');">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Consignment Contents (2 SKUs)</span>
+<span class="font-body-sm text-body-sm text-secondary">Total Weight: ~7,000 kg • Verified Batch</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary transition-transform duration-200" id="manifest-icon">expand_more</span>
+</button>
+<div class="p-space-md pt-0 flex flex-col gap-space-xs" id="manifest-details">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-space-xs bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-space-xs">
+<img class="w-12 h-12 rounded object-cover" data-alt="Neat pallet stack of 50kg Dangote 3X Portland Cement bags in an industrial construction wholesale staging warehouse, crisp studio industrial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkPbmxm11JDsAaubyjVfWyjuZXbutjAaGsrANr-_erw_tGXjHQZRUduQ32Fc1NQ8utNb6WRIqjsQytVFEAyWtWZzsCNGCkAdTOh4AsB-qlAZi_Q3_DPPloEi9lWJzy6fgUWOWSYLu6GEneaJzH9s6FrqtiYeQ8BKDHKwPfaUsaRFGaNfk5Ce2ZIn2ozwliMNEDKku4l7h7r162X1-2ZwyXNGc6orPVcF2vNr4koBevEaCX4I6s5iZQ"/>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface text-[14px]">Dangote 3X Portland Cement</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">50kg Bags • Grade 42.5N</span>
+<span class="font-label-code text-label-code text-secondary text-[11px]">Batch #DN-2024-88</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-code text-label-code font-bold text-on-surface">100 Bags</span>
+<span class="font-dual-currency-sats text-dual-currency-sats text-secondary text-[11px]">5.0 Tonnes</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-space-xs bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-space-xs">
+<img class="w-12 h-12 rounded object-cover" data-alt="Bundles of ribbed high tensile Tiger TMT steel reinforcement rebar rods 12mm bound tightly with steel wire in an industrial Lagos depot yard, industrial B2B catalog visual." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn7G1l9Bp_6Zq-EENFcReDk2PNvFUsWPNZZYqceMdyPcQQt1GxsKTuv6EBPigr5v6Zu1v9FtHmGMHkGqWgKoCT3TT_GNjuGBKGL-HomZFIU2ctO8_dZfl68OKKlWW11UOpgSKbdfLTwJpzGXv0r4YYDejWo1MzKPtCrTxiMKF-OP5S3udz-nCpJFYiaZbLGqDuU3yahVdFaqXglcYNpcmnIprweOSD3Auggi8EnL7I5ugdnmwOJVfl"/>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface text-[14px]">Tiger TMT High-Yield Rebar</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">12mm Diameter • Fe 500D</span>
+<span class="font-label-code text-label-code text-secondary text-[11px]">Spec: BS 4449 Standard</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-code text-label-code font-bold text-on-surface">2.0 Tonnes</span>
+<span class="font-dual-currency-sats text-dual-currency-sats text-secondary text-[11px]">~188 Lengths</span>
+</div>
+</div>
+<!-- Financial Lock Summary Row -->
+<div class="mt-space-xs p-space-xs bg-surface-container rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary-container">shield</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Escrow Value Protected</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-dual-currency-primary text-dual-currency-primary text-[15px] font-bold text-on-surface">$4,820.00 USD</span>
+<span class="font-dual-currency-sats text-dual-currency-sats text-primary font-semibold text-[11px]">⚡ 7,230,000 sats</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Sticky Execution & Confirmation Bar -->
+<section class="flex flex-col gap-space-xs mt-space-xs">
+<!-- Settlement Action (Disabled State pending delivery) -->
+<div class="relative">
+<button class="w-full py-3.5 px-space-md rounded-xl bg-surface-container-high text-secondary cursor-not-allowed flex items-center justify-center gap-space-xs transition-all opacity-85" disabled="" id="escrow-btn">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+<span class="font-headline-sm text-headline-sm font-bold">Confirm Delivery &amp; Release Escrow</span>
+</button>
+<div class="flex items-center justify-center gap-1.5 mt-1.5">
+<span class="material-symbols-outlined text-[14px] text-secondary">info</span>
+<span class="font-body-sm text-body-sm text-secondary text-[11px]">Unlocks when GPS confirms arrival within 100m of Gate 3</span>
+</div>
+</div>
+<!-- Dispute / Report Logistics Action -->
+<button class="w-full py-2.5 px-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-high text-error font-headline-sm text-headline-sm font-semibold flex items-center justify-center gap-space-xs transition-colors shadow-sm active:scale-[0.99]" onclick="alert('Opening Ribeègo Trade Mediation Desk for Order #RB-9042')">
+<span class="material-symbols-outlined text-[18px]">report_problem</span>
+<span>Report Logistics Delay / Issue</span>
+</button>
+</section>
+</div>
+<script>
+  // Micro-interaction: Highlight the active navigation tab for Orders
+  document.addEventListener('DOMContentLoaded', () => {
+    const navOrdersTab = document.querySelector('nav a[data-path="orders"]');
+    if (navOrdersTab) {
+      navOrdersTab.classList.remove('text-secondary');
+      navOrdersTab.classList.add('text-primary-container', 'font-semibold');
+      const icon = navOrdersTab.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.style.fontVariationSettings = "'FILL' 1";
+      }
+    }
+  });
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary-container font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center w-16 h-12 transition-colors text-primary-container font-semibold" data-path="directory" href="#"><span class="material-symbols-outlined text-[22px]">storefront</span><span class="font-body-sm text-body-sm text-[11px] leading-tight">Directory</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-secondary hover:text-on-surface transition-colors" data-path="rfq" href="#"><span class="material-symbols-outlined text-[22px]">request_quote</span><span class="font-body-sm text-body-sm text-[11px] leading-tight">RFQ</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-secondary hover:text-on-surface transition-colors" data-path="orders" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="font-body-sm text-body-sm text-[11px] leading-tight">Orders</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-secondary hover:text-on-surface transition-colors" data-path="cart" href="#"><span class="material-symbols-outlined text-[22px]">shopping_cart</span><span class="font-body-sm text-body-sm text-[11px] leading-tight">Cart</span></a></div></nav></body></html>

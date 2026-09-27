@@ -100,6 +100,17 @@ orderRouter.patch('/:id/status', async (req, res) => {
       include: { seller: true, location: true },
     });
 
+    // Award 1% sats cashback on completed Supermarket orders
+    if (status === 'COMPLETED' && order.seller.type === 'SUPERMARKET') {
+      const cashbackSats = Math.floor(order.totalSats * 0.01);
+      if (cashbackSats > 0) {
+        await prisma.user.update({
+          where: { id: order.buyerId },
+          data: { rewardsBalanceSats: { increment: cashbackSats } },
+        });
+      }
+    }
+
     wsManager.broadcast({
       type: 'ORDER_STATUS_CHANGED',
       payload: order,

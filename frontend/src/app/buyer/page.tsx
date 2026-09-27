@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ShoppingBag, Sparkles, Zap, MapPin, Clock, CheckCircle2, ChevronRight, RefreshCw, FileText, ArrowRight, AlertTriangle } from 'lucide-react';
+import { ShoppingBag, Sparkles, Zap, MapPin, Clock, CheckCircle2, ChevronRight, RefreshCw, FileText, ArrowRight, AlertTriangle, Gift, Store } from 'lucide-react';
 import { fetchApi, formatFiat, formatSats } from '../../lib/api';
 import { calculateDistanceKm } from '../../lib/geo';
 import { RfqModal } from '../../components/RfqModal';
@@ -12,7 +12,7 @@ import { ReceiptModal } from '../../components/ReceiptModal';
 const BUYER_COORDS = { lat: 6.6018, lon: 3.3515 };
 
 export default function BuyerPage() {
-  const [activeTab, setActiveTab] = useState<'catalog' | 'rfq' | 'orders'>('catalog');
+  const [activeTab, setActiveTab] = useState<'catalog' | 'supermarket' | 'rfq' | 'orders'>('catalog');
   const [buyer, setBuyer] = useState<any>(null);
   const [products, setProducts] = useState<any[]>([]);
 
@@ -130,6 +130,13 @@ export default function BuyerPage() {
           <p className="text-xs text-stone-400 mt-0.5">
             Buy bulk construction materials at listed prices or post RFQs for competing location quotes.
           </p>
+          {buyer?.rewardsBalanceSats > 0 && (
+            <div className="mt-2 flex items-center gap-1.5 text-xs">
+              <Gift className="h-3.5 w-3.5 text-amber-400" />
+              <span className="text-stone-300 font-semibold">Sats Rewards:</span>
+              <span className="font-mono font-bold text-amber-400">{formatSats(buyer.rewardsBalanceSats)}</span>
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-3">
@@ -161,9 +168,24 @@ export default function BuyerPage() {
           }`}
         >
           <ShoppingBag className="h-4 w-4" />
-          <span>Fixed-Price Catalog</span>
+          <span>Wholesale Catalog</span>
           <span className="text-xs bg-stone-900 px-2 py-0.5 rounded-full text-stone-400 font-mono">
-            {products.length}
+            {products.filter((p: any) => p.location?.seller?.type !== 'SUPERMARKET').length}
+          </span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('supermarket')}
+          className={`pb-3 text-xs sm:text-sm font-semibold flex items-center gap-2 border-b-2 transition ${
+            activeTab === 'supermarket'
+              ? 'border-amber-400 text-amber-400'
+              : 'border-transparent text-stone-400 hover:text-stone-200'
+          }`}
+        >
+          <Store className="h-4 w-4" />
+          <span>Supermarkets</span>
+          <span className="text-xs bg-stone-900 px-2 py-0.5 rounded-full text-stone-400 font-mono">
+            {products.filter((p: any) => p.location?.seller?.type === 'SUPERMARKET').length}
           </span>
         </button>
 
@@ -198,10 +220,10 @@ export default function BuyerPage() {
         </button>
       </div>
 
-      {/* Tab 1: Fixed Catalog */}
+      {/* Tab 1: Wholesale Catalog */}
       {activeTab === 'catalog' && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {products.map((prod) => (
+          {products.filter((p: any) => p.location?.seller?.type !== 'SUPERMARKET').map((prod) => (
             <div
               key={prod.id}
               className="rounded-2xl border border-stone-800 bg-stone-900/60 p-5 flex flex-col justify-between hover:border-stone-700 transition"
@@ -259,7 +281,83 @@ export default function BuyerPage() {
         </div>
       )}
 
-      {/* Tab 2: RFQs & Side-by-Side Offers */}
+      {/* Tab 2: Supermarkets */}
+      {activeTab === 'supermarket' && (
+        <div className="space-y-4">
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs">
+            <Gift className="h-4 w-4 text-amber-400 shrink-0" />
+            <span className="text-amber-300 font-semibold">Earn 1% Sats Cashback on every Supermarket purchase!</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {products.filter((p: any) => p.location?.seller?.type === 'SUPERMARKET').length === 0 ? (
+              <div className="col-span-full text-center py-12 border border-dashed border-stone-800 rounded-2xl">
+                <Store className="h-10 w-10 text-amber-500/50 mx-auto mb-3" />
+                <h3 className="font-bold text-stone-200">No Supermarket Products Yet</h3>
+                <p className="text-xs text-stone-400 mt-1 max-w-sm mx-auto">
+                  Supermarket sellers will appear here once they are onboarded and verified by the platform.
+                </p>
+              </div>
+            ) : (
+              products.filter((p: any) => p.location?.seller?.type === 'SUPERMARKET').map((prod) => (
+                <div
+                  key={prod.id}
+                  className="rounded-2xl border border-stone-800 bg-stone-900/60 p-5 flex flex-col justify-between hover:border-stone-700 transition"
+                >
+                  <div>
+                    <div className="flex items-center justify-between text-xs text-stone-400 mb-2">
+                      <span className="font-semibold text-amber-400">{prod.category.replace('_', ' ')}</span>
+                      <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 font-mono text-[10px] border border-amber-500/20">
+                        🎁 Earn {formatSats(Math.floor(prod.currentUnitPriceFiat * 0.5))} sats
+                      </span>
+                    </div>
+                    <h3 className="font-bold text-stone-100 text-base">{prod.title}</h3>
+                    <p className="text-xs text-stone-400 mt-1 line-clamp-2">{prod.description}</p>
+
+                    <div className="mt-4 p-2.5 rounded-xl bg-stone-950/80 border border-stone-800/80 text-xs">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-1.5 text-stone-300 font-medium">
+                          <MapPin className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                          <span>{prod.location?.name}</span>
+                        </div>
+                        {prod.location?.latitude && prod.location?.longitude && (
+                          <span className="text-[10px] font-mono text-emerald-400">
+                            {calculateDistanceKm(
+                              BUYER_COORDS.lat, BUYER_COORDS.lon,
+                              prod.location.latitude, prod.location.longitude
+                            )} km
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-[11px] text-stone-500 mt-0.5 pl-5">
+                        {prod.location?.seller?.businessName} • Stock: {prod.currentStock} {prod.unitOfMeasure.toLowerCase()}s
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-stone-800 flex items-center justify-between">
+                    <div>
+                      <div className="text-lg font-black text-amber-400 font-mono">
+                        {formatFiat(prod.currentUnitPriceFiat)}
+                      </div>
+                      <div className="text-[10px] text-stone-500">per {prod.unitOfMeasure.toLowerCase()}</div>
+                    </div>
+
+                    <button
+                      onClick={() => handleDirectBuy(prod)}
+                      className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold text-xs shadow-lg shadow-amber-500/20 transition"
+                    >
+                      <Zap className="h-3.5 w-3.5 text-amber-400" />
+                      <span>Buy ({prod.unitOfMeasure})</span>
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Tab 3: RFQs & Side-by-Side Offers */}
       {activeTab === 'rfq' && (
         <div className="space-y-6">
           {rfqs.length === 0 ? (

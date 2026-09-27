@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ribeègo Portal - Dense Transaction Ledger &amp; Commission Accounting</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary-container": "#e2dfde",
+            "on-error": "#ffffff",
+            "on-background": "#1a1b22",
+            "outline-variant": "#dbc2ae",
+            "on-secondary-fixed-variant": "#474746",
+            "surface-dim": "#dad9e3",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#c8c6c5",
+            "primary": "#8c4f00",
+            "surface-container-highest": "#e3e1ec",
+            "background": "#fbf8ff",
+            "on-surface": "#1a1b22",
+            "error": "#ba1a1a",
+            "secondary": "#5f5e5e",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#54b2f8",
+            "on-tertiary-fixed-variant": "#004b73",
+            "surface-bright": "#fbf8ff",
+            "tertiary-fixed-dim": "#93ccff",
+            "on-primary-container": "#603500",
+            "surface-container-high": "#e8e7f1",
+            "surface-container": "#eeedf7",
+            "inverse-surface": "#2f3038",
+            "on-primary": "#ffffff",
+            "surface-tint": "#8c4f00",
+            "surface-variant": "#e3e1ec",
+            "inverse-primary": "#ffb874",
+            "primary-fixed": "#ffdcbf",
+            "surface": "#fbf8ff",
+            "surface-container-low": "#f4f2fd",
+            "tertiary-fixed": "#cce5ff",
+            "on-primary-fixed": "#2d1600",
+            "on-secondary-container": "#636262",
+            "inverse-on-surface": "#f1effa",
+            "on-primary-fixed-variant": "#6b3b00",
+            "on-tertiary-fixed": "#001d31",
+            "tertiary": "#006398",
+            "primary-container": "#f7931a",
+            "outline": "#887362",
+            "on-surface-variant": "#554335",
+            "secondary-fixed": "#e5e2e1",
+            "on-tertiary-container": "#004368",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#1c1b1b",
+            "error-container": "#ffdad6",
+            "primary-fixed-dim": "#ffb874"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #fbf8ff;
+      }
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .icon-fill {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-sans antialiased text-[13px] leading-normal min-h-screen">
+<!-- TOP ENTERPRISE HEADER -->
+<header class="fixed top-0 inset-x-0 h-16 z-50 bg-surface-container-lowest border-b border-surface-variant/60 shadow-[0_1px_4px_rgba(0,0,0,0.03)] px-6 flex items-center justify-between">
+<div class="flex items-center gap-6">
+<!-- Ribeègo Brand -->
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm font-bold">
+<span class="material-symbols-outlined icon-fill text-[22px] text-white">bolt</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5 leading-none">
+<span class="font-bold text-[17px] text-on-surface tracking-tight">Ribeègo</span>
+<span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">OPS</span>
+</div>
+<span class="text-[11px] font-medium tracking-wide text-on-surface-variant uppercase mt-1">Admin &amp; Accounting Portal</span>
+</div>
+</div>
+<div class="h-6 w-px bg-surface-variant/80 hidden md:block"></div>
+<!-- Live Node Status Strip -->
+<div class="hidden lg:flex items-center gap-2 text-[12px] font-mono">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container-low border border-surface-container-high/60 text-on-surface">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span>Node: Synced</span>
+<span class="text-on-surface-variant font-normal">(v0.17.4-LND)</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container-low border border-surface-container-high/60 text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-tertiary">timer</span>
+<span>99.98% Uptime</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container-low border border-surface-container-high/60 text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-primary-container">bolt</span>
+<span>Lightning Liquidity: <strong class="font-semibold text-primary">42.8 BTC Cap</strong></span>
+</div>
+</div>
+</div>
+<!-- Right Utility & Profile -->
+<div class="flex items-center gap-3">
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed text-[11px] font-mono font-bold tracking-wide uppercase border border-primary-fixed-dim/40">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+        Mainnet Live
+      </div>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="System Notifications">
+<span class="material-symbols-outlined text-[19px]">notifications</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="LND RPC Console">
+<span class="material-symbols-outlined text-[19px]">terminal</span>
+</button>
+<div class="h-6 w-px bg-surface-variant/80"></div>
+<!-- Admin Identity -->
+<div class="flex items-center gap-2.5 pl-1">
+<img alt="Admin Avatar" class="w-8 h-8 rounded-full ring-1 ring-outline-variant/40 object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1UskVIahhWBv-4awxN5VFpYEjroiHjDR3H093RyvErM-ENnRq6L5lQvOf880kLfKBAtX_8bo9zWUmmmBiGdr82h5i5SgQub7fJ4sbUx2Unz1DEkXRnWtED_NPwMdwxFmGdVCrbeTD7GYlt1sjjN3kBnTcgdNsov-siSAHdYm7ZaiS_MsfJpt8kNjNWoyXkczCDTeG0zvdbTXSuobXPF3DQJpyOo3-5UL8OAGpm02BwYUDeCIzO-_YwSO-Q"/>
+<div class="flex flex-col text-left hidden sm:flex leading-tight">
+<span class="font-semibold text-[13px] text-on-surface">Marc Sterling</span>
+<span class="text-[10px] uppercase font-mono tracking-wider text-on-surface-variant">Super Admin</span>
+</div>
+</div>
+</div>
+</header>
+<!-- LEFT SIDEBAR -->
+<aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest border-r border-surface-variant/60 z-40 flex flex-col justify-between py-5 px-3 select-none">
+<div class="flex flex-col gap-5">
+<div class="px-3">
+<span class="text-[11px] font-mono uppercase tracking-wider text-on-surface-variant font-semibold">Operational Units</span>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Overview / Reporting</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span>Seller Onboarding &amp; KYC</span>
+</a>
+<!-- ACTIVE ITEM: Ledger & Escrow -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary-container text-on-primary-container font-semibold shadow-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Ledger &amp; Escrow</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+<span>RFQ &amp; Disputes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+</div>
+<!-- Daemon Status Widget -->
+<div class="p-3 bg-surface-container-low rounded-lg border border-surface-container-high/60 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-mono uppercase tracking-wider text-on-surface-variant font-semibold">LND Daemon v0.17.4</span>
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+</div>
+<div class="text-[11px] font-mono text-on-surface truncate">
+        Block 842,910 • 12ms latency
+      </div>
+<div class="w-full bg-surface-container-high h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full w-[94%]"></div>
+</div>
+</div>
+</aside>
+<!-- MAIN VIEWPORT -->
+<div class="pl-64 pt-16 min-h-screen">
+<main class="max-w-[1600px] mx-auto px-8 py-6 flex flex-col gap-6">
+<!-- ACCOUNTING HEADER & ACTION BUTTONS -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-mono uppercase tracking-wider text-on-surface-variant font-semibold">Accounting System</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="text-[11px] font-mono text-primary font-semibold">Accounting Engine v4.1-mainnet</span>
+</div>
+<h1 class="text-2xl font-bold tracking-tight text-on-surface">Dense Transaction Ledger &amp; Commission Accounting</h1>
+</div>
+<!-- 3 Export & Reconcile Buttons -->
+<div class="flex flex-wrap items-center gap-2.5">
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-lowest text-on-surface border border-surface-variant/60 shadow-sm hover:bg-surface-container text-xs font-semibold transition-all">
+<span class="material-symbols-outlined text-[17px] text-tertiary">download</span>
+<span>Export FIRS Tax CSV</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-lowest text-on-surface border border-surface-variant/60 shadow-sm hover:bg-surface-container text-xs font-semibold transition-all">
+<span class="material-symbols-outlined text-[17px] text-primary">verified</span>
+<span>Cryptographic Proof Archive</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary-container text-on-primary-container font-semibold shadow-sm hover:brightness-105 active:scale-[0.99] text-xs transition-all">
+<span class="material-symbols-outlined text-[17px]">bolt</span>
+<span>Reconcile Off-Ramps</span>
+</button>
+</div>
+</div>
+<!-- 4 HIGH-DENSITY METRIC CARDS -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Card 1: 24h Settled Volume -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-surface-variant/50 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="text-[11px] font-mono uppercase tracking-wider font-semibold">24H Settled Volume</span>
+<span class="p-1.5 rounded-md bg-tertiary-fixed/40 text-tertiary material-symbols-outlined text-[18px]">payments</span>
+</div>
+<div class="text-2xl font-bold text-on-surface tracking-tight">₦24,850,000</div>
+<div class="flex items-center gap-1 font-mono text-[13px] text-primary font-medium mt-0.5">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+<span>34,513,900 sats</span>
+</div>
+</div>
+<div class="pt-3 mt-3 border-t border-surface-container flex items-center justify-between text-[11px]">
+<span class="text-on-surface-variant">19 wholesale consignments</span>
+<span class="font-mono text-tertiary font-bold bg-tertiary-fixed/30 px-1.5 py-0.5 rounded">100% Finality</span>
+</div>
+</div>
+<!-- Card 2: Commission Retained (Take-Rate) -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-surface-variant/50 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="text-[11px] font-mono uppercase tracking-wider font-semibold">Commission Retained</span>
+<span class="p-1.5 rounded-md bg-primary-fixed/50 text-primary material-symbols-outlined text-[18px]">percent</span>
+</div>
+<div class="text-2xl font-bold text-on-surface tracking-tight">₦1,615,250</div>
+<div class="flex items-center gap-1 font-mono text-[13px] text-primary font-medium mt-0.5">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+<span>2,243,400 sats</span>
+</div>
+</div>
+<div class="pt-3 mt-3 border-t border-surface-container flex items-center justify-between text-[11px]">
+<span class="text-on-surface-variant">Avg. 6.50% marginal rate</span>
+<span class="font-mono text-primary font-bold bg-primary-fixed/40 px-1.5 py-0.5 rounded">Self-Custodial</span>
+</div>
+</div>
+<!-- Card 3: Active in Escrow (Hold) -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-surface-variant/50 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="text-[11px] font-mono uppercase tracking-wider font-semibold">Active in Escrow (Hold)</span>
+<span class="p-1.5 rounded-md bg-surface-container text-on-surface-variant material-symbols-outlined text-[18px]">lock_clock</span>
+</div>
+<div class="text-2xl font-bold text-on-surface tracking-tight">₦18,400,000</div>
+<div class="flex items-center gap-1 font-mono text-[13px] text-primary font-medium mt-0.5">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+<span>25,555,000 sats</span>
+</div>
+</div>
+<div class="pt-3 mt-3 border-t border-surface-container flex items-center justify-between text-[11px]">
+<span class="text-on-surface-variant">5 live transit deliveries</span>
+<span class="font-mono text-on-surface font-semibold bg-surface-container px-1.5 py-0.5 rounded">2-of-3 Multisig</span>
+</div>
+</div>
+<!-- Card 4: Channel Liquidity & FIRS Audit -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-surface-variant/50 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="text-[11px] font-mono uppercase tracking-wider font-semibold">Channel &amp; FIRS Audit</span>
+<span class="p-1.5 rounded-md bg-emerald-50 text-emerald-700 material-symbols-outlined text-[18px]">shield_check</span>
+</div>
+<div class="text-2xl font-bold text-on-surface tracking-tight">42.8 / 50.0 <span class="text-base font-normal text-on-surface-variant">BTC</span></div>
+<div class="flex items-center gap-1 font-mono text-[12px] text-emerald-700 font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>100% Compliant FIRS Root</span>
+</div>
+</div>
+<div class="pt-3 mt-3 border-t border-surface-container flex items-center justify-between text-[11px]">
+<span class="text-on-surface-variant">SHA-256 Batch Stamp</span>
+<span class="font-mono text-tertiary font-bold">Block 842,910</span>
+</div>
+</div>
+</div>
+<!-- FILTERS & SEARCH CONTROL BAR -->
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-surface-variant/50 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex flex-wrap items-center gap-2.5 flex-1">
+<!-- Search input -->
+<div class="relative min-w-[260px] flex-1 max-w-sm">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-[17px] text-on-surface-variant">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-container text-on-surface rounded-lg text-xs outline-none focus:ring-1 focus:ring-primary border border-transparent focus:border-outline-variant transition-all placeholder:text-on-surface-variant/70" placeholder="Search Order ID, hash, buyer, merchant..." type="text"/>
+</div>
+<!-- Fiscal Quarter -->
+<div class="relative">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-surface-container text-on-surface rounded-lg text-xs font-medium hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">calendar_today</span>
+<span>FY 2025/2026 (Current Q1)</span>
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">expand_more</span>
+</button>
+</div>
+<!-- Depot Location Filter -->
+<div class="relative">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-surface-container text-on-surface rounded-lg text-xs font-medium hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">warehouse</span>
+<span>All Lagos Yards &amp; Depots</span>
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">expand_more</span>
+</button>
+</div>
+<!-- Status Filter -->
+<div class="relative">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-surface-container text-on-surface rounded-lg text-xs font-medium hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">filter_alt</span>
+<span>Status: All Active</span>
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Ledger count summary & Refresh -->
+<div class="flex items-center gap-3 justify-end text-xs">
+<span class="font-mono text-on-surface-variant text-[11px]">Displaying 5 of 84 Entries</span>
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Refresh Ledger Data">
+<span class="material-symbols-outlined text-[17px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- HIGH-DENSITY INSTITUTIONAL TRANSACTION LEDGER TABLE -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-variant/50 shadow-sm overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse whitespace-nowrap">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant text-[11px] font-mono uppercase tracking-wider border-b border-surface-container-high">
+<th class="py-3 px-4 font-semibold">Order ID &amp; Date</th>
+<th class="py-3 px-4 font-semibold">Buyer Entity</th>
+<th class="py-3 px-4 font-semibold">Seller Depot Location</th>
+<th class="py-3 px-4 font-semibold text-right">Order Value</th>
+<th class="py-3 px-4 font-semibold text-right">Take-Rate (6.5%)</th>
+<th class="py-3 px-4 font-semibold text-right">Net Seller Payout</th>
+<th class="py-3 px-4 font-semibold text-center">Settlement Rail</th>
+<th class="py-3 px-4 font-semibold">Pre-Image / Hash</th>
+<th class="py-3 px-4 font-semibold text-center">Status</th>
+<th class="py-3 px-4 font-semibold text-right">Audit</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container text-xs text-on-surface">
+<!-- ROW 1: #RB-9042 (Expanded by Default) -->
+<tr class="hover:bg-surface-container/60 transition-colors cursor-pointer" onclick="toggleDetails('row-9042')">
+<td class="py-3 px-4">
+<div class="flex flex-col">
+<span class="font-mono font-bold text-on-surface text-[12px]">#RB-9042</span>
+<span class="text-[11px] text-on-surface-variant">Today, 14:22 WAT</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Contractor Emeka &amp; Sons</span>
+<span class="text-[11px] text-on-surface-variant">RC-841920 • Tier 1 Buyer</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Oga Musa Steel Yard #3</span>
+<span class="text-[11px] text-on-surface-variant">Iyana Ipaja, Lagos</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex flex-col items-end">
+<span class="font-bold text-on-surface">₦3,600,000</span>
+<span class="font-mono text-[11px] text-primary font-semibold">5,006,500 sats</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex flex-col items-end">
+<span class="font-medium text-on-surface">₦234,000</span>
+<span class="font-mono text-[11px] text-on-surface-variant">325,422 sats</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex flex-col items-end">
+<span class="font-bold text-emerald-700">₦3,366,000</span>
+<span class="font-mono text-[11px] text-tertiary font-semibold">4,681,078 sats</span>
+</div>
+</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-[11px] font-mono font-bold border border-primary-container/30">
+<span class="material-symbols-outlined text-[13px]">bolt</span> BOLT11
+                  </span>
+</td>
+<td class="py-3 px-4 font-mono text-[11px]">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface hover:text-primary transition-colors cursor-pointer border border-surface-container-high/60">
+<span>8f3a...b41e</span>
+<span class="material-symbols-outlined text-[12px]">content_copy</span>
+</span>
+</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-[11px] border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Settled
+                  </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[19px] transition-transform duration-200 rotate-180" id="icon-row-9042">expand_more</span>
+</button>
+</td>
+</tr>
+<!-- EXPANDABLE PROOF DRAWER: #RB-9042 -->
+<tr class="bg-surface-container-low/80" id="row-9042">
+<td class="p-4" colspan="10">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-surface-container-lowest p-4 rounded-lg border border-surface-container-high shadow-inner">
+<!-- Col 1: Cryptographic Proof -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-1.5 text-primary font-semibold text-xs">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span class="font-mono uppercase text-[11px] tracking-wide">Cryptographic Proof-of-Payment</span>
+</div>
+<div class="p-2.5 bg-surface-container-low rounded font-mono text-[11px] flex flex-col gap-1.5 text-on-surface-variant border border-surface-container">
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">Preimage:</span>
+<span class="text-on-surface font-mono truncate max-w-[200px]" title="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855">e3b0c44298fc1c149afbf4c8996...</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">Payment Hash:</span>
+<span class="text-on-surface font-mono truncate max-w-[200px]" title="8f3a9e710283bd78cf103816210fecba7328901192837bcda1248102391ab41e">8f3a9e710283bd78cf103816210f...</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">LND Node ID:</span>
+<span class="text-primary font-semibold truncate max-w-[200px]">02381a...ribeego-hub-01</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">Routing Fee:</span>
+<span class="text-on-surface">4 sats (0.00000004 BTC)</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-[11px] text-emerald-700 font-medium">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Verified on Block 842,910 • Settled in 240ms</span>
+</div>
+</div>
+<!-- Col 2: FIRS Tax Integration -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-1.5 text-tertiary font-semibold text-xs">
+<span class="material-symbols-outlined text-[16px]">account_balance</span>
+<span class="font-mono uppercase text-[11px] tracking-wide">FIRS Electronic Tax Receipt</span>
+</div>
+<div class="p-2.5 bg-surface-container-low rounded font-mono text-[11px] flex flex-col gap-1.5 text-on-surface-variant border border-surface-container">
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">FIRS Stamp ID:</span>
+<span class="text-tertiary font-bold">NG-FIRS-2025-99824-TX</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">VAT Retained (7.5%):</span>
+<span class="text-on-surface font-semibold">₦17,550.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">WHT Applied:</span>
+<span class="text-on-surface">₦0.00 (Tax Exempt Consignment)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">Audit Token:</span>
+<span class="text-tertiary font-semibold truncate max-w-[180px]">firs-sig-88493019</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-tertiary">description</span>
+<a class="text-tertiary underline font-medium hover:text-on-tertiary-container" href="#">Download Certified FIRS VAT Compliance Certificate</a>
+</div>
+</div>
+<!-- Col 3: Waybill & Multisig Release -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-1.5 text-on-surface font-semibold text-xs">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+<span class="font-mono uppercase text-[11px] tracking-wide">Waybill &amp; Multisig Release</span>
+</div>
+<div class="p-2.5 bg-surface-container-low rounded text-[11px] flex flex-col gap-1.5 text-on-surface-variant border border-surface-container">
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">Waybill Manifest:</span>
+<span class="text-on-surface font-mono">20MT 16mm TMT Steel Rebar</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">Driver PIN Auth:</span>
+<span class="text-on-surface font-mono">Kazeem Bello (LND-PIN: ••••)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">Delivery Confirmation:</span>
+<span class="text-emerald-700 font-medium">Signed at Lekki Site Yard B</span>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-0.5">
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface text-[11px] font-medium hover:bg-surface-container-high transition-colors">
+                          View BOL Waybill
+                        </button>
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface text-[11px] font-medium hover:bg-surface-container-high transition-colors">
+                          Inspect 2-of-3 Multisig
+                        </button>
+</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- ROW 2: #RB-8819 -->
+<tr class="hover:bg-surface-container/60 transition-colors cursor-pointer" onclick="toggleDetails('row-8819')">
+<td class="py-3 px-4">
+<div class="flex flex-col">
+<span class="font-mono font-bold text-on-surface text-[12px]">#RB-8819</span>
+<span class="text-[11px] text-on-surface-variant">Today, 11:05 WAT</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Lekki Builders Consortium</span>
+<span class="text-[11px] text-on-surface-variant">RC-110294 • Institutional</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Mainland Cement Iganmu</span>
+<span class="text-[11px] text-on-surface-variant">Silo Terminal 4, Lagos</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex flex-col items-end">
+<span class="font-bold text-on-surface">₦8,400,000</span>
+<span class="font-mono text-[11px] text-primary font-semibold">11,682,800 sats</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex flex-col items-end">
+<span class="font-medium text-on-surface">₦546,000</span>
+<span class="font-mono text-[11px] text-on-surface-variant">759,382 sats</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex flex-col items-end">
+<span class="font-bold text-emerald-700">₦7,854,000</span>
+<span class="font-mono text-[11px] text-tertiary font-semibold">10,923,418 sats</span>
+</div>
+</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface text-[11px] font-mono font-bold border border-surface-container-high">
+<span class="material-symbols-outlined text-[13px]">currency_exchange</span> Off-Ramp
+                  </span>
+</td>
+<td class="py-3 px-4 font-mono text-[11px]">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface hover:text-primary transition-colors cursor-pointer border border-surface-container-high/60">
+<span>9b1c...aa43</span>
+<span class="material-symbols-outlined text-[12px]">content_copy</span>
+</span>
+</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-[11px] border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Settled
+                  </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[19px] transition-transform duration-200" id="icon-row-8819">expand_more</span>
+</button>
+</td>
+</tr>
+<!-- EXPANDABLE DRAWER: #RB-8819 (Hidden initially) -->
+<tr class="hidden bg-surface-container-low/80" id="row-8819">
+<td class="p-4" colspan="10">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-surface-container-lowest p-4 rounded-lg border border-surface-container-high shadow-inner">
+<div class="flex flex-col gap-1.5 font-mono text-[11px]">
+<span class="font-bold text-on-surface">Payment Rail Proof:</span>
+<span class="text-on-surface-variant">Central Switch Settlement Batch #NG-8819-A</span>
+<span class="text-emerald-700">Settled via Authorized Liquidity Provider #04</span>
+</div>
+<div class="flex flex-col gap-1.5 font-mono text-[11px]">
+<span class="font-bold text-on-surface">FIRS Tax ID:</span>
+<span class="text-tertiary">NG-FIRS-2025-88192-TX</span>
+<span class="text-on-surface-variant">VAT Retained (7.5%): ₦40,950.00</span>
+</div>
+<div class="flex flex-col gap-1.5 text-[11px]">
+<span class="font-bold text-on-surface">Waybill Status:</span>
+<span class="text-on-surface-variant">Delivered at Silo Terminal 4 • Dispatch Sign-off Verified</span>
+<button class="self-start mt-1 px-2.5 py-1 rounded bg-surface-container text-on-surface text-[11px] font-medium hover:bg-surface-container-high">Download Manifest PDF</button>
+</div>
+</div>
+</td>
+</tr>
+<!-- ROW 3: #RB-8402 -->
+<tr class="hover:bg-surface-container/60 transition-colors cursor-pointer" onclick="toggleDetails('row-8402')">
+<td class="py-3 px-4">
+<div class="flex flex-col">
+<span class="font-mono font-bold text-on-surface text-[12px]">#RB-8402</span>
+<span class="text-[11px] text-on-surface-variant">Yesterday, 19:40 WAT</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">D&amp;K Infrastructure Ltd</span>
+<span class="text-[11px] text-on-surface-variant">RC-409188 • Prime EPC</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Niger Wire Ikeja #1</span>
+<span class="text-[11px] text-on-surface-variant">Industrial Estate, Ikeja</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex flex-col items-end">
+<span class="font-bold text-on-surface">₦5,100,000</span>
+<span class="font-mono text-[11px] text-primary font-semibold">7,093,200 sats</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex flex-col items-end">
+<span class="font-medium text-on-surface">₦331,500</span>
+<span class="font-mono text-[11px] text-on-surface-variant">461,058 sats</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex flex-col items-end">
+<span class="font-bold text-emerald-700">₦4,768,500</span>
+<span class="font-mono text-[11px] text-tertiary font-semibold">6,632,142 sats</span>
+</div>
+</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-[11px] font-mono font-bold border border-primary-container/30">
+<span class="material-symbols-outlined text-[13px]">bolt</span> BOLT11
+                  </span>
+</td>
+<td class="py-3 px-4 font-mono text-[11px]">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface hover:text-primary transition-colors cursor-pointer border border-surface-container-high/60">
+<span>3d0f...c189</span>
+<span class="material-symbols-outlined text-[12px]">content_copy</span>
+</span>
+</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-[11px] border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Settled
+                  </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[19px] transition-transform duration-200" id="icon-row-8402">expand_more</span>
+</button>
+</td>
+</tr>
+<!-- EXPANDABLE DRAWER: #RB-8402 (Hidden initially) -->
+<tr class="hidden bg-surface-container-low/80" id="row-8402">
+<td class="p-4" colspan="10">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-surface-container-lowest p-4 rounded-lg border border-surface-container-high shadow-inner">
+<div class="flex flex-col gap-1 font-mono text-[11px]">
+<span class="font-bold text-on-surface">Settlement Proof:</span>
+<span class="text-on-surface-variant">LND Routing Hash: 3d0f419...</span>
+<span class="text-primary font-semibold">Channel Capacity: 15,000,000 sats (ACINQ-LND-02)</span>
+</div>
+<div class="flex flex-col gap-1 font-mono text-[11px]">
+<span class="font-bold text-on-surface">FIRS Tax Integration:</span>
+<span class="text-tertiary">NG-FIRS-2025-88231-TX</span>
+<span class="text-on-surface-variant">VAT: ₦24,862.50</span>
+</div>
+<div class="flex flex-col gap-1 justify-end">
+<button class="px-3 py-1.5 rounded bg-surface-container text-on-surface text-xs font-medium hover:bg-surface-container-high self-start">
+                        Download Waybill PDF
+                      </button>
+</div>
+</div>
+</td>
+</tr>
+<!-- ROW 4: #RB-8114 -->
+<tr class="hover:bg-surface-container/60 transition-colors cursor-pointer" onclick="toggleDetails('row-8114')">
+<td class="py-3 px-4">
+<div class="flex flex-col">
+<span class="font-mono font-bold text-on-surface text-[12px]">#RB-8114</span>
+<span class="text-[11px] text-on-surface-variant">Yesterday, 14:10 WAT</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Apex Civil Engineering</span>
+<span class="text-[11px] text-on-surface-variant">RC-302194 • Commercial</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Oga Musa Steel Yard #3</span>
+<span class="text-[11px] text-on-surface-variant">Iyana Ipaja, Lagos</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex flex-col items-end">
+<span class="font-bold text-on-surface">₦4,200,000</span>
+<span class="font-mono text-[11px] text-primary font-semibold">5,841,400 sats</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex flex-col items-end">
+<span class="font-medium text-on-surface">₦273,000</span>
+<span class="font-mono text-[11px] text-on-surface-variant">379,691 sats</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex flex-col items-end">
+<span class="font-bold text-emerald-700">₦3,927,000</span>
+<span class="font-mono text-[11px] text-tertiary font-semibold">5,461,709 sats</span>
+</div>
+</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface text-[11px] font-mono font-bold border border-surface-container-high">
+<span class="material-symbols-outlined text-[13px]">currency_exchange</span> Off-Ramp
+                  </span>
+</td>
+<td class="py-3 px-4 font-mono text-[11px]">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface hover:text-primary transition-colors cursor-pointer border border-surface-container-high/60">
+<span>1e7c...8892</span>
+<span class="material-symbols-outlined text-[12px]">content_copy</span>
+</span>
+</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-[11px] border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Settled
+                  </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[19px] transition-transform duration-200" id="icon-row-8114">expand_more</span>
+</button>
+</td>
+</tr>
+<!-- EXPANDABLE DRAWER: #RB-8114 (Hidden initially) -->
+<tr class="hidden bg-surface-container-low/80" id="row-8114">
+<td class="p-4" colspan="10">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-surface-container-lowest p-4 rounded-lg border border-surface-container-high shadow-inner">
+<div class="flex flex-col gap-1 font-mono text-[11px]">
+<span class="font-bold text-on-surface">Escrow Multi-Sig Status:</span>
+<span class="text-emerald-700">Released: 3-of-3 signatures confirmed</span>
+<span class="text-on-surface-variant">Gate Pass Inspection cleared at 15:02 WAT</span>
+</div>
+<div class="flex flex-col gap-1 font-mono text-[11px]">
+<span class="font-bold text-on-surface">FIRS Tax ID:</span>
+<span class="text-tertiary">NG-FIRS-2025-81140-TX</span>
+<span class="text-on-surface-variant">VAT Retained (7.5%): ₦20,475.00</span>
+</div>
+<div class="flex flex-col gap-1 justify-end">
+<button class="px-3 py-1.5 rounded bg-surface-container text-on-surface text-xs font-medium hover:bg-surface-container-high self-start">
+                        Inspect Signature Multi-Sig
+                      </button>
+</div>
+</div>
+</td>
+</tr>
+<!-- ROW 5: #RB-7911 -->
+<tr class="hover:bg-surface-container/60 transition-colors cursor-pointer" onclick="toggleDetails('row-7911')">
+<td class="py-3 px-4">
+<div class="flex flex-col">
+<span class="font-mono font-bold text-on-surface text-[12px]">#RB-7911</span>
+<span class="text-[11px] text-on-surface-variant">2 days ago</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Prestige Habitat Group</span>
+<span class="text-[11px] text-on-surface-variant">RC-772183 • Enterprise</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Mainland Cement Iganmu</span>
+<span class="text-[11px] text-on-surface-variant">Silo Terminal 4, Lagos</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex flex-col items-end">
+<span class="font-bold text-on-surface">₦3,550,000</span>
+<span class="font-mono text-[11px] text-primary font-semibold">4,936,900 sats</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex flex-col items-end">
+<span class="font-medium text-on-surface">₦230,750</span>
+<span class="font-mono text-[11px] text-on-surface-variant">320,898 sats</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex flex-col items-end">
+<span class="font-bold text-emerald-700">₦3,319,250</span>
+<span class="font-mono text-[11px] text-tertiary font-semibold">4,616,002 sats</span>
+</div>
+</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-[11px] font-mono font-bold border border-primary-container/30">
+<span class="material-symbols-outlined text-[13px]">bolt</span> BOLT11
+                  </span>
+</td>
+<td class="py-3 px-4 font-mono text-[11px]">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface hover:text-primary transition-colors cursor-pointer border border-surface-container-high/60">
+<span>7b42...fa90</span>
+<span class="material-symbols-outlined text-[12px]">content_copy</span>
+</span>
+</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-[11px] border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Settled
+                  </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[19px] transition-transform duration-200" id="icon-row-7911">expand_more</span>
+</button>
+</td>
+</tr>
+<!-- EXPANDABLE DRAWER: #RB-7911 (Hidden initially) -->
+<tr class="hidden bg-surface-container-low/80" id="row-7911">
+<td class="p-4" colspan="10">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-surface-container-lowest p-4 rounded-lg border border-surface-container-high shadow-inner">
+<div class="flex flex-col gap-1 font-mono text-[11px]">
+<span class="font-bold text-on-surface">Ledger Confirmation:</span>
+<span class="text-on-surface-variant">BOLT11 Hash: 7b42aa102...</span>
+<span class="text-emerald-700">Finality Confirmed</span>
+</div>
+<div class="flex flex-col gap-1 font-mono text-[11px]">
+<span class="font-bold text-on-surface">FIRS Tax Serial:</span>
+<span class="text-tertiary">NG-FIRS-2025-77182-TX</span>
+<span class="text-on-surface-variant">Archived for Quarterly Audit</span>
+</div>
+<div class="flex flex-col gap-1 justify-end">
+<button class="px-3 py-1.5 rounded bg-surface-container text-on-surface text-xs font-medium hover:bg-surface-container-high self-start">
+                        View Waybill Archive
+                      </button>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- PAGINATION STRIP -->
+<div class="p-3.5 bg-surface-container-low border-t border-surface-container-high flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span>Showing <strong class="text-on-surface font-semibold">1–5</strong> of <strong class="text-on-surface font-semibold">84</strong> transactions</span>
+<span>•</span>
+<span>Rows per page: <strong class="text-on-surface font-semibold">10</strong></span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors disabled:opacity-40" disabled="" title="Previous Page">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<span class="px-2.5 py-0.5 rounded font-mono text-[11px] font-semibold bg-surface-container-lowest border border-surface-container text-on-surface">Page 1 of 9</span>
+<button class="p-1 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" title="Next Page">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- BOTTOM STRIP: CHANNEL BALANCING & FIRS REGULATORY PROOFING -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pb-8">
+<!-- Outbound Liquidity -->
+<div class="p-5 bg-surface-container-lowest rounded-xl border border-surface-variant/50 shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-tertiary">hub</span>
+<h3 class="font-bold text-[14px] text-on-surface">LND Channel Outbound Liquidity</h3>
+</div>
+<span class="text-[10px] font-mono uppercase tracking-wider font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Node: Operational</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+            Active routing channels allocated across tier-1 wholesale depots in Lagos and Abuja. Automated rebalancing locks available outbound liquidity to ensure 100% zero-delay settlement.
+          </p>
+<div class="flex flex-col gap-1.5 pt-1">
+<div class="flex justify-between font-mono text-[11px]">
+<span class="text-on-surface-variant">LND Local Reserve (Escrow Cap)</span>
+<span class="font-bold text-on-surface">42.80000000 BTC / 50.00000000 BTC</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 85.6%;"></div>
+</div>
+</div>
+</div>
+<!-- FIRS Regulatory Proofing -->
+<div class="p-5 bg-surface-container-lowest rounded-xl border border-surface-variant/50 shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">security</span>
+<h3 class="font-bold text-[14px] text-on-surface">FIRS e-Audit &amp; Regulatory Proofing</h3>
+</div>
+<span class="text-[10px] font-mono uppercase tracking-wider font-semibold px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed border border-primary-container/30">Compliant</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+            Every wholesale escrow transaction generates an immutable FIRS cryptographically signed receipt. Audits can be verified via the official Federal Inland Revenue Service portal API using platform SHA-256 root manifests.
+          </p>
+<div class="flex items-center gap-4 pt-1 font-mono text-[11px] text-on-surface">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span>Batch Stamp Root #9842 Verified</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-emerald-700">verified_user</span>
+<span class="text-emerald-800 font-semibold">Zero Unreconciled Leaves</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    function toggleDetails(rowId) {
+      const row = document.getElementById(rowId);
+      const icon = document.getElementById('icon-' + rowId);
+      if (!row) return;
+      if (row.classList.contains('hidden')) {
+        row.classList.remove('hidden');
+        if (icon) icon.classList.add('rotate-180');
+      } else {
+        row.classList.add('hidden');
+        if (icon) icon.classList.remove('rotate-180');
+      }
+    }
+  </script>
+</body></html>

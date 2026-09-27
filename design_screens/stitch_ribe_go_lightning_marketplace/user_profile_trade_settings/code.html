@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "error-container": "#ffdad6", "surface-container-low": "#f4f2fd", "primary-fixed": "#ffdcbf", "surface-container-high": "#e8e7f1", "tertiary-fixed": "#cce5ff", "surface-dim": "#dad9e3", "on-secondary": "#ffffff", "surface-tint": "#8c4f00", "surface-container": "#eeedf7", "on-primary-fixed": "#2d1600", "surface-container-highest": "#e3e1ec", "on-secondary-fixed-variant": "#474746", "on-surface-variant": "#554335", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff", "on-tertiary-fixed-variant": "#004b73", "secondary-container": "#e2dfde", "primary": "#8c4f00", "tertiary": "#006398", "inverse-on-surface": "#f1effa", "secondary-fixed-dim": "#c8c6c5", "error": "#ba1a1a", "on-secondary-container": "#636262", "secondary-fixed": "#e5e2e1", "outline-variant": "#dbc2ae", "on-tertiary-fixed": "#001d31", "outline": "#887362", "on-surface": "#1a1b22", "on-tertiary-container": "#004368", "on-primary-container": "#603500", "tertiary-fixed-dim": "#93ccff", "on-secondary-fixed": "#1c1b1b", "background": "#fbf8ff", "inverse-surface": "#2f3038", "primary-container": "#f7931a", "on-error-container": "#93000a", "secondary": "#5f5e5e", "on-background": "#1a1b22", "surface": "#fbf8ff", "surface-bright": "#fbf8ff", "surface-variant": "#e3e1ec", "primary-fixed-dim": "#ffb874", "on-error": "#ffffff", "on-primary-fixed-variant": "#6b3b00", "tertiary-container": "#54b2f8", "inverse-primary": "#ffb874", "on-tertiary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "grid-margin-mobile": "1rem", "space-3xl": "4rem", "space-lg": "1.5rem", "space-sm": "0.75rem", "space-xl": "2rem", "space-2xl": "3rem", "space-xxs": "0.25rem", "space-xs": "0.5rem", "grid-margin-desktop": "2rem", "space-md": "1rem", "grid-gutter": "1rem" }, "fontFamily": { "body-lg": ["Inter"], "label-caps": ["Inter"], "headline-lg": ["Inter"], "headline-sm": ["Inter"], "headline-xl": ["Inter"], "label-code": ["JetBrains Mono"], "dual-currency-primary": ["Inter"], "headline-xl-mobile": ["Inter"], "body-md": ["Inter"], "headline-md": ["Inter"], "body-sm": ["Inter"], "headline-lg-mobile": ["Inter"], "dual-currency-sats": ["JetBrains Mono"] }, "fontSize": { "body-lg": ["16px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400" }], "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "label-code": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "dual-currency-primary": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-xl-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }], "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "dual-currency-sats": ["13px", { "lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-grid-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Minimalist B2B wholesale trade icon with a clean geometric modern bolt combined with building warehouse block architecture, Bitcoin orange #F7931A and dark charcoal #1A1A1A, clean vector mark. Brand logo. - Primary color: #f7931a
+- Font: inter
+- Mode: light
+- Roundness: rounded-sm
+" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1W4lKeEbxBwBCEryUylpne7Hr7BB0zL4D09a2QHdlRCoIUv12P-pvDoAFIlhlUWoQAZn_ncPjIHeLX_IUBtwOHdTXCIHjXa-m5jMIja4x8nZIqpIAz5n7frnRpgFqQPRSuPrKlRRgLjtvJjfTwHYvM6nnzWfCU6g-A3bUwitZtFqn6t-OVOp8iXbXHjwx08gp-h-dYEJvlH6aDPcyPQfvY9EPGOTGvWTfAlINvAFwfy7xbRu_LaUieReZc"/><div class="flex flex-col"><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider leading-none">Ribeègo B2B</span><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-tight truncate max-w-[160px]">Profile Settings</span></div></div><div class="flex items-center gap-space-xs"><button class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[22px]">notifications</span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1XOxOCp-WYaeesod_uz3TL9XzJFdBehlLL88RzpjVTo0vWDqn-3Z1Ja2MNTA2SAU50qB_jPN0BFwH3539RDOjbecGF-J3_wNSVb8fMJvSyYY1z5Hq00c_BC3MawBtKgDBy_RCMAXxu2BndtaNQ-cAtF_Ox2ZYy9nWMnSG5cs0cjHsoNrV30PAheeSYIMUK7rpDQLekM8Bv-VTDLqgFBXTMowU3m6FBahbmMK_kMxCCDRi4G75YPFd5TqW4"/></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface"><div class="flex flex-col w-full px-grid-margin-mobile pb-space-2xl gap-space-lg">
+<!-- Interactive Toast Notification Alert (Micro-interaction) -->
+<div class="fixed top-20 left-4 right-4 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center justify-between p-space-sm bg-inverse-surface text-inverse-on-surface rounded-xl shadow-lg" id="statusToast">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-[20px]">bolt</span>
+<span class="font-body-sm text-body-sm" id="toastMsg">Routing split synchronized with node.</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-surface-dim">check_circle</span>
+</div>
+<!-- User Identity Header Card -->
+<div class="relative overflow-hidden bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<!-- Subtle Ambient Industrial Glow -->
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-start gap-space-md">
+<!-- Profile Avatar Container -->
+<div class="relative shrink-0">
+<img alt="Engr. Emeka Nwosu" class="w-16 h-16 rounded-xl object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida/AEtjO1XOxOCp-WYaeesod_uz3TL9XzJFdBehlLL88RzpjVTo0vWDqn-3Z1Ja2MNTA2SAU50qB_jPN0BFwH3539RDOjbecGF-J3_wNSVb8fMJvSyYY1z5Hq00c_BC3MawBtKgDBy_RCMAXxu2BndtaNQ-cAtF_Ox2ZYy9nWMnSG5cs0cjHsoNrV30PAheeSYIMUK7rpDQLekM8Bv-VTDLqgFBXTMowU3m6FBahbmMK_kMxCCDRi4G75YPFd5TqW4"/>
+<div class="absolute -bottom-1 -right-1 bg-primary-container text-surface-container-lowest rounded-full p-[2px] flex items-center justify-center shadow" title="Lightning Settlement Verified">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+</div>
+</div>
+<!-- Identity & Role Specs -->
+<div class="flex flex-col min-w-0 flex-1">
+<div class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-lg bg-primary-fixed text-on-primary-fixed mb-1">
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-caps text-label-caps tracking-wider uppercase">Tier-1 Verified Contractor</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface truncate">Engr. Emeka Nwosu</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Apex Civil Infrastructure Ltd • <span class="font-label-code text-label-code">RC-1849204</span></p>
+<div class="flex items-center gap-1 mt-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary shrink-0">location_on</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Lekki Phase 2 Mega Site & Alaba Yard Corridor</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Operational Trust & Cryptographic Verification Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">verified_user</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">Operational Proof & Escrow Trust</span>
+</div>
+<span class="font-label-code text-label-code text-primary bg-primary-fixed/40 px-2 py-0.5 rounded-lg">99.4% Fulfillment</span>
+</div>
+<!-- Fulfillment Spark & Metric Counter -->
+<div class="bg-surface-container-low rounded-lg p-space-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Settled Volume (Wholesale)</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">48 Orders Settled</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest px-space-xs py-1 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-primary">security</span>
+<span class="font-label-code text-label-code text-on-surface font-semibold">0 Defaulted</span>
+</div>
+</div>
+<!-- Verification Pill Cluster -->
+<div class="flex flex-wrap gap-space-xs pt-1">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-caps text-label-caps uppercase">CAC Corporate Verified</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">receipt</span>
+<span class="font-label-caps text-label-caps uppercase">FIRS Tax Compliant</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-primary-container" style="font-variation-settings: 'FILL' 1;">key</span>
+<span class="font-label-caps text-label-caps uppercase">2-of-2 Multisig Key Paired</span>
+</div>
+</div>
+</div>
+<!-- Settings Group 1: Business & Operations -->
+<div class="flex flex-col gap-space-xs">
+<div class="px-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Business & Operations</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Item 1 -->
+<button class="w-full text-left p-space-md hover:bg-surface-container-low transition-colors flex items-center justify-between group" onclick="triggerToast('CAC Documentation verified through Corporate Registry.')">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0 group-hover:bg-primary-fixed group-hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Company Profile & CAC Records</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Apex Civil • RC-1849204</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-label-caps text-label-caps uppercase px-2 py-0.5 rounded-lg bg-surface-container text-on-surface">Verified</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">chevron_right</span>
+</div>
+</button>
+<div class="h-[1px] bg-surface-container-high mx-space-md"></div>
+<!-- Item 2 -->
+<button class="w-full text-left p-space-md hover:bg-surface-container-low transition-colors flex items-center justify-between group" onclick="triggerToast('Opening Lagos freight corridor geofence map...')">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0 group-hover:bg-primary-fixed group-hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">share_location</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Registered Sites & Corridors</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">3 Active Sites in Lagos State</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-label-code text-label-code text-primary bg-primary-fixed/40 px-2 py-0.5 rounded-lg">3 Nodes</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">chevron_right</span>
+</div>
+</button>
+<div class="h-[1px] bg-surface-container-high mx-space-md"></div>
+<!-- Item 3 -->
+<button class="w-full text-left p-space-md hover:bg-surface-container-low transition-colors flex items-center justify-between group" onclick="triggerToast('Gate pass authorization keys active for 2 signers.')">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0 group-hover:bg-primary-fixed group-hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Authorized Representatives & Signers</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">2 Staff with Gate PIN Access</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">chevron_right</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Settings Group 2: Dual-Rail Treasury & Payment -->
+<div class="flex flex-col gap-space-xs">
+<div class="px-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Dual-Rail Treasury & Payment</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Item 1: Dynamic Split Slider Control -->
+<div class="p-space-md flex flex-col gap-space-xs bg-surface-container-low">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">call_split</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Payout Routing Split</span>
+</div>
+<span class="font-label-code text-label-code text-on-primary-container bg-primary-fixed px-2 py-0.5 rounded-lg" id="splitRatioBadge">70% Bank / 30% ⚡</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Configure automatic settlement split between fiat wire and instant Bitcoin Lightning escrow.</p>
+<!-- Interactive Range Slider -->
+<div class="mt-2 flex items-center gap-3">
+<span class="font-label-code text-label-code text-on-surface font-semibold">Bank</span>
+<input class="w-full accent-primary-container bg-surface-container cursor-pointer h-2 rounded-lg" id="splitSlider" max="100" min="0" oninput="updateSplitRatio(this.value)" step="5" type="range" value="70"/>
+<span class="font-label-code text-label-code text-primary font-semibold">Lightning</span>
+</div>
+</div>
+<div class="h-[1px] bg-surface-container-high mx-space-md"></div>
+<!-- Item 2 -->
+<button class="w-full text-left p-space-md hover:bg-surface-container-low transition-colors flex items-center justify-between group" onclick="triggerToast('Providus Virtual Clearing IBAN active for NGN wholesale deposits.')">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0 group-hover:bg-primary-fixed group-hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Linked Settlement Bank Accounts</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Providus Bank •• 9102 (Corporate Tier)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-label-caps text-label-caps uppercase px-2 py-0.5 rounded-lg bg-surface-container text-on-surface">Default</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">chevron_right</span>
+</div>
+</button>
+<div class="h-[1px] bg-surface-container-high mx-space-md"></div>
+<!-- Item 3 -->
+<button class="w-full text-left p-space-md hover:bg-surface-container-low transition-colors flex items-center justify-between group" onclick="triggerToast('LND Node: 8 channels active. Outbound capacity: 1.45 BTC')">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0 group-hover:bg-primary-fixed group-hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Lightning Node & Channels</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">LND-04 • Active & Liquidity Balanced</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="inline-flex items-center gap-1 font-label-code text-label-code text-primary bg-primary-fixed/40 px-2 py-0.5 rounded-lg">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            Synced
+          </span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">chevron_right</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Settings Group 3: Security & Governance -->
+<div class="flex flex-col gap-space-xs">
+<div class="px-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Security & Governance</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Item 1 -->
+<button class="w-full text-left p-space-md hover:bg-surface-container-low transition-colors flex items-center justify-between group" onclick="triggerToast('Biometric Face ID authentication active for release codes.')">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0 group-hover:bg-primary-fixed group-hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">fingerprint</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Authorization PIN & Biometrics</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Hardware-Enclave Face ID Enabled</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">chevron_right</span>
+</div>
+</button>
+<div class="h-[1px] bg-surface-container-high mx-space-md"></div>
+<!-- Item 2 -->
+<button class="w-full text-left p-space-md hover:bg-surface-container-low transition-colors flex items-center justify-between group" onclick="triggerToast('Coldcard Mk4 NFC bridge active for trade contracts > ₦10M.')">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0 group-hover:bg-primary-fixed group-hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">developer_board</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Hardware Signing Key</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Coldcard Mk4 (Air-gapped Multisig)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-label-caps text-label-caps uppercase px-2 py-0.5 rounded-lg bg-surface-container text-on-surface">Paired</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">chevron_right</span>
+</div>
+</button>
+<div class="h-[1px] bg-surface-container-high mx-space-md"></div>
+<!-- Item 3 -->
+<button class="w-full text-left p-space-md hover:bg-surface-container-low transition-colors flex items-center justify-between group" onclick="triggerToast('Approval Policy: Dual-Signer mandatory for ₦10,000,000+ orders.')">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0 group-hover:bg-primary-fixed group-hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">policy</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Dual-Signature Approval Threshold</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Enforced on Escrows > ₦10,000,000</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-label-code text-label-code text-on-surface">Threshold Active</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">chevron_right</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Settings Group 4: Support & Legal -->
+<div class="flex flex-col gap-space-xs">
+<div class="px-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Support & Compliance</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Item 1 -->
+<button class="w-full text-left p-space-md hover:bg-surface-container-low transition-colors flex items-center justify-between group" onclick="triggerToast('Arbitration status clear. Zero claims on open manifests.')">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0 group-hover:bg-primary-fixed group-hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">balance</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Dispute Resolution & Arbiter Desk</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">0 Active Disputes in Escrow</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-label-caps text-label-caps uppercase px-2 py-0.5 rounded-lg bg-surface-container text-on-surface">Clean File</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">chevron_right</span>
+</div>
+</button>
+<div class="h-[1px] bg-surface-container-high mx-space-md"></div>
+<!-- Item 2 -->
+<button class="w-full text-left p-space-md hover:bg-surface-container-low transition-colors flex items-center justify-between group" onclick="triggerToast('Connecting to Ribeègo Trade Desk WhatsApp Support...')">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0 group-hover:bg-primary-fixed group-hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Ribeègo Trade Desk</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">24/7 Priority WhatsApp Hotline</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">open_in_new</span>
+</div>
+</button>
+<div class="h-[1px] bg-surface-container-high mx-space-md"></div>
+<!-- Item 3 -->
+<button class="w-full text-left p-space-md hover:bg-surface-container-low transition-colors flex items-center justify-between group" onclick="triggerToast('Standard Wholesale Escrow Fee locked at 6.5% flat.')">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0 group-hover:bg-primary-fixed group-hover:text-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Wholesale Escrow Terms & Fees</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Platform Protocol Tariff: 6.5%</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">chevron_right</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Network Diagnostics & Sign Out Action Strip -->
+<div class="flex flex-col items-center gap-space-sm pt-space-xs">
+<!-- Lightning Heartbeat Diagnostics Bar -->
+<div class="inline-flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-code text-label-code">Connected to NG-LND-Node-04</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-code text-label-code text-primary">Ping 14ms</span>
+</div>
+<!-- Sign Out Button -->
+<button class="w-full py-space-sm flex items-center justify-center gap-space-xs text-error hover:bg-error-container/20 rounded-xl transition-colors active:scale-[0.99]" onclick="triggerToast('Signing out of Apex Civil Infrastructure session...')">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-headline-sm text-headline-sm font-semibold">Log Out from Terminal</span>
+</button>
+<!-- Version & Build Code -->
+<div class="flex items-center gap-1 text-on-surface-variant/60">
+<span class="font-label-code text-label-code">Ribeègo Trade Engine v3.12-rc4 • Build #9021</span>
+</div>
+</div>
+</div>
+<script>
+  function triggerToast(text) {
+    const toast = document.getElementById('statusToast');
+    const msg = document.getElementById('toastMsg');
+    if (toast && msg) {
+      msg.textContent = text;
+      toast.classList.remove('-translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('-translate-y-24', 'opacity-0');
+      }, 2600);
+    }
+  }
+
+  function updateSplitRatio(val) {
+    const badge = document.getElementById('splitRatioBadge');
+    const bankVal = val;
+    const lightningVal = 100 - val;
+    if (badge) {
+      badge.textContent = `${bankVal}% Bank / ${lightningVal}% ⚡`;
+    }
+    triggerToast(`Settlement ratio updated: ${bankVal}% NGN / ${lightningVal}% Sats`);
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary-container font-semibold"><div class="flex justify-around items-center h-20 px-space-xs"><a class="flex flex-col items-center justify-center gap-space-xxs min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="yard-and-stock" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span class="font-body-sm text-body-sm leading-none">Yard</span></a><a class="flex flex-col items-center justify-center gap-space-xxs min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="orders" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="font-body-sm text-body-sm leading-none">Orders</span></a><a class="flex flex-col items-center justify-center gap-space-xxs min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="rfqs" href="#"><span class="material-symbols-outlined text-[22px]">request_quote</span><span class="font-body-sm text-body-sm leading-none">RFQs</span></a><a class="flex flex-col items-center justify-center gap-space-xxs min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="dual-rail-wallet" href="#"><span class="material-symbols-outlined text-[22px]">account_balance_wallet</span><span class="font-body-sm text-body-sm leading-none">Wallet</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-space-xxs min-w-[56px] min-h-[44px] transition-colors text-primary-container font-semibold" data-path="profile-settings" href="#"><span class="material-symbols-outlined text-[22px]">person_outline</span><span class="font-body-sm text-body-sm leading-none">Profile</span></a></div></nav></body></html>

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ribeègo Portal - Seller Onboarding &amp; KYC</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary-container": "#e2dfde",
+            "on-error": "#ffffff",
+            "on-background": "#1a1b22",
+            "outline-variant": "#dbc2ae",
+            "on-secondary-fixed-variant": "#474746",
+            "surface-dim": "#dad9e3",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#c8c6c5",
+            "primary": "#8c4f00",
+            "surface-container-highest": "#e3e1ec",
+            "background": "#f8f9fc",
+            "on-surface": "#1a1b22",
+            "error": "#ba1a1a",
+            "secondary": "#5f5e5e",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#54b2f8",
+            "on-tertiary-fixed-variant": "#004b73",
+            "surface-bright": "#fbf8ff",
+            "tertiary-fixed-dim": "#93ccff",
+            "on-primary-container": "#603500",
+            "surface-container-high": "#e8e7f1",
+            "surface-container": "#eeedf7",
+            "inverse-surface": "#2f3038",
+            "on-primary": "#ffffff",
+            "surface-tint": "#8c4f00",
+            "surface-variant": "#e3e1ec",
+            "inverse-primary": "#ffb874",
+            "primary-fixed": "#ffdcbf",
+            "surface": "#fbf8ff",
+            "surface-container-low": "#f4f2fd",
+            "tertiary-fixed": "#cce5ff",
+            "on-primary-fixed": "#2d1600",
+            "on-secondary-container": "#636262",
+            "inverse-on-surface": "#f1effa",
+            "on-primary-fixed-variant": "#6b3b00",
+            "on-tertiary-fixed": "#001d31",
+            "tertiary": "#006398",
+            "primary-container": "#f7931a",
+            "outline": "#887362",
+            "on-surface-variant": "#554335",
+            "secondary-fixed": "#e5e2e1",
+            "on-tertiary-container": "#004368",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#1c1b1b",
+            "error-container": "#ffdad6",
+            "primary-fixed-dim": "#ffb874"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    .material-symbols-outlined.fill-1 {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-background font-sans text-on-surface antialiased">
+<!-- Top Global Enterprise Bar -->
+<header class="fixed top-0 inset-x-0 h-16 z-50 bg-white border-b border-surface-variant flex items-center justify-between px-6 shadow-sm">
+<div class="flex items-center gap-6">
+<!-- Logo & Portal Badge -->
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-primary-container font-bold shadow-inner">
+<span class="material-symbols-outlined text-2xl text-amber-600">bolt</span>
+</div>
+<div class="flex flex-col">
+<span class="text-base font-bold text-gray-900 tracking-tight leading-tight">Ribeègo</span>
+<span class="text-[10px] font-semibold text-gray-500 tracking-wider uppercase">Ops &amp; Admin Portal</span>
+</div>
+</div>
+<div class="h-6 w-px bg-gray-200 hidden md:block"></div>
+<!-- Node & Network Status Pills -->
+<div class="hidden lg:flex items-center gap-2.5">
+<div class="flex items-center gap-2 px-2.5 py-1 rounded-md bg-gray-50 border border-gray-200">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="font-mono text-xs text-gray-700 font-medium">Node: Synced</span>
+<span class="text-gray-300">|</span>
+<span class="font-mono text-xs text-gray-500">LND v0.17.4</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-50 border border-gray-200">
+<span class="material-symbols-outlined text-[15px] text-tertiary">timer</span>
+<span class="font-mono text-xs text-gray-700 font-medium">99.98% Uptime</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-900">
+<span class="material-symbols-outlined text-[15px] text-amber-600">bolt</span>
+<span class="font-mono text-xs font-semibold">Liquidity: 42.8 BTC</span>
+</div>
+</div>
+</div>
+<!-- Right Top Profile & Controls -->
+<div class="flex items-center gap-3.5">
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100/70 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+        Mainnet Live
+      </div>
+<div class="h-5 w-px bg-gray-200"></div>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-amber-500 rounded-full ring-2 ring-white"></span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition-colors">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+</button>
+<div class="flex items-center gap-2.5 pl-1.5">
+<div class="hidden sm:flex flex-col text-right">
+<span class="text-xs font-semibold text-gray-900 leading-tight">Marc Sterling</span>
+<span class="text-[10px] font-medium text-gray-500 uppercase tracking-wide">Super Admin</span>
+</div>
+<img alt="Admin Avatar" class="w-8 h-8 rounded-full border border-gray-200 object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida/AEtjO1UskVIahhWBv-4awxN5VFpYEjroiHjDR3H093RyvErM-ENnRq6L5lQvOf880kLfKBAtX_8bo9zWUmmmBiGdr82h5i5SgQub7fJ4sbUx2Unz1DEkXRnWtED_NPwMdwxFmGdVCrbeTD7GYlt1sjjN3kBnTcgdNsov-siSAHdYm7ZaiS_MsfJpt8kNjNWoyXkczCDTeG0zvdbTXSuobXPF3DQJpyOo3-5UL8OAGpm02BwYUDeCIzO-_YwSO-Q"/>
+</div>
+</div>
+</header>
+<!-- Left Sidebar Navigation -->
+<aside class="fixed left-0 top-16 bottom-0 w-64 bg-white border-r border-gray-200 z-40 flex flex-col justify-between py-5 px-3">
+<div class="flex flex-col gap-4">
+<div class="px-3">
+<span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Operational Units</span>
+</div>
+<nav class="flex flex-col gap-1 text-sm font-medium">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-gray-400">analytics</span>
+<span>Overview / Reporting</span>
+</a>
+<!-- Active Link with Badge -->
+<a class="flex items-center justify-between px-3 py-2 rounded-lg bg-amber-500/10 text-amber-900 font-semibold border border-amber-500/30" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-amber-700">verified_user</span>
+<span>Seller Onboarding &amp; KYC</span>
+</div>
+<span class="px-1.5 py-0.5 rounded-md bg-amber-500 text-white text-[11px] font-mono font-bold leading-none">3 Pending</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-gray-400">receipt_long</span>
+<span>Ledger &amp; Escrow</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-gray-400">gavel</span>
+<span>RFQ &amp; Disputes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-gray-400">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+</div>
+<!-- Daemon status card bottom -->
+<div class="p-3 bg-gray-50 rounded-xl border border-gray-200/80 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold text-gray-500 uppercase tracking-wide">LND Daemon v0.17.4</span>
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+</div>
+<div class="flex items-center justify-between font-mono text-[11px] text-gray-600">
+<span>Block 842,910</span>
+<span class="text-gray-400">•</span>
+<span class="text-emerald-700 font-medium">12ms ping</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="pl-64 pt-16 min-h-screen">
+<main class="p-6 md:p-8 max-w-[1600px] mx-auto flex flex-col gap-6">
+<!-- Subheader & Meta Bar -->
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+              KYC / AML Gatekeeper
+            </span>
+<span class="text-gray-300">•</span>
+<span class="font-mono text-xs text-gray-600">Lagos Regional Jurisdiction</span>
+</div>
+<div class="flex items-center gap-3 mt-1">
+<h1 class="text-xl font-bold text-gray-900 tracking-tight">Merchant &amp; Yard Verification Queue</h1>
+<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-mono font-bold">4 Urgent Review</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px] text-emerald-600">verified</span>
+<span>CAC Registry API: Connected</span>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 text-xs font-semibold shadow-sm transition">
+<span class="material-symbols-outlined text-[16px] text-gray-500">file_download</span>
+<span>Audit Log Export</span>
+</button>
+</div>
+</div>
+<!-- KPI Bar / Verification Metrics -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Metric 1 -->
+<div class="bg-white p-4 rounded-xl border border-amber-200 bg-amber-50/20 shadow-sm flex items-center justify-between">
+<div>
+<span class="text-xs font-medium text-gray-500 uppercase tracking-wide block">Pending Review</span>
+<span class="text-2xl font-bold text-gray-900 mt-0.5 block">4 <span class="text-xs font-medium text-amber-700 font-mono">Dossiers</span></span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[20px]">pending_actions</span>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
+<div>
+<span class="text-xs font-medium text-gray-500 uppercase tracking-wide block">Active &amp; Verified</span>
+<span class="text-2xl font-bold text-gray-900 mt-0.5 block">28 <span class="text-xs font-medium text-emerald-700 font-mono">Merchants</span></span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
+<div>
+<span class="text-xs font-medium text-gray-500 uppercase tracking-wide block">Suspended / Under Audit</span>
+<span class="text-2xl font-bold text-gray-900 mt-0.5 block">2 <span class="text-xs font-medium text-red-600 font-mono">Cases</span></span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-red-50 text-red-700 flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[20px]">error_outline</span>
+</div>
+</div>
+<!-- Metric 4: SLA Turnaround -->
+<div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-medium text-gray-500 uppercase tracking-wide">Turnaround Time</span>
+<span class="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">96.8% SLA</span>
+</div>
+<span class="text-xl font-bold text-gray-900 mt-0.5 block font-mono">Avg 3.4 hrs <span class="text-xs font-normal text-gray-400 font-sans">/ SLA 8.0 hrs</span></span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-blue-50 text-tertiary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[20px]">speed</span>
+</div>
+</div>
+</div>
+<!-- Main Two-Pane Split Workspace -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- LEFT PANE: Applications Queue (5 Cols) -->
+<div class="xl:col-span-5 flex flex-col gap-3.5">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-gray-700 uppercase tracking-wider">Awaiting Verification</span>
+<span class="px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-bold font-mono">4</span>
+</div>
+<span class="font-mono text-xs text-amber-700 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">autorenew</span>
+              Auto-refresh 30s
+            </span>
+</div>
+<!-- Queue Item 1 (Selected State) -->
+<div class="relative bg-white rounded-xl p-4 border-2 border-amber-500 shadow-md transition cursor-pointer">
+<div class="flex items-start justify-between gap-2 mb-2">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-gray-900">Alaba Metal &amp; Coil Importers Ltd</span>
+<span class="text-xs text-gray-500 mt-0.5">Main Yard #5, Alaba Int'l Market</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">Site Inspection</span>
+</div>
+<div class="grid grid-cols-3 gap-2 my-3 p-2.5 rounded-lg bg-gray-50 border border-gray-100 font-mono text-xs">
+<div>
+<span class="text-gray-400 text-[10px] uppercase block">CAC No.</span>
+<span class="font-semibold text-gray-800">RC-884920</span>
+</div>
+<div>
+<span class="text-gray-400 text-[10px] uppercase block">Yard / Bay</span>
+<span class="font-semibold text-gray-800">2 Yards</span>
+</div>
+<div>
+<span class="text-gray-400 text-[10px] uppercase block">Cap Req.</span>
+<span class="font-semibold text-amber-700">₦48.5M</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1 border-t border-gray-100">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 text-emerald-700 font-semibold font-mono text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-amber-600">bolt</span> LN Node Ready
+                </span>
+<span class="text-gray-300">•</span>
+<span class="text-gray-500 font-mono text-[11px]">Last: 22m ago</span>
+</div>
+<span class="inline-flex items-center gap-0.5 text-xs font-bold text-amber-700">
+                Selected <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</span>
+</div>
+</div>
+<!-- Queue Item 2 -->
+<div class="bg-white rounded-xl p-4 border border-gray-200 hover:border-gray-300 shadow-sm hover:shadow transition cursor-pointer">
+<div class="flex items-start justify-between gap-2 mb-2">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-gray-900">Niger Wire &amp; Cable Depot</span>
+<span class="text-xs text-gray-500 mt-0.5">Ikeja Industrial Depot #2</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-blue-50 text-tertiary border border-blue-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">MTC Audit</span>
+</div>
+<div class="grid grid-cols-3 gap-2 my-3 p-2.5 rounded-lg bg-gray-50 border border-gray-100 font-mono text-xs">
+<div>
+<span class="text-gray-400 text-[10px] uppercase block">Tier</span>
+<span class="font-semibold text-gray-800">Manufacturer</span>
+</div>
+<div>
+<span class="text-gray-400 text-[10px] uppercase block">MTC Spec</span>
+<span class="font-semibold text-emerald-700">ISO 9001</span>
+</div>
+<div>
+<span class="text-gray-400 text-[10px] uppercase block">Capacity</span>
+<span class="font-semibold text-gray-800">120 MT</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1 border-t border-gray-100">
+<span class="text-gray-500 font-mono text-[11px]">Direct Settlement • 1 hr ago</span>
+<span class="text-xs font-semibold text-gray-600 hover:text-gray-900">Review Application →</span>
+</div>
+</div>
+<!-- Queue Item 3 -->
+<div class="bg-white rounded-xl p-4 border border-gray-200 hover:border-gray-300 shadow-sm hover:shadow transition cursor-pointer">
+<div class="flex items-start justify-between gap-2 mb-2">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-gray-900">Kenechukwu Timber &amp; Hardwood Mills</span>
+<span class="text-xs text-gray-500 mt-0.5">Oyingbo Depot Bay 12</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">High Risk</span>
+</div>
+<div class="grid grid-cols-3 gap-2 my-3 p-2.5 rounded-lg bg-gray-50 border border-gray-100 font-mono text-xs">
+<div>
+<span class="text-gray-400 text-[10px] uppercase block">Lease Proof</span>
+<span class="font-semibold text-red-600">Missing</span>
+</div>
+<div>
+<span class="text-gray-400 text-[10px] uppercase block">Forestry Doc</span>
+<span class="font-semibold text-emerald-700">Verified</span>
+</div>
+<div>
+<span class="text-gray-400 text-[10px] uppercase block">Yard Title</span>
+<span class="font-semibold text-red-600">Pending</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1 border-t border-gray-100">
+<span class="text-red-600 font-medium text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span> Title discrepancy
+              </span>
+<span class="text-xs font-semibold text-gray-600 hover:text-gray-900">Inspect →</span>
+</div>
+</div>
+<!-- Queue Item 4 -->
+<div class="bg-white rounded-xl p-4 border border-gray-200 hover:border-gray-300 shadow-sm hover:shadow transition cursor-pointer">
+<div class="flex items-start justify-between gap-2 mb-2">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-gray-900">Mainland Cement &amp; Aggregates</span>
+<span class="text-xs text-gray-500 mt-0.5">Iganmu Rail Siding Platform</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">Tier Lock</span>
+</div>
+<div class="grid grid-cols-3 gap-2 my-3 p-2.5 rounded-lg bg-gray-50 border border-gray-100 font-mono text-xs">
+<div>
+<span class="text-gray-400 text-[10px] uppercase block">Site Visit</span>
+<span class="font-semibold text-emerald-700">Cleared 100%</span>
+</div>
+<div>
+<span class="text-gray-400 text-[10px] uppercase block">Rate Req</span>
+<span class="font-semibold text-gray-800">6.0% Comms</span>
+</div>
+<div>
+<span class="text-gray-400 text-[10px] uppercase block">Escrow Cap</span>
+<span class="font-semibold text-gray-800">₦120M</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1 border-t border-gray-100">
+<span class="text-emerald-700 font-medium text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">task_alt</span> Ready for approval
+              </span>
+<span class="text-xs font-bold text-amber-700 hover:text-amber-800">Lock Fee →</span>
+</div>
+</div>
+</div>
+<!-- RIGHT PANE: Selected Merchant Dossier (7 Cols) -->
+<div class="xl:col-span-7 flex flex-col gap-5">
+<!-- Dossier Container Card -->
+<div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 flex flex-col gap-6">
+<!-- Dossier Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-gray-100 gap-3">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-mono text-xs font-bold text-amber-700 uppercase tracking-wider">Application Dossier #ALB-2024-098</span>
+<span class="text-gray-300">•</span>
+<span class="font-mono text-xs text-gray-500">Submitted 14 Nov 2024</span>
+</div>
+<h2 class="text-xl font-bold text-gray-900 tracking-tight">Alaba Metal &amp; Coil Importers Ltd</h2>
+<div class="flex items-center gap-2 mt-1 text-xs text-gray-500 font-mono">
+<span>Vendor ID: <strong class="text-gray-800">VEN-99382-NG</strong></span>
+<span>•</span>
+<span>Incorporated: <strong class="text-gray-800">14 Nov 2012</strong></span>
+</div>
+</div>
+<div class="flex items-center gap-2 self-start sm:self-center">
+<span class="px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-900 font-mono text-xs font-bold">
+                  Status: IN REVIEW
+                </span>
+<span class="px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span> CAC Validated
+                </span>
+</div>
+</div>
+<!-- Two Sub-Cards: Corporate Compliance & Settlement Rails -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- 1. Corporate Compliance -->
+<div class="p-4 rounded-xl border border-gray-200 bg-gray-50/50 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">corporate_fare</span>
+<span class="text-xs font-bold text-gray-900 uppercase tracking-wider">Corporate Compliance</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">Verified</span>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex items-center justify-between bg-white p-2 rounded-lg border border-gray-200">
+<span class="text-gray-500">CAC Reg No:</span>
+<span class="font-mono font-bold text-gray-900">RC-884920</span>
+</div>
+<div class="flex items-center justify-between bg-white p-2 rounded-lg border border-gray-200">
+<span class="text-gray-500">Tax ID (FIRS TIN):</span>
+<span class="font-mono font-bold text-gray-900">20491823-0001</span>
+</div>
+<div class="flex items-center justify-between bg-white p-2 rounded-lg border border-gray-200">
+<span class="text-gray-500">Registered Directors:</span>
+<span class="font-medium text-gray-900">C. Okafor, E. Balogun</span>
+</div>
+</div>
+<!-- Document Thumbnail Preview -->
+<div class="relative rounded-lg overflow-hidden border border-gray-200 group bg-gray-900 mt-1">
+<img alt="CAC Certificate Registration Document scan" class="w-full h-20 object-cover opacity-75 group-hover:opacity-60 transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCumnBSF4cOS8L5qDPcc913qoOfebrBFdKxeZb-F5ERFR6uGG3fh2g5a671GmNuLZ-yblArYOuXwP1PBCPGmae1HcvEiOhWp28ozkSDwUKU2aLn8mxZhqNCxQlc4lOzystmGFhHuQ3xes7owA9jH3dDIcTwriJChrN0F49Dc4hqltYDnQ1fYJEjSVi6-nBwwgHMT0GWiEwyaXaGZyfOOJ7np2t6xtloSeJXBllBsqWxnW-0ts4d62Zk"/>
+<div class="absolute inset-0 flex items-center justify-between px-3 text-white">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">description</span>
+<span class="text-xs font-mono font-semibold">CAC_Cert_884920.pdf</span>
+</div>
+<button class="px-2 py-1 rounded bg-white/20 hover:bg-white/30 backdrop-blur-sm text-[11px] font-semibold tracking-wide uppercase transition">Preview</button>
+</div>
+</div>
+</div>
+<!-- 2. Dual-Rail Settlement Config -->
+<div class="p-4 rounded-xl border border-gray-200 bg-gray-50/50 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-amber-600">currency_exchange</span>
+<span class="text-xs font-bold text-gray-900 uppercase tracking-wider">Dual-Rail Settlement</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-mono text-[10px] font-bold">LN + NGN Fiat</span>
+</div>
+<div class="space-y-2 text-xs">
+<!-- Lightning Node -->
+<div class="bg-white p-2.5 rounded-lg border border-gray-200 flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold text-gray-500 uppercase">Lightning Public Key</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-600 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Online
+                      </span>
+</div>
+<div class="flex items-center justify-between gap-1 font-mono text-xs text-gray-800">
+<span class="truncate">02b66a5e2f759600...80fae41a</span>
+<button class="p-1 hover:text-amber-700" title="Copy Pubkey">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<span class="font-mono text-[11px] text-amber-700 font-medium">Max inbound capacity: 1.50000000 BTC</span>
+</div>
+<!-- Escrow Fiat Bank -->
+<div class="bg-white p-2.5 rounded-lg border border-gray-200 flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold text-gray-500 uppercase">Providus Bank Escrow</span>
+<span class="font-mono text-[11px] text-tertiary font-semibold">NIBSS Verified</span>
+</div>
+<div class="flex items-center justify-between font-mono text-xs">
+<span class="font-bold text-gray-900">9012499102</span>
+<span class="text-gray-500 font-sans text-xs">Alaba Metal Logistics Ops</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Physical Yard Verification Details & Map -->
+<div class="p-4 rounded-xl border border-gray-200 bg-gray-50/50 flex flex-col gap-3">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">warehouse</span>
+<span class="text-xs font-bold text-gray-900 uppercase tracking-wider">Physical Yard Verification: Main Yard #5</span>
+</div>
+<span class="font-mono text-xs text-gray-600 bg-white px-2 py-0.5 rounded border border-gray-200">
+                  GPS: 6.4520° N, 3.2014° E
+                </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+<!-- Left Yard Specs -->
+<div class="md:col-span-7 flex flex-col justify-between gap-2.5 text-xs">
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2.5 rounded-lg bg-white border border-gray-200">
+<span class="text-[10px] font-bold text-gray-400 uppercase block">Yard Master</span>
+<span class="font-bold text-gray-900 block mt-0.5">Alhaji Bello Gbadamosi</span>
+<span class="font-mono text-gray-500 text-[11px] block mt-0.5">+234 803 219 9841</span>
+</div>
+<div class="p-2.5 rounded-lg bg-white border border-gray-200">
+<span class="text-[10px] font-bold text-gray-400 uppercase block">Depot Storage Cap</span>
+<span class="font-bold text-gray-900 block mt-0.5">450+ Steel Pallets</span>
+<span class="font-mono text-amber-700 font-semibold text-[11px] block mt-0.5">Crane Rated: 25 MT Gantry</span>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-white border border-gray-200 text-gray-700 leading-relaxed">
+<span class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Logistics &amp; Ingress</span>
+                    Dual 40ft articulator turning bay. Direct gate linkage to Badagry Expressway arterial freight corridor. Security perimeter and CCTV coverage verified.
+                  </div>
+<div class="flex items-center gap-3 pt-1">
+<button class="inline-flex items-center gap-1 font-mono text-xs text-amber-700 font-semibold hover:underline">
+<span class="material-symbols-outlined text-[15px]">location_searching</span>
+                      Cross-check Surveyor Geotag
+                    </button>
+<span class="text-gray-300">•</span>
+<button class="inline-flex items-center gap-1 font-mono text-xs text-tertiary font-semibold hover:underline">
+<span class="material-symbols-outlined text-[15px]">photo_camera</span>
+                      Yard Inspection Photos (6)
+                    </button>
+</div>
+</div>
+<!-- Right Yard Map Card -->
+<div class="md:col-span-5 rounded-lg border border-gray-200 overflow-hidden relative min-h-[140px] shadow-inner bg-gray-100">
+<div class="w-full h-full bg-cover bg-center min-h-[140px]" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDUp8PhtHkHIt2YtA-FK-DANPbNYbTghqjMAaL-NypPfoQ0_XzDqCUllbseUvsw3DJjFxke4bo0Qy4GEfGYuWTcnDG2PYTRGT8a-AZKixkpFH6V0PsjW78NTeifSZiciPNqteQesI5GsLXrN6hyrGBrxT-atiFhff1_1zmJFpfw60jYzJ6BD8IsGtX0alfJXcA-vqToyjMYq44kAK7raVETpgEgGFO403--c0jZR1Ye20ATDHOH0Xhw');"></div>
+<div class="absolute bottom-2 inset-x-2 bg-white/95 backdrop-blur-sm px-2.5 py-1.5 rounded-md border border-gray-200 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+<span class="font-mono text-[11px] font-semibold text-gray-800">Geofence: Main Yard Gate 5</span>
+</div>
+<span class="text-[10px] font-mono font-bold text-emerald-700">R=150m Lock</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 4. Commodity Authorizations -->
+<div class="p-4 rounded-xl border border-gray-200 bg-gray-50/50 flex flex-col gap-2.5">
+<span class="text-xs font-bold text-gray-900 uppercase tracking-wider">Wholesale Commodity Authorizations Requested</span>
+<div class="flex items-center gap-2 flex-wrap">
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-gray-200 text-xs font-medium text-gray-800 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-amber-600">precision_manufacturing</span>
+<span>Rebar &amp; Billet Bundles</span>
+<span class="material-symbols-outlined text-[16px] text-emerald-600">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-gray-200 text-xs font-medium text-gray-800 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-amber-600">view_stream</span>
+<span>Hot-Rolled Steel Coils</span>
+<span class="material-symbols-outlined text-[16px] text-emerald-600">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-gray-200 text-xs font-medium text-gray-800 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-amber-600">layers</span>
+<span>Corrugated Roofing Sheets</span>
+<span class="material-symbols-outlined text-[16px] text-emerald-600">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-amber-200 text-xs font-medium text-amber-900 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-amber-600">warning</span>
+<span>High-Tensile Galvanized Wire</span>
+<span class="font-mono text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">MTC Req</span>
+</div>
+</div>
+</div>
+<!-- 5. Platform Settlement Fee & Commission Tier Slider -->
+<div class="p-4 rounded-xl border border-gray-200 bg-gray-50/50 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div>
+<span class="text-xs font-bold text-gray-900 uppercase tracking-wider">Platform Settlement Fee &amp; Commission Tier</span>
+<p class="text-xs text-gray-500 mt-0.5">Baseline rate is 6.5%. Set negotiated bracket based on verified volume commitments.</p>
+</div>
+<div class="text-right">
+<span class="text-2xl font-bold font-mono text-amber-600" id="commission-rate-display">6.5%</span>
+<span class="text-[10px] font-medium text-gray-500 uppercase tracking-wide block">Effective Rate</span>
+</div>
+</div>
+<!-- Interactive Slider -->
+<div class="flex flex-col gap-1.5 pt-1">
+<input class="w-full accent-amber-600 h-2 bg-gray-200 rounded-lg cursor-pointer" id="commission-slider" max="10.0" min="3.5" step="0.1" type="range" value="6.5"/>
+<div class="flex justify-between font-mono text-[11px] text-gray-500 pt-1">
+<span>Tier 1: 3.5% (High Vol &gt; 100 BTC)</span>
+<span class="font-bold text-gray-700">Baseline: 6.5%</span>
+<span>Tier 3: 10.0% (Spot Escrow)</span>
+</div>
+</div>
+</div>
+<!-- 6. Platform Governance Action Bar -->
+<div class="pt-2 flex flex-col gap-3 border-t border-gray-100">
+<span class="text-xs font-bold text-gray-700 uppercase tracking-wider">Platform Governance Executable Actions</span>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<!-- Approve CTA (Bitcoin Orange) -->
+<button class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-md hover:shadow-lg active:scale-[0.99] transition">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span>Approve Merchant</span>
+</button>
+<!-- Audit CTA -->
+<button class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-gray-50 border border-gray-200 text-gray-800 font-semibold text-sm shadow-sm transition">
+<span class="material-symbols-outlined text-[20px] text-tertiary">contact_support</span>
+<span>Request Site Audit</span>
+</button>
+<!-- Reject CTA -->
+<button class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-red-700 font-semibold text-sm shadow-sm transition">
+<span class="material-symbols-outlined text-[20px] text-red-600">cancel</span>
+<span>Reject Application</span>
+</button>
+</div>
+<!-- Footer Cryptographic signing disclaimer -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-gray-500 font-mono pt-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-gray-400">history_edu</span>
+<span>Decision writes cryptographically signed record to Master Audit Ledger</span>
+</div>
+<span class="text-gray-400">Twilio Webhook &amp; Email alerts active</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    // Simple micro-interaction for commission fee slider display
+    const slider = document.getElementById('commission-slider');
+    const display = document.getElementById('commission-rate-display');
+    if (slider && display) {
+      slider.addEventListener('input', (e) => {
+        display.textContent = parseFloat(e.target.value).toFixed(1) + '%';
+      });
+    }
+  </script>
+</body></html>

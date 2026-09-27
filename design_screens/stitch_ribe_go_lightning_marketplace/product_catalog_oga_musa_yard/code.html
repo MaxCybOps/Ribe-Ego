@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary": "#006398", "on-secondary-fixed": "#1c1b1b", "on-secondary-fixed-variant": "#474746", "surface-container-highest": "#e3e1ec", "surface-tint": "#8c4f00", "primary": "#8c4f00", "on-tertiary": "#ffffff", "primary-fixed-dim": "#ffb874", "inverse-on-surface": "#f1effa", "surface-container-lowest": "#ffffff", "secondary": "#5f5e5e", "error": "#ba1a1a", "on-background": "#1a1b22", "surface": "#fbf8ff", "inverse-primary": "#ffb874", "tertiary-fixed": "#cce5ff", "on-secondary-container": "#636262", "on-primary": "#ffffff", "inverse-surface": "#2f3038", "secondary-fixed": "#e5e2e1", "on-primary-fixed": "#2d1600", "on-surface-variant": "#554335", "on-tertiary-fixed-variant": "#004b73", "on-error": "#ffffff", "on-surface": "#1a1b22", "error-container": "#ffdad6", "on-tertiary-container": "#004368", "secondary-fixed-dim": "#c8c6c5", "surface-variant": "#e3e1ec", "surface-bright": "#fbf8ff", "surface-container": "#eeedf7", "tertiary-container": "#54b2f8", "surface-container-low": "#f4f2fd", "surface-dim": "dad9e3", "secondary-container": "#e2dfde", "on-primary-container": "#603500", "on-error-container": "#93000a", "on-primary-fixed-variant": "#6b3b00", "on-tertiary-fixed": "#001d31", "on-secondary": "#ffffff", "background": "#fbf8ff", "primary-container": "#f7931a", "tertiary-fixed-dim": "#93ccff", "surface-container-high": "#e8e7f1", "primary-fixed": "#ffdcbf", "outline-variant": "#dbc2ae", "outline": "#887362" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-3xl": "4rem", "space-2xl": "3rem", "space-xl": "2rem", "space-md": "1rem", "grid-gutter": "1rem", "space-xs": "0.5rem", "grid-margin-mobile": "1rem", "space-xxs": "0.25rem", "grid-margin-desktop": "2rem", "space-sm": "0.75rem", "space-lg": "1.5rem" }, "fontFamily": { "body-sm": ["Inter"], "label-caps": ["Inter"], "dual-currency-sats": ["JetBrains Mono"], "headline-lg": ["Inter"], "dual-currency-primary": ["Inter"], "label-code": ["JetBrains Mono"], "body-lg": ["Inter"], "headline-sm": ["Inter"], "headline-xl": ["Inter"], "headline-md": ["Inter"], "headline-xl-mobile": ["Inter"], "headline-lg-mobile": ["Inter"], "body-md": ["Inter"] }, "fontSize": { "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }], "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" }], "dual-currency-sats": ["13px", { "lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "dual-currency-primary": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-code": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "body-lg": ["16px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-xl-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-grid-margin-mobile flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-xs"><img alt="Ribeègo Brand Mark" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WVeCHgkvuYTrEXaduy0Sdi8g9ATA8GZ81BAP_w824ClKZlA9sdwW-sl8Y1fqIgtPnTa4u4KEn1Fc_6949Y_FzPQyI5TLHdRJs87n_1P6XO7X2eyG1itf06gdhVqzP36eHO_C7Pjavmr03KDwrF23pN5w_bIYJz-qLnzb-7KbRxX55GNQ6K7-HSqFsXgeAWpGr8V5yiA3ieSqm1Qm-Y2AT2fKCD6TKfLXFecQPVD1HcWonMdsHN2lipvfI"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface font-bold leading-none tracking-tight">Ribeègo</span><div class="flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-[12px] text-primary-container leading-none">bolt</span><span class="font-label-caps text-label-caps uppercase text-secondary">LN Wholesale</span></div></div></div><div class="flex items-center gap-space-xs"><div class="hidden sm:flex items-center gap-1 bg-surface-container px-space-xs py-1 rounded-full text-on-surface-variant"><span class="material-symbols-outlined text-[14px] text-secondary">location_on</span><span class="font-body-sm text-body-sm text-on-surface-variant">Lagos Hub • Ikeja &amp; Alaba</span></div><button class="w-11 h-11 flex items-center justify-center relative active:scale-[0.98] transition-transform rounded-full focus:outline-none"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjxE0Bj1IbPrlkntx3Hb72Olt3xunEmOhRr729JQ6aGCtFSSKHKmqWprDTTX_D4RTN5rrgD02yUe0JlAHNO9rqdiATY-mpvyRQi-gkezUOrFHnv-kp4Twg37brpErxly3g1qtnbMB80rV9_Kid-3sHNmJYRTgReXvh1oEhwRlwVoAYgGF0m15wwfFe8K9Q6spfzpik1gzlgYb2Tdm_3TfQPYortCbZ-GwEdHol6YFIr84Z2ItYxU2g"/><span class="absolute bottom-1 right-1 w-2.5 h-2.5 bg-primary-container rounded-full ring-2 ring-surface"></span></button></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-20">
+<!-- Merchant Location Banner Card -->
+<section class="px-grid-margin-mobile pt-space-xs pb-space-sm">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="inline-flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[14px] text-tertiary">verified</span>
+              CAC RC-248901
+            </span>
+<span class="inline-flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-label-caps text-label-caps">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+              OPEN NOW
+            </span>
+</div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface mt-1.5 leading-snug">
+            Oga Musa's Building Materials &amp; Hardware
+          </h1>
+<p class="font-body-sm text-body-sm text-secondary truncate mt-0.5">
+            Main Yard &amp; Distribution Center #3, Alaba Int'l
+          </p>
+</div>
+<button aria-label="Switch Hub" class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-low text-primary active:scale-95 transition-transform shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+<span class="font-label-caps text-label-caps mt-0.5">Switch</span>
+</button>
+</div>
+<!-- Quick Metrics Strip -->
+<div class="grid grid-cols-3 gap-2 mt-space-sm pt-space-xs bg-surface-container-low p-space-xs rounded-lg">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-secondary shrink-0">near_me</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">2.4 km away</span>
+</div>
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-primary-container shrink-0">bolt</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Instant Lock</span>
+</div>
+<div class="flex items-center justify-end gap-1 min-w-0">
+<a class="flex items-center gap-1 text-tertiary font-label-caps text-label-caps" href="tel:+234800555019">
+<span class="material-symbols-outlined text-[15px]">call</span>
+            Call Yard
+          </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Live Search and Filter Input -->
+<section class="px-grid-margin-mobile pb-space-xs">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary text-[20px]">search</span>
+<input class="w-full h-12 pl-10 pr-10 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-xl shadow-sm placeholder:text-secondary focus:outline-none" id="catalog-search" placeholder="Search cement, rebar, roofing sheets, pipes..." type="search"/>
+<button aria-label="Scan SKU barcode" class="absolute right-3 top-1/2 -translate-y-1/2 text-secondary hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[20px]">barcode_scanner</span>
+</button>
+</div>
+</section>
+<!-- Category Filter Pills -->
+<section class="pb-space-sm">
+<div class="flex items-center gap-2 overflow-x-auto px-grid-margin-mobile no-scrollbar py-1">
+<button class="cat-pill active whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-caps text-label-caps bg-on-surface text-surface shadow-sm transition-colors" data-category="all">
+        All Materials (6)
+      </button>
+<button class="cat-pill whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-caps text-label-caps bg-surface-container-lowest text-secondary shadow-sm hover:text-on-surface transition-colors" data-category="cement">
+        Cement &amp; Aggregates
+      </button>
+<button class="cat-pill whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-caps text-label-caps bg-surface-container-lowest text-secondary shadow-sm hover:text-on-surface transition-colors" data-category="steel">
+        Steel &amp; Rebar
+      </button>
+<button class="cat-pill whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-caps text-label-caps bg-surface-container-lowest text-secondary shadow-sm hover:text-on-surface transition-colors" data-category="roofing">
+        Roofing &amp; Timber
+      </button>
+<button class="cat-pill whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-caps text-label-caps bg-surface-container-lowest text-secondary shadow-sm hover:text-on-surface transition-colors" data-category="plumbing">
+        Plumbing &amp; PVC
+      </button>
+<button class="cat-pill whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-caps text-label-caps bg-surface-container-lowest text-secondary shadow-sm hover:text-on-surface transition-colors" data-category="electrical">
+        Electrical
+      </button>
+</div>
+</section>
+<!-- Live Spot Rate & Batch Delivery Status Banner -->
+<section class="px-grid-margin-mobile pb-space-sm">
+<div class="flex items-center justify-between bg-surface-container-low rounded-xl px-space-md py-2 shadow-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary-container">sync_alt</span>
+<span class="font-label-code text-label-code text-on-surface">1 BTC = ₦71,950,000</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">local_shipping</span>
+<span class="font-body-sm text-body-sm text-secondary">Yard loading ready</span>
+</div>
+</div>
+</section>
+<!-- Product Catalog List -->
+<main class="px-grid-margin-mobile flex flex-col gap-space-sm" id="product-list">
+<!-- Item 1: Dangote Falcon Cement -->
+<article class="product-item bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-3" data-cat="cement" data-name="dangote 50kg falcon cement grade 42.5r">
+<div class="flex gap-space-sm">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Industrial 50 kilogram sacks of Dangote Falcon Cement stacked neatly on wooden logistics pallets in a sunlit Nigerian warehouse depot, crisp clean commercial supply shot with warm industrial tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChRKaUbN3IfKI4J78Eky4A-C1u9CztObB6LmjqKYMJ_vYW_NEdQ04qVSXFs6HtMCG4Pm9DLMSyOKCqHA4ii8HPffNXCytOjrd0d8EYSaRqIvAgET_bRkTVQ3siP8akej8y_7rNn9SftSRhekWFQRKQDO3FY8AtFLTa7e9EHhGZXRNpxx7s0zixv_DzoGe73dp5lmkr0PhL9Kax-g008L5FL9AYyzHZdP7dLXqPF1WHt3HcP0iC55sn"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1 justify-between">
+<div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-code text-label-code text-secondary">SKU: CEM-DAN-42R</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                620 bags left
+              </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate mt-0.5">
+              Dangote 50kg Falcon Cement Grade 42.5R
+            </h2>
+<p class="font-body-sm text-body-sm text-secondary">Standard 50kg bag • Min order: 50 bags</p>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<div class="flex flex-col">
+<span class="font-dual-currency-primary text-dual-currency-primary text-on-surface">₦8,200</span>
+<span class="font-dual-currency-sats text-dual-currency-sats text-primary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px] text-primary-container">bolt</span> 11,400 sats <span class="font-body-sm text-secondary font-normal">/ bag</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 bg-surface-container-low p-2 rounded-lg">
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 rounded bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-95 shadow-sm qty-decrease" data-target="qty-1" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-dual-currency-sats text-dual-currency-sats text-on-surface w-8 text-center" data-min="50" data-step="10" id="qty-1">50</span>
+<button class="w-8 h-8 rounded bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-95 shadow-sm qty-increase" data-target="qty-1" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<span class="font-body-sm text-body-sm text-secondary ml-1">bags</span>
+</div>
+<button class="add-to-cart-btn bg-primary-container text-on-primary px-3.5 py-1.5 rounded font-headline-sm text-[13px] font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" data-input="qty-1" data-price-naira="8200" data-price-sats="11400" data-title="Dangote Falcon Cement 50kg" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+          Add Batch
+        </button>
+</div>
+</article>
+<!-- Item 2: Tiger TMT Rebar -->
+<article class="product-item bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-3" data-cat="steel" data-name="tiger tmt high-yield deformed rebar 12mm x 12m">
+<div class="flex gap-space-sm">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Bundled industrial high tensile deformed steel rebars Tiger TMT with metallic ribs stacked at a construction staging yard in Lagos under natural morning sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8NbSOFl6GFNAGD97pl2mrtBgBKrP8PtiLHQ-Qt6qK1JcID13zQpvesRxoAU3yHtlNVuPwy4tnrL6IZsNnHThCnOyNrX8GgO1MvgEfR78D-k_QB4r6eJcxiGFj8678wfqS6WxE_SzDtiZWUQjY1SktAUdVOssm915i355k0wmvKEBqfMMrnyoRhcgwzdVKT9vn_HSGQNss2xEGF2xM7vVjax24aFSLwKwpz79Iv5wzJvdkJev8vLw9"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1 justify-between">
+<div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-code text-label-code text-secondary">SKU: STL-TMT-12M</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                38 tons in stock
+              </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate mt-0.5">
+              Tiger TMT High-Yield Rebar 12mm x 12m
+            </h2>
+<p class="font-body-sm text-body-sm text-secondary">Standard Metric Ton • Min order: 1 ton</p>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<div class="flex flex-col">
+<span class="font-dual-currency-primary text-dual-currency-primary text-on-surface">₦1,150,000</span>
+<span class="font-dual-currency-sats text-dual-currency-sats text-primary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px] text-primary-container">bolt</span> 1,597,000 sats <span class="font-body-sm text-secondary font-normal">/ ton</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 bg-surface-container-low p-2 rounded-lg">
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 rounded bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-95 shadow-sm qty-decrease" data-target="qty-2" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-dual-currency-sats text-dual-currency-sats text-on-surface w-8 text-center" data-min="1" data-step="1" id="qty-2">1</span>
+<button class="w-8 h-8 rounded bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-95 shadow-sm qty-increase" data-target="qty-2" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<span class="font-body-sm text-body-sm text-secondary ml-1">tons</span>
+</div>
+<button class="add-to-cart-btn bg-primary-container text-on-primary px-3.5 py-1.5 rounded font-headline-sm text-[13px] font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" data-input="qty-2" data-price-naira="1150000" data-price-sats="1597000" data-title="Tiger TMT Rebar 12mm" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+          Add Batch
+        </button>
+</div>
+</article>
+<!-- Item 3: Coleman Pure Copper Cable -->
+<article class="product-item bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-3" data-cat="electrical" data-name="coleman pure copper 4mm single core cable">
+<div class="flex gap-space-sm">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Coils of authentic Coleman brand electrical copper cable in industrial red plastic wrap displayed with clear certification stamps inside a commercial hardware store" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3yaL1WmdEKpT-zc1QwlY5-dlW9XGQJME7qKvMz1Tg0AOU1_aglSsSivAhFbqGX7TAm345AtuNj31Au_E1MbBbqOF8it-yP2qS4SzZdTJ5MEjKVFa6dnQ8WWWJnoqpH2wvIxVRYa_lNK6d89KyG4NBMztcErdaEaNFvWZektzS4sQGkFju6hYnFZUFsXY_2w86u_KhDWMWB7l6yjtZsmoceTqs0AoIeinv3R1yEBnHo0l6Jrfa5Al3"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1 justify-between">
+<div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-code text-label-code text-secondary">SKU: ELEC-COL-4MM</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                142 coils available
+              </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate mt-0.5">
+              Coleman Pure Copper 4mm Single Core Cable
+            </h2>
+<p class="font-body-sm text-body-sm text-secondary">100m factory sealed coil • Min: 5 coils</p>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<div class="flex flex-col">
+<span class="font-dual-currency-primary text-dual-currency-primary text-on-surface">₦44,500</span>
+<span class="font-dual-currency-sats text-dual-currency-sats text-primary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px] text-primary-container">bolt</span> 61,800 sats <span class="font-body-sm text-secondary font-normal">/ coil</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 bg-surface-container-low p-2 rounded-lg">
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 rounded bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-95 shadow-sm qty-decrease" data-target="qty-3" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-dual-currency-sats text-dual-currency-sats text-on-surface w-8 text-center" data-min="5" data-step="1" id="qty-3">5</span>
+<button class="w-8 h-8 rounded bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-95 shadow-sm qty-increase" data-target="qty-3" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<span class="font-body-sm text-body-sm text-secondary ml-1">coils</span>
+</div>
+<button class="add-to-cart-btn bg-primary-container text-on-primary px-3.5 py-1.5 rounded font-headline-sm text-[13px] font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" data-input="qty-3" data-price-naira="44500" data-price-sats="61800" data-title="Coleman 4mm Cable" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+          Add Batch
+        </button>
+</div>
+</article>
+<!-- Item 4: Heavy Duty PVC Pipe -->
+<article class="product-item bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-3" data-cat="plumbing" data-name="heavy duty pvc pressure pipe 4-inch 5.8m length">
+<div class="flex gap-space-sm">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Heavy duty rigid grey PVC pressure pipes stacked horizontally in steel storage racks inside a plumbing material supply center with sharp focus on smooth pipe bevels" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS0-xdh6G90fdW6gqbrxtr__bqmXOBc5nJE50gkL-4oeI1w6CjeXpEu7kdcM6fd_MKt-Wr2DW8fcchAjvXASF-6-huB-liP6xlEDJLFYtWjF9gOeGmbgoU7f51oOyMXbThMhU4n3JiaVEYU3Fb2pSBwTdPr38wv3WKFQeJ2kajX-57r4n57i5d2lhLJ-5EEdNkXCDufqEgI-IbTEn4foTvvT4yKHvi_giNoDHWFPNBU4oETzfCweR-"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1 justify-between">
+<div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-code text-label-code text-secondary">SKU: PLM-PVC-4IN</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                290 lengths left
+              </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate mt-0.5">
+              Heavy Duty PVC Pressure Pipe 4-inch
+            </h2>
+<p class="font-body-sm text-body-sm text-secondary">5.8m commercial length • Min: 10 lengths</p>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<div class="flex flex-col">
+<span class="font-dual-currency-primary text-dual-currency-primary text-on-surface">₦6,800</span>
+<span class="font-dual-currency-sats text-dual-currency-sats text-primary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px] text-primary-container">bolt</span> 9,450 sats <span class="font-body-sm text-secondary font-normal">/ length</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 bg-surface-container-low p-2 rounded-lg">
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 rounded bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-95 shadow-sm qty-decrease" data-target="qty-4" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-dual-currency-sats text-dual-currency-sats text-on-surface w-8 text-center" data-min="10" data-step="5" id="qty-4">10</span>
+<button class="w-8 h-8 rounded bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-95 shadow-sm qty-increase" data-target="qty-4" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<span class="font-body-sm text-body-sm text-secondary ml-1">lengths</span>
+</div>
+<button class="add-to-cart-btn bg-primary-container text-on-primary px-3.5 py-1.5 rounded font-headline-sm text-[13px] font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" data-input="qty-4" data-price-naira="6800" data-price-sats="9450" data-title="PVC Pressure Pipe 4in" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+          Add Batch
+        </button>
+</div>
+</article>
+<!-- Item 5: Corrugated Aluminium Roofing Sheet -->
+<article class="product-item bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-3" data-cat="roofing" data-name="corrugated aluminium roofing sheet 0.55mm zinc">
+<div class="flex gap-space-sm">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Bundles of silver corrugated aluminium roofing sheets stacked with clean wavy corrugated profile reflecting soft industrial warehouse lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACXLcliuutxxMS6-go1gWbCsG0pEIYu7z1qz2_VvBj2SxdZL5od1Y4-9Cq64rTLyOzrSAeg_EDOxX79pZdqn0Onu5re7x8jTgrg2rzk_HEa2UseT3s1K8zTdknVukNDarSJd910uuDw5SncWzJtbuXKcYZP72gi1ukVHYsRs8M-Bs3yaB8MjWUFKpxVnCBE8MWbMQCEA4THSlE4XzEXl2fl6J6OPx3sa2Arjpejnbcy8Yfu1MuXB_o"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1 justify-between">
+<div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-code text-label-code text-secondary">SKU: ROOF-ALU-055</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                85 bundles ready
+              </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate mt-0.5">
+              Corrugated Aluminium Roofing Sheet 0.55mm
+            </h2>
+<p class="font-body-sm text-body-sm text-secondary">Zinc coated bundle (20 sheets) • Min: 1 bundle</p>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<div class="flex flex-col">
+<span class="font-dual-currency-primary text-dual-currency-primary text-on-surface">₦28,500</span>
+<span class="font-dual-currency-sats text-dual-currency-sats text-primary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px] text-primary-container">bolt</span> 39,500 sats <span class="font-body-sm text-secondary font-normal">/ bundle</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 bg-surface-container-low p-2 rounded-lg">
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 rounded bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-95 shadow-sm qty-decrease" data-target="qty-5" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-dual-currency-sats text-dual-currency-sats text-on-surface w-8 text-center" data-min="1" data-step="1" id="qty-5">1</span>
+<button class="w-8 h-8 rounded bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-95 shadow-sm qty-increase" data-target="qty-5" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<span class="font-body-sm text-body-sm text-secondary ml-1">bundles</span>
+</div>
+<button class="add-to-cart-btn bg-primary-container text-on-primary px-3.5 py-1.5 rounded font-headline-sm text-[13px] font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" data-input="qty-5" data-price-naira="28500" data-price-sats="39500" data-title="Aluminium Roofing 0.55mm" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+          Add Batch
+        </button>
+</div>
+</article>
+<!-- Item 6: Sharp River Sand 20-ton -->
+<article class="product-item bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-3" data-cat="cement" data-name="sharp river sand 20-ton tipper truckload">
+<div class="flex gap-space-sm">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Heavy duty Mack tipper truck filled with high grade clean sharp river sand parked at an aggregate distribution yard ready for commercial building dispatch" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYf65SC72QkclM3tNID9rQlt8fIVJRnGmmoOihhL1yW3d-aPLj7AuDgjLhcT6GN7deB7HdXFW1MUEepGn8WVfVA11mMnWLOh_-Fzhk4fgfqJKTZnqE3NPCJytRC8FUNvOKHub9gN9ZHvWCOokUiTcuA8J1GiQNlNNYGarBPiY05AY1yVZOqeQIydSyGmjneaZWVX-jD77SYmobn2aul_NlxLpERqg5tGUfuCQFuihJsFfoTzuXyuIC"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1 justify-between">
+<div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-code text-label-code text-secondary">SKU: AGG-SND-20T</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                6 tippers queued
+              </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate mt-0.5">
+              Sharp River Sand 20-ton Tipper Truckload
+            </h2>
+<p class="font-body-sm text-body-sm text-secondary">Direct river wash dredged • Min: 1 truckload</p>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<div class="flex flex-col">
+<span class="font-dual-currency-primary text-dual-currency-primary text-on-surface">₦185,000</span>
+<span class="font-dual-currency-sats text-dual-currency-sats text-primary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px] text-primary-container">bolt</span> 257,000 sats <span class="font-body-sm text-secondary font-normal">/ truck</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 bg-surface-container-low p-2 rounded-lg">
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 rounded bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-95 shadow-sm qty-decrease" data-target="qty-6" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-dual-currency-sats text-dual-currency-sats text-on-surface w-8 text-center" data-min="1" data-step="1" id="qty-6">1</span>
+<button class="w-8 h-8 rounded bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-95 shadow-sm qty-increase" data-target="qty-6" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<span class="font-body-sm text-body-sm text-secondary ml-1">loads</span>
+</div>
+<button class="add-to-cart-btn bg-primary-container text-on-primary px-3.5 py-1.5 rounded font-headline-sm text-[13px] font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" data-input="qty-6" data-price-naira="185000" data-price-sats="257000" data-title="Sharp Sand 20-ton" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+          Add Batch
+        </button>
+</div>
+</article>
+</main>
+<!-- Empty Search Feedback State (Hidden by Default) -->
+<div class="hidden px-grid-margin-mobile py-space-xl flex-col items-center text-center" id="empty-state">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-secondary mb-3">
+<span class="material-symbols-outlined text-[32px]">inventory_2</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">No matching inventory</p>
+<p class="font-body-sm text-body-sm text-secondary max-w-xs mt-1">Try adjusting your keyword or switch to another distributor yard in Alaba.</p>
+</div>
+<!-- Pinned / Floating Cart Execution Summary Pill -->
+<aside class="fixed bottom-20 inset-x-0 z-40 px-grid-margin-mobile pointer-events-none">
+<div class="max-w-md mx-auto pointer-events-auto">
+<a class="flex items-center justify-between bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-full shadow-lg active:scale-[0.99] transition-transform" data-path="cart" href="#">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-7 h-7 rounded-full bg-primary-container flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[13px] font-semibold text-inverse-on-surface truncate" id="cart-item-count">
+              3 items in cart
+            </span>
+<span class="font-dual-currency-sats text-[11px] text-inverse-on-surface/80 flex items-center gap-0.5 truncate" id="cart-total-summary">
+              ₦524,500 <span class="text-primary-container font-semibold">(⚡ 728,000 sats)</span>
+</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-primary-container text-on-primary px-3 py-1.5 rounded-full font-headline-sm text-[12px] font-semibold shrink-0">
+<span>View Cart</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</a>
+</div>
+</aside>
+</div>
+<script>
+  (function() {
+    // Quantity increment and decrement logic
+    document.querySelectorAll('.qty-increase').forEach(button => {
+      button.addEventListener('click', () => {
+        const targetId = button.getAttribute('data-target');
+        const countSpan = document.getElementById(targetId);
+        if (!countSpan) return;
+        const step = parseInt(countSpan.getAttribute('data-step') || '1', 10);
+        let val = parseInt(countSpan.innerText.replace(/,/g, ''), 10);
+        val += step;
+        countSpan.innerText = val.toLocaleString();
+      });
+    });
+
+    document.querySelectorAll('.qty-decrease').forEach(button => {
+      button.addEventListener('click', () => {
+        const targetId = button.getAttribute('data-target');
+        const countSpan = document.getElementById(targetId);
+        if (!countSpan) return;
+        const step = parseInt(countSpan.getAttribute('data-step') || '1', 10);
+        const minVal = parseInt(countSpan.getAttribute('data-min') || '1', 10);
+        let val = parseInt(countSpan.innerText.replace(/,/g, ''), 10);
+        if (val - step >= minVal) {
+          val -= step;
+          countSpan.innerText = val.toLocaleString();
+        }
+      });
+    });
+
+    // Simple micro-interaction for adding batch to cart pill
+    let totalItems = 3;
+    let totalNaira = 524500;
+    let totalSats = 728000;
+
+    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nairaPrice = parseInt(btn.getAttribute('data-price-naira') || '0', 10);
+        const satsPrice = parseInt(btn.getAttribute('data-price-sats') || '0', 10);
+        const inputId = btn.getAttribute('data-input');
+        const countSpan = document.getElementById(inputId);
+        const qty = countSpan ? parseInt(countSpan.innerText.replace(/,/g, ''), 10) : 1;
+
+        totalItems += 1;
+        totalNaira += (nairaPrice * qty);
+        totalSats += (satsPrice * qty);
+
+        const countEl = document.getElementById('cart-item-count');
+        const summaryEl = document.getElementById('cart-total-summary');
+
+        if (countEl) countEl.innerText = `${totalItems} items in cart`;
+        if (summaryEl) {
+          summaryEl.innerHTML = `₦${totalNaira.toLocaleString()} <span class="text-primary-container font-semibold">(⚡ ${totalSats.toLocaleString()} sats)</span>`;
+        }
+
+        // Brief tactile feedback
+        btn.classList.add('bg-on-surface');
+        setTimeout(() => {
+          btn.classList.remove('bg-on-surface');
+        }, 300);
+      });
+    });
+
+    // Category pills filter handling
+    const pills = document.querySelectorAll('.cat-pill');
+    const items = document.querySelectorAll('.product-item');
+    const emptyState = document.getElementById('empty-state');
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => {
+          p.classList.remove('bg-on-surface', 'text-surface');
+          p.classList.add('bg-surface-container-lowest', 'text-secondary');
+        });
+        pill.classList.remove('bg-surface-container-lowest', 'text-secondary');
+        pill.classList.add('bg-on-surface', 'text-surface');
+
+        const cat = pill.getAttribute('data-category');
+        let visibleCount = 0;
+
+        items.forEach(item => {
+          const itemCat = item.getAttribute('data-cat');
+          if (cat === 'all' || itemCat === cat) {
+            item.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+
+        if (emptyState) {
+          emptyState.classList.toggle('hidden', visibleCount > 0);
+          emptyState.classList.toggle('flex', visibleCount === 0);
+        }
+      });
+    });
+
+    // Text search query filter
+    const searchInput = document.getElementById('catalog-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        items.forEach(item => {
+          const name = item.getAttribute('data-name') || '';
+          if (name.includes(query)) {
+            item.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+
+        if (emptyState) {
+          emptyState.classList.toggle('hidden', visibleCount > 0);
+          emptyState.classList.toggle('flex', visibleCount === 0);
+        }
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary-container font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center w-16 h-12 transition-colors text-primary-container font-semibold" data-path="directory" href="#"><span class="material-symbols-outlined text-[22px]">storefront</span><span class="font-body-sm text-body-sm text-[11px] leading-tight">Directory</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-secondary hover:text-on-surface transition-colors" data-path="rfq" href="#"><span class="material-symbols-outlined text-[22px]">request_quote</span><span class="font-body-sm text-body-sm text-[11px] leading-tight">RFQ</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-secondary hover:text-on-surface transition-colors" data-path="orders" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="font-body-sm text-body-sm text-[11px] leading-tight">Orders</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-secondary hover:text-on-surface transition-colors" data-path="cart" href="#"><span class="material-symbols-outlined text-[22px]">shopping_cart</span><span class="font-body-sm text-body-sm text-[11px] leading-tight">Cart</span></a></div></nav></body></html>

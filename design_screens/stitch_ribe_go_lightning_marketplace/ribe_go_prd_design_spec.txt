@@ -1,0 +1,36 @@
+# Ribeègo Product Requirements Document & Design Specification
+
+## 1. Overview & Brand Identity
+- **Product Name:** Ribeègo ("The place money is spent", Igbo)
+- **Concept:** Centralized B2B wholesale marketplace settled on Bitcoin Lightning Network with negotiated RFQs and multi-location inventory.
+- **Visual Direction:**
+  - Primary Accent: Bitcoin Orange `#F7931A` (used purposefully on key CTAs, badges, status highlights, never overwhelming)
+  - Dark Charcoal: `#1A1A1A`
+  - Muted Grey: `#5B5B5B`
+  - Neutral Backgrounds: `#F9F9FB`, clean cards `#FFFFFF`, borders `#EAEAEA`
+  - Dual Pricing: Every price displayed in local fiat (e.g., ₦ / USD) first, with smaller sats (Bitcoin) equivalent secondary.
+  - Tone: Serious B2B wholesale fintech / sourcing tool (calm, credible, high trust, clear typography).
+
+## 2. Surfaces & Screen Sequence
+### Phase 1: Buyer App (Mobile - iOS/Android)
+1. Seller and Location Directory
+2. Product Catalog and Search (per location)
+3. Running Cart with Pickup vs. Delivery Toggle
+4. Post a Request-for-Quote (RFQ)
+5. Compare Offers (Neutral side-by-side comparison)
+6. Lightning Checkout (QR invoice, timer lock, dual pricing)
+7. Order Tracking (Location-aware multi-step tracker)
+8. Order History & Digital Itemized Receipts
+
+### Phase 2: Seller & Warehouse Portal (Desktop/Tablet)
+9. Location Management Dashboard
+10. Per-Location Inventory Management & Low Stock Badges
+11. RFQ Inbox & Offer Submission
+12. Order Queue (Pickup vs Delivery lanes)
+13. Settlement Dashboard & Reconciled Export
+14. Payout Configuration (Lightning / Bank Fiat Off-ramp)
+
+### Phase 3: Platform Admin Console (Desktop)
+15. Seller & Location Verification Review Queue
+16. Dense Transaction Ledger & Commission Accounting
+17. Platform Reporting Dashboard & Volume Metrics

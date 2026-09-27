@@ -244,6 +244,9 @@ export default function AdminPage() {
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-lg font-bold text-stone-100">{s.businessName}</h3>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-purple-500/20 text-purple-400 border border-purple-500/30">
+                      {s.type}
+                    </span>
                     <span className={`px-2 py-0.5 rounded text-xs font-bold font-mono ${
                       s.verificationStatus === 'VERIFIED' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
                     }`}>

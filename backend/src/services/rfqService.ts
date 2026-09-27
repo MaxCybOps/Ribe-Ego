@@ -92,6 +92,7 @@ export class RfqService {
       include: { seller: true }
     });
     if (!location) throw new Error('Invalid location for this seller');
+    if (location.seller.type !== 'WHOLESALE') throw new Error('Only wholesale sellers can participate in RFQ negotiations');
     if (!location.isVerified) throw new Error('Location is pending Admin verification');
     if (location.seller.verificationStatus !== 'VERIFIED') throw new Error('Seller business is pending Admin verification');
 
